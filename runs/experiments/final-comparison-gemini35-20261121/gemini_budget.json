@@ -1,0 +1,13 @@
+{
+  "cap_usd": "2.0",
+  "pricing_as_of": "2026-11-21",
+  "pricing_source": "https://ai.google.dev/gemini-api/docs/pricing",
+  "provider": "Gemini",
+  "reservations_usd": {
+    "1a5dadf6d08149c4ba3fefebacc14ccc": "0.0124243",
+    "c1ae518d6e5a485ea1da209d8be6ebd0": "0.0123832",
+    "e31931cf9d6f428ead6e83f1a72ea54b": "0.0125269"
+  },
+  "spent_usd": "0.2936373",
+  "version": 1
+}

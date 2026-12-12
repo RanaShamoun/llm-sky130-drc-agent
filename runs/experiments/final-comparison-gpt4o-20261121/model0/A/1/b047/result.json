@@ -1,0 +1,48 @@
+{
+  "api_cost_uncertain_upper_bound_usd": 0.0,
+  "checks": [
+    {
+      "evidence_call_id": "none",
+      "limit_um": 0.06,
+      "measured_values_um": [],
+      "rule_id": "VIA.2",
+      "status": "PASS"
+    }
+  ],
+  "cost_usd": 0.002785,
+  "explanation": "Unverified coordinate-based prediction; see structured claims.",
+  "hardware_electricity_cost_usd": null,
+  "instructions_sha256": "eea61076279dedac158084c6711b4c5ee3b30c883667b2f901c75dec48a2d734",
+  "latency_s": 2.09429,
+  "live_model": true,
+  "model": "gpt-4o",
+  "model_turn_count": 1,
+  "protocol_repair_count": 0,
+  "provider_metadata": {
+    "api": "openai_responses",
+    "budget_cap_usd": 5.0,
+    "endpoint": "https://api.openai.com/v1/responses",
+    "model": "gpt-4o",
+    "pricing_as_of": "2026-11-20",
+    "pricing_source": "https://developers.openai.com/api/docs/pricing/",
+    "request_timeout_s": 1200
+  },
+  "refusal_reason": null,
+  "result_path": "C:\\Users\\shamo\\OneDrive\\Documents\\Rana\\Classes\\CMPE258-DeepLearning\\Project-DL\\llm-sky130-drc-agent\\runs\\experiments\\final-comparison-gpt4o-20261121\\model0\\A\\1\\b047\\result.json",
+  "selections": [
+    {
+      "justification": "0.15um via under metal2 enclosure and corner coverage is satisfied.",
+      "rule_id": "VIA.2"
+    }
+  ],
+  "tool_call_count": 0,
+  "usage": {
+    "input_tokens": 790,
+    "output_tokens": 81
+  },
+  "verdict": "PASS",
+  "verification": {
+    "accepted": false,
+    "scope": "Unverified ablation prediction, not a tool-grounded answer."
+  }
+}

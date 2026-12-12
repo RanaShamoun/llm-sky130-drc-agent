@@ -1,0 +1,59 @@
+{
+  "agent_version": "1.0",
+  "api_cost_uncertain_upper_bound_usd": 0.0,
+  "checks": [],
+  "cost_usd": 0.0,
+  "explanation": "No verdict issued. Model-turn budget exhausted without a verified final answer.",
+  "gds_path": null,
+  "instructions_sha256": "b88ae5706592230221e7654c1d923080b16a0673370eb879ee3a327c302a0372",
+  "latency_s": 390.902251,
+  "live_model": true,
+  "model": "qwen3:8b",
+  "model_turn_count": 8,
+  "provider": "ollama-local",
+  "provider_metadata": {
+    "cloud_fallback": false,
+    "endpoint": "http://127.0.0.1:11434",
+    "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "model_size_bytes": 5225388164,
+    "request_timeout_s": 1200,
+    "runtime": "ollama",
+    "runtime_version": "0.40.16"
+  },
+  "question": "Check via enclosure inside the areaid core special region.",
+  "response_ids": [
+    "ollama_245a7de513de4b00a58e57614b47ce50",
+    "ollama_e2943ce5c91b470e90991344de199431",
+    "ollama_939de357db05426f93ae73e084ac425f",
+    "ollama_15912dbe1cba4f1b8036e5c14b36323e",
+    "ollama_58af5dbcd7a544b9a7fa96554a1ba14a",
+    "ollama_74fafdde88f74e679992c2b5f4d600d3",
+    "ollama_b04cb05e8d1d476a9069e95924e2d6f8",
+    "ollama_d5a9bae490d44d95a052e160c7590650"
+  ],
+  "result_path": "C:\\Users\\shamo\\OneDrive\\Documents\\Rana\\Classes\\CMPE258-DeepLearning\\Project-DL\\llm-sky130-drc-agent\\runs\\experiments\\final-comparison-qwen3-20261121\\model0\\C\\1\\o006\\d04876cb8b2a4f8d917de1d6216dd09b\\result.json",
+  "returned_models": [
+    "qwen3:8b",
+    "qwen3:8b",
+    "qwen3:8b",
+    "qwen3:8b",
+    "qwen3:8b",
+    "qwen3:8b",
+    "qwen3:8b",
+    "qwen3:8b"
+  ],
+  "run_id": "d04876cb8b2a4f8d917de1d6216dd09b",
+  "selections": [],
+  "tool_call_count": 1,
+  "top_cell": "TOP",
+  "usage": {
+    "cached_input_tokens": 0,
+    "input_tokens": 19119,
+    "output_tokens": 376
+  },
+  "verdict": "ERROR",
+  "verification": {
+    "accepted": false,
+    "error_type": "RuntimeError"
+  }
+}

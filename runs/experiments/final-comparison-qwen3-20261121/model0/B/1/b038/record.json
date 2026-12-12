@@ -1,0 +1,69 @@
+{
+  "case_id": "b038",
+  "condition": "B",
+  "model": "qwen3:8b",
+  "repetition": 1,
+  "result": {
+    "api_cost_uncertain_upper_bound_usd": 0.0,
+    "checks": [
+      {
+        "evidence_call_id": "none",
+        "limit_um": 0.055,
+        "measured_values_um": [
+          0.055
+        ],
+        "rule_id": "via.4a",
+        "status": "PASS"
+      },
+      {
+        "evidence_call_id": "none",
+        "limit_um": 0.085,
+        "measured_values_um": [
+          0.085
+        ],
+        "rule_id": "via.5a",
+        "status": "PASS"
+      }
+    ],
+    "cost_usd": 0.0,
+    "explanation": "Unverified coordinate-based prediction; see structured claims.",
+    "hardware_electricity_cost_usd": null,
+    "instructions_sha256": "1a67861373e093d031d5ca7ec19fdcc1a821704a37b6aedb0f01aecdba4923f6",
+    "latency_s": 286.765602,
+    "live_model": true,
+    "model": "qwen3:8b",
+    "model_turn_count": 3,
+    "protocol_repair_count": 0,
+    "provider_metadata": {
+      "cloud_fallback": false,
+      "endpoint": "http://127.0.0.1:11434",
+      "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "model_size_bytes": 5225388164,
+      "request_timeout_s": 1200,
+      "runtime": "ollama",
+      "runtime_version": "0.40.16"
+    },
+    "refusal_reason": null,
+    "result_path": "C:\\Users\\shamo\\OneDrive\\Documents\\Rana\\Classes\\CMPE258-DeepLearning\\Project-DL\\llm-sky130-drc-agent\\runs\\experiments\\final-comparison-qwen3-20261121\\model0\\B\\1\\b038\\result.json",
+    "selections": [
+      {
+        "justification": "Minimum enclosure of rectangular 0.15um via by metal1, outside special regions.",
+        "rule_id": "via.4a"
+      },
+      {
+        "justification": "Metal1 corner-based via enclosure check; see docs/ENCLOSURE_AUDIT.md for operational semantics.",
+        "rule_id": "via.5a"
+      }
+    ],
+    "tool_call_count": 1,
+    "usage": {
+      "input_tokens": 6077,
+      "output_tokens": 411
+    },
+    "verdict": "PASS",
+    "verification": {
+      "accepted": false,
+      "scope": "Unverified ablation prediction, not a tool-grounded answer."
+    }
+  }
+}

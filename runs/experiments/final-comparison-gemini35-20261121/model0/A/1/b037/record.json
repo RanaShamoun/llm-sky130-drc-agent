@@ -1,0 +1,81 @@
+{
+  "case_id": "b037",
+  "condition": "A",
+  "model": "gemini-3.5-flash-lite",
+  "repetition": 1,
+  "result": {
+    "api_cost_uncertain_upper_bound_usd": 0.0,
+    "checks": [
+      {
+        "evidence_call_id": "none",
+        "limit_um": 0.06,
+        "measured_values_um": [
+          0.05
+        ],
+        "rule_id": "m1.enclosure_of_via.min",
+        "status": "FAIL"
+      },
+      {
+        "evidence_call_id": "none",
+        "limit_um": 0,
+        "measured_values_um": [
+          0
+        ],
+        "rule_id": "m1.enclosure_of_via.corner",
+        "status": "PASS"
+      }
+    ],
+    "cost_usd": 0.0008723,
+    "explanation": "Unverified coordinate-based prediction; see structured claims.",
+    "hardware_electricity_cost_usd": null,
+    "instructions_sha256": "eea61076279dedac158084c6711b4c5ee3b30c883667b2f901c75dec48a2d734",
+    "latency_s": 5.922751,
+    "live_model": true,
+    "model": "gemini-3.5-flash-lite",
+    "model_turn_count": 1,
+    "protocol_repair_count": 0,
+    "provider_metadata": {
+      "api": "gemini_generateContent",
+      "budget_cap_usd": 2.0,
+      "endpoint": "https://generativelanguage.googleapis.com",
+      "max_429_retries": 5,
+      "max_output_tokens": 4096,
+      "max_retry_after_s": 120.0,
+      "minimum_request_interval_s": 6.1,
+      "model": "gemini-3.5-flash-lite",
+      "model_version": "gemini-3.5-flash-lite",
+      "pricing_as_of": "2026-11-21",
+      "pricing_source": "https://ai.google.dev/gemini-api/docs/pricing#gemini-3.5-flash-lite",
+      "pricing_tier": "standard_paid",
+      "rate_limit_retry_backoff_s": 5.0,
+      "rate_limit_retry_count": 0,
+      "rate_limit_retry_wait_s": 0.0,
+      "request_attempt_count": 218,
+      "request_pacing_wait_s": 666.793,
+      "request_timeout_s": 1200,
+      "service_tier": "standard"
+    },
+    "refusal_reason": null,
+    "result_path": "C:\\Users\\shamo\\OneDrive\\Documents\\Rana\\Classes\\CMPE258-DeepLearning\\Project-DL\\llm-sky130-drc-agent\\runs\\experiments\\final-comparison-gemini35-20261121\\model0\\A\\1\\b037\\result.json",
+    "selections": [
+      {
+        "justification": "Check Metal1 enclosure of via minimum requirement (m1.enclosure_of_via.min)",
+        "rule_id": "m1.enclosure_of_via.min"
+      },
+      {
+        "justification": "Check Metal1 enclosure of via corner requirement (m1.enclosure_of_via.corner)",
+        "rule_id": "m1.enclosure_of_via.corner"
+      }
+    ],
+    "tool_call_count": 0,
+    "usage": {
+      "input_tokens": 1016,
+      "output_tokens": 227
+    },
+    "verdict": "FAIL",
+    "verification": {
+      "accepted": false,
+      "scope": "Unverified ablation prediction, not a tool-grounded answer."
+    }
+  }
+}

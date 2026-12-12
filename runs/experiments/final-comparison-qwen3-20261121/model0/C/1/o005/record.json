@@ -1,0 +1,65 @@
+{
+  "case_id": "o005",
+  "condition": "C",
+  "model": "qwen3:8b",
+  "repetition": 1,
+  "result": {
+    "agent_version": "1.0",
+    "api_cost_uncertain_upper_bound_usd": 0.0,
+    "checks": [],
+    "cost_usd": 0.0,
+    "explanation": "No verdict issued. Model-turn budget exhausted without a verified final answer.",
+    "gds_path": null,
+    "instructions_sha256": "b88ae5706592230221e7654c1d923080b16a0673370eb879ee3a327c302a0372",
+    "latency_s": 324.404909,
+    "live_model": true,
+    "model": "qwen3:8b",
+    "model_turn_count": 8,
+    "provider": "ollama-local",
+    "provider_metadata": {
+      "cloud_fallback": false,
+      "endpoint": "http://127.0.0.1:11434",
+      "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "model_size_bytes": 5225388164,
+      "request_timeout_s": 1200,
+      "runtime": "ollama",
+      "runtime_version": "0.40.16"
+    },
+    "question": "Check the special spacing rules for metal wider than 3um.",
+    "response_ids": [
+      "ollama_9dc30f16c7824e7aa73abed41bc57a16",
+      "ollama_6350fecb37f147cf82bb75ed575062eb",
+      "ollama_4883675fa7754f45a84c0ad29043022d",
+      "ollama_b3cb402a265c4709aca18e40f0e99382",
+      "ollama_30424a191b5f423da46960745ea3d4ee",
+      "ollama_791561173da64973a1a51744bb84fad3",
+      "ollama_cfa15d316c274e7bbf919cffe8bbecc8",
+      "ollama_e58718951d684510a679ad4fe93fb66f"
+    ],
+    "result_path": "C:\\Users\\shamo\\OneDrive\\Documents\\Rana\\Classes\\CMPE258-DeepLearning\\Project-DL\\llm-sky130-drc-agent\\runs\\experiments\\final-comparison-qwen3-20261121\\model0\\C\\1\\o005\\a0c473b32bc24161a916c5ec78d1603a\\result.json",
+    "returned_models": [
+      "qwen3:8b",
+      "qwen3:8b",
+      "qwen3:8b",
+      "qwen3:8b",
+      "qwen3:8b",
+      "qwen3:8b",
+      "qwen3:8b",
+      "qwen3:8b"
+    ],
+    "run_id": "a0c473b32bc24161a916c5ec78d1603a",
+    "selections": [],
+    "tool_call_count": 1,
+    "top_cell": "TOP",
+    "usage": {
+      "cached_input_tokens": 0,
+      "input_tokens": 17010,
+      "output_tokens": 321
+    },
+    "verdict": "ERROR",
+    "verification": {
+      "accepted": false,
+      "error_type": "RuntimeError"
+    }
+  }
+}

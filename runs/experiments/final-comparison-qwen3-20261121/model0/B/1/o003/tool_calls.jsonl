@@ -1,0 +1,1 @@
+{"arguments": {"query": "full tape-out certification"}, "latency_s": 0.000817, "response": {"ok": true, "result": {"rules": [], "scope": "Eight curated rules for ordinary rectangular metal1/metal2 and via geometry. Other rules are unsupported."}}, "timestamp": "2026-11-22T10:01:19.607038+00:00", "tool": "retrieve_rules"}

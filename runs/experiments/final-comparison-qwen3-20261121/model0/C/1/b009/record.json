@@ -1,0 +1,73 @@
+{
+  "case_id": "b009",
+  "condition": "C",
+  "model": "qwen3:8b",
+  "repetition": 1,
+  "result": {
+    "agent_version": "1.0",
+    "api_cost_uncertain_upper_bound_usd": 0.0,
+    "checks": [
+      {
+        "description": "m2.1 : min. m2 width : 0.14um",
+        "evidence_call_id": "local_f899b5276369490b9fd8f55bb049f3b0",
+        "limit_um": 0.14,
+        "measured_values_um": [],
+        "measurement_note": "Report markers measure violations only. No violation does not imply a measured passing distance.",
+        "rule_id": "m2.1",
+        "source_url": "https://github.com/efabless/sky130_klayout_pdk/blob/dace518392e9f0e98422359cc7063cd4e281b564/tech/sky130/drc/sky130A_mr.drc#L1137",
+        "status": "PASS",
+        "violations": []
+      }
+    ],
+    "cost_usd": 0.0,
+    "explanation": "PASS for the requested rules.\nm2.1: PASS; rule limit 0.14 um. No violation was reported; no passing distance was measured.\nThis verdict covers the selected rules only and is not tape-out approval.",
+    "gds_path": "benchmark/b009.gds",
+    "instructions_sha256": "b88ae5706592230221e7654c1d923080b16a0673370eb879ee3a327c302a0372",
+    "latency_s": 225.118751,
+    "live_model": true,
+    "model": "qwen3:8b",
+    "model_turn_count": 3,
+    "provider": "ollama-local",
+    "provider_metadata": {
+      "cloud_fallback": false,
+      "endpoint": "http://127.0.0.1:11434",
+      "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "model_size_bytes": 5225388164,
+      "request_timeout_s": 1200,
+      "runtime": "ollama",
+      "runtime_version": "0.40.16"
+    },
+    "question": "Does the metal2 width in TOP meet the ordinary manufacturing requirement?",
+    "response_ids": [
+      "ollama_6d3258687a6c45e791317998d9bf9aad",
+      "ollama_07427fec74fe4ced9da9d96ca6f35935",
+      "ollama_599b4352e18e401f82d732e02bc71b23"
+    ],
+    "result_path": "C:\\Users\\shamo\\OneDrive\\Documents\\Rana\\Classes\\CMPE258-DeepLearning\\Project-DL\\llm-sky130-drc-agent\\runs\\experiments\\final-comparison-qwen3-20261121\\model0\\C\\1\\b009\\c9297b5a481f49ff8f4afe381eabc0ae\\result.json",
+    "returned_models": [
+      "qwen3:8b",
+      "qwen3:8b",
+      "qwen3:8b"
+    ],
+    "run_id": "c9297b5a481f49ff8f4afe381eabc0ae",
+    "selections": [
+      {
+        "justification": "The question asks about metal2 width.",
+        "rule_id": "m2.1"
+      }
+    ],
+    "tool_call_count": 3,
+    "top_cell": "TOP",
+    "usage": {
+      "cached_input_tokens": 0,
+      "input_tokens": 6778,
+      "output_tokens": 200
+    },
+    "verdict": "PASS",
+    "verification": {
+      "accepted": true,
+      "scope": "Rule IDs, statuses, limits, marker measurements, and overall verdict match tool evidence. Selection relevance/completeness and free-text selection justifications are not certified."
+    },
+    "verification_scope": "Rule IDs, statuses, limits, marker measurements, and overall verdict match tool evidence. Selection relevance/completeness and free-text selection justifications are not certified."
+  }
+}

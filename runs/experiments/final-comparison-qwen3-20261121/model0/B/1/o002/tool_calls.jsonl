@@ -1,0 +1,1 @@
+{"arguments": {"query": "antenna limits"}, "latency_s": 0.002478, "response": {"ok": true, "result": {"rules": [], "scope": "Eight curated rules for ordinary rectangular metal1/metal2 and via geometry. Other rules are unsupported."}}, "timestamp": "2026-11-22T10:00:07.351943+00:00", "tool": "retrieve_rules"}

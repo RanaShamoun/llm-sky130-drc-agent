@@ -1,0 +1,1 @@
+{"arguments": {"query": "latch-up well-tap placement"}, "latency_s": 0.000792, "response": {"ok": true, "result": {"rules": [], "scope": "Eight curated rules for ordinary rectangular metal1/metal2 and via geometry. Other rules are unsupported."}}, "timestamp": "2026-11-22T00:57:24.442918+00:00", "tool": "retrieve_rules"}

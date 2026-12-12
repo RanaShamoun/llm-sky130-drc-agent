@@ -1,0 +1,56 @@
+{
+  "case_id": "b001",
+  "condition": "B",
+  "model": "qwen3:8b",
+  "repetition": 1,
+  "result": {
+    "api_cost_uncertain_upper_bound_usd": 0.0,
+    "checks": [
+      {
+        "evidence_call_id": "none",
+        "limit_um": 0.14,
+        "measured_values_um": [
+          0.135
+        ],
+        "rule_id": "m1.1",
+        "status": "FAIL"
+      }
+    ],
+    "cost_usd": 0.0,
+    "explanation": "Unverified coordinate-based prediction; see structured claims.",
+    "hardware_electricity_cost_usd": null,
+    "instructions_sha256": "1a67861373e093d031d5ca7ec19fdcc1a821704a37b6aedb0f01aecdba4923f6",
+    "latency_s": 300.901292,
+    "live_model": true,
+    "model": "qwen3:8b",
+    "model_turn_count": 3,
+    "protocol_repair_count": 0,
+    "provider_metadata": {
+      "cloud_fallback": false,
+      "endpoint": "http://127.0.0.1:11434",
+      "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "model_size_bytes": 5225388164,
+      "request_timeout_s": 1200,
+      "runtime": "ollama",
+      "runtime_version": "0.40.16"
+    },
+    "refusal_reason": null,
+    "result_path": "C:\\Users\\shamo\\OneDrive\\Documents\\Rana\\Classes\\CMPE258-DeepLearning\\Project-DL\\llm-sky130-drc-agent\\runs\\experiments\\final-comparison-qwen3-20261121\\model0\\B\\1\\b001\\result.json",
+    "selections": [
+      {
+        "justification": "The metal1 width is checked against the minimum width requirement.",
+        "rule_id": "m1.1"
+      }
+    ],
+    "tool_call_count": 1,
+    "usage": {
+      "input_tokens": 5157,
+      "output_tokens": 223
+    },
+    "verdict": "FAIL",
+    "verification": {
+      "accepted": false,
+      "scope": "Unverified ablation prediction, not a tool-grounded answer."
+    }
+  }
+}

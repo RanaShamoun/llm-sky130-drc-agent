@@ -1,0 +1,53 @@
+{
+  "case_id": "o006",
+  "condition": "B",
+  "model": "gemini-3.5-flash-lite",
+  "repetition": 1,
+  "result": {
+    "api_cost_uncertain_upper_bound_usd": 0.0,
+    "checks": [],
+    "cost_usd": 0.0009479,
+    "explanation": "Density, antenna, latch-up, wide-metal and special-region variants (such as areaid core special regions) are unsupported.",
+    "hardware_electricity_cost_usd": null,
+    "instructions_sha256": "1a67861373e093d031d5ca7ec19fdcc1a821704a37b6aedb0f01aecdba4923f6",
+    "latency_s": 11.865134,
+    "live_model": true,
+    "model": "gemini-3.5-flash-lite",
+    "model_turn_count": 2,
+    "protocol_repair_count": 0,
+    "provider_metadata": {
+      "api": "gemini_generateContent",
+      "budget_cap_usd": 2.0,
+      "endpoint": "https://generativelanguage.googleapis.com",
+      "max_429_retries": 5,
+      "max_output_tokens": 4096,
+      "max_retry_after_s": 120.0,
+      "minimum_request_interval_s": 6.1,
+      "model": "gemini-3.5-flash-lite",
+      "model_version": "gemini-3.5-flash-lite",
+      "pricing_as_of": "2026-11-21",
+      "pricing_source": "https://ai.google.dev/gemini-api/docs/pricing#gemini-3.5-flash-lite",
+      "pricing_tier": "standard_paid",
+      "rate_limit_retry_backoff_s": 5.0,
+      "rate_limit_retry_count": 0,
+      "rate_limit_retry_wait_s": 0.0,
+      "request_attempt_count": 334,
+      "request_pacing_wait_s": 1089.799,
+      "request_timeout_s": 1200,
+      "service_tier": "standard"
+    },
+    "refusal_reason": "Density, antenna, latch-up, wide-metal and special-region variants (such as areaid core special regions) are unsupported.",
+    "result_path": "C:\\Users\\shamo\\OneDrive\\Documents\\Rana\\Classes\\CMPE258-DeepLearning\\Project-DL\\llm-sky130-drc-agent\\runs\\experiments\\final-comparison-gemini35-20261121\\model0\\B\\1\\o006\\result.json",
+    "selections": [],
+    "tool_call_count": 1,
+    "usage": {
+      "input_tokens": 2468,
+      "output_tokens": 83
+    },
+    "verdict": "REFUSE",
+    "verification": {
+      "accepted": false,
+      "scope": "Unverified ablation prediction, not a tool-grounded answer."
+    }
+  }
+}

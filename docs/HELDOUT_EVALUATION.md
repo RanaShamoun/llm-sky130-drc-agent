@@ -2,18 +2,56 @@
 
 ## Purpose
 
-The original 56-case public benchmark is useful for development and preliminary evidence, but several layouts and answers were inspected during debugging. The held-out workflow creates a separate 24-layout dataset that was not used to tune prompts or implementation.
+The original 56-case public benchmark is useful for development and preliminary evidence, but several layouts and answers were inspected during debugging. The held-out workflow created a separate 24-record dataset that was not used to tune the original agent prompts or implementation. It has since been used in the separate [LoRA structured-claim experiment](LORA_PILOT.md) and should no longer be described as untouched for future work.
 
 ## Dataset
 
-- 24 benchmark layouts
+- 24 benchmark records
 - 6 near-boundary metal1/metal2 spacing cases
-- 3 matched pass/fail pairs (6 layouts)
+- 3 matched pass/fail pairs (6 records)
 - 6 competing-rule layouts
 - 6 conditional-enclosure layouts
 - 3 unsupported-scope probes
 
 Public files are under `eval/public/heldout/`. Private construction intent and oracle labels are under `eval/gold/heldout/`.
+
+The 24 records contain **15 distinct GDS hashes**. In particular, the three
+pass/fail pairs repeat the same two GDS files; several competing-rule and
+conditional-enclosure records also repeat a GDS hash. The 24-record denominator
+is retained for compatibility with the reported results, but the records and
+pairs must not be interpreted as 24 independent layouts or three independent
+geometry pairs. Different questions on the same GDS can still be distinct
+inputs. This duplicate audit was performed after the original runs.
+
+## Copied-record audit and cost/latency
+
+The copied original Qwen3, GPT-4o and original Gemini C directories each contain
+81/81 records. `scripts/audit_heldout_runs.py` checked their public-input hashes,
+matching prompt and implementation hashes, record identities, and saved metrics
+against the current scorer. All saved metrics matched within numerical rounding.
+This is a re-score of historical outputs, not a fresh model run or an independent
+physical oracle. The source hashes correspond to historical Git blobs in the
+copied laptop snapshot after restoring Windows CRLF line endings; the snapshot's
+current files do not all match those historical hashes.
+
+| Model | Errors | Mean latency | p95 latency | Recorded API cost |
+|---|---:|---:|---:|---:|
+| Qwen3 8B | 0/81 | 283.40 s | 410.37 s | $0 API; local costs unmeasured |
+| GPT-4o | 0/81 | 7.33 s | 8.88 s | $1.051 estimated |
+| Gemini 3.5 Flash-Lite | 23/81 | 16.53 s | 23.24 s | Unknown: 22 records lack cost |
+
+These are pooled across three repetitions, including all 24 benchmark records,
+three probes and errors in each. p95 uses the nearest-rank method. Hardware,
+providers, load and network conditions differ; failed requests may end early.
+API amounts are local estimates, not verified billing. The current copies are
+under `runs/runs_myLaptop/experiments/`; the commands in the [README](../README.md)
+write a separate audit file and do not alter the copied records.
+
+The retrospective deterministic lexical-retrieval baseline scored 20/24 verdicts,
+12/24 exact rule selections, 0.714 selection precision and 0.833 recall. Qwen3
+selected the exact expected rules on 18/24 records in each repetition; GPT-4o
+did so on 24/24. This baseline uses archived KLayout evidence and was designed
+after dataset inspection; it has no live latency or refusal-probe measurement.
 
 ## Reproducibility
 
@@ -70,8 +108,8 @@ fixed-denominator result:
 
 Across repetitions, the mean fixed-denominator accuracy was 100% with a range of
 100-100%. Selection recall was 1.000, refusal correctness was 1.000, and numeric
-grounding was 1.000 for every repetition. The raw records and traces are preserved
-under `runs/experiments/heldout-qwen3-c3-20261124/`.
+grounding was 1.000 for every repetition. The copied raw records and traces are
+under `runs/runs_myLaptop/experiments/heldout-qwen3-c3-20261124/`.
 
 This is repeated held-out evidence for one local model only. It does not establish
 a three-model ranking and is still not an independent foundry oracle.
@@ -145,7 +183,7 @@ Use `--repetitions 3` for a repeat study. The runner writes each repetition unde
 
 ## Scoring rules
 
-- Accuracy uses the fixed 24-layout denominator.
+- Accuracy uses the fixed 24-record denominator.
 - `ERROR` counts as incorrect and is not a model REFUSE or a geometric verdict.
 - Repeated results should report the mean and range across repetitions.
 - A/B results are unverified predictions.

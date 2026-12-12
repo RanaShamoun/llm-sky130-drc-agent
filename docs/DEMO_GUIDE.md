@@ -19,15 +19,23 @@ For a deterministic tool demonstration, run:
 
 This example retrieves metal1 rules, inspects `b004`, and requests width and spacing checks. It does not call an LLM. Confirm Ollama and its local `qwen3:8b` model are available only if demonstrating live inference; no paid-provider fallback is used.
 
-## Suggested five-minute flow
+## Two-minute recording storyboard
 
-1. **Frame the problem (30 seconds).** Explain that DRC checks layout geometry against manufacturing constraints and that the model does not replace the checker.
-2. **State the boundary (30 seconds).** The prototype supports eight curated width, spacing, and via-enclosure rules on limited rectangular metal/via geometry. It is not full-chip signoff.
-3. **Show rule retrieval (45 seconds).** Point out that a question such as metal1 spacing retrieves a supported rule ID, its numeric limit, and a source.
-4. **Show geometry and DRC evidence (90 seconds).** In the deterministic demo, show that `b004` has a 0.135 um spacing violation against a 0.140 um minimum. The tool output is scoped to the requested rules.
-5. **Explain verification (60 seconds).** The agent's final answer must match the DRC status, threshold, and available measurements. Passing checks do not have measured passing distances; unavailable scalar markers are not guessed.
-6. **Summarize evaluation honestly (60 seconds).** The fresh frozen-grid comparison used 56 inputs per model and one repetition. A/B/C verdict accuracies were Qwen 46%/58%/100%, GPT-4o 58%/54%/100%, and Gemini 82%/86%/92%. Report the 5 Qwen and 9 Gemini execution errors, GPT-4o's zero errors, the prior-case exposure, and the same-engine oracle limitation. These results are not evidence of independent foundry signoff or run-to-run uncertainty. See [Experiment Results](EXPERIMENT_RESULTS.md).
-7. **Close on next evidence (30 seconds).** The full grids are complete. The next useful validation is a repeated run on independent layouts or a separate held-out test set, not another retry over the same benchmark.
+Target **1:50**, leaving ten seconds of margin. Keep the presenter visibly
+speaking on camera with their **full name displayed** for at least 75 seconds.
+A face-in-camera overlay can remain visible during the demonstration; make it
+large enough to see clearly. Rehearse naturally rather than reading a slide.
+
+| Time | Show and explain |
+|---|---|
+| 0:00–0:25 | Presenter on camera, name displayed: a chip layout must meet geometric rules, but raw violations can be difficult to interpret. DRC Explain connects a question to checker evidence; the model does not replace the checker. |
+| 0:25–1:05 | Keep the presenter visible and speaking while showing actual `run.py demo` output. Point to rule retrieval, the `b004` metal1 spacing measurement of 0.135 µm, and the 0.140 µm minimum. Explain that this deterministic tool demo does **not** call an LLM. |
+| 1:05–1:20 | Still on camera: explain that the agent selects supported checks and submits structured claims; a deterministic verifier checks them against KLayout evidence and renders accepted facts. A correct answer does not prove that the model selected every relevant rule. |
+| 1:20–1:40 | Show a simple A/B/C comparison or the report's results table. Say the results are from a previously exposed benchmark: tool-grounded C scored 50/50 for Qwen3 and GPT-4o and 46/50 for Gemini, with execution errors reported separately. Original run records still need to be restored and independently checked. |
+| 1:40–1:50 | Close: the prototype covers eight curated rules and limited rectangular geometry, not tape-out signoff. External layouts and an independent checker remain future work. |
+
+Show only genuine output from a successful run. If it is prerecorded, label it
+as such; do not imply a tool-only demo is a live agent response.
 
 ## Optional live-agent demonstration
 
@@ -50,9 +58,14 @@ Open `http://127.0.0.1:8765` in a browser. Keep the server running in its termin
 ## Presentation checklist
 
 - [ ] Run `doctor` and the deterministic demo before recording.
+- [ ] Confirm the final video is at most 2:00, with at least 1:00 of real-person
+      on-camera speaking, a clearly visible face, and the presenter's full name.
+- [ ] Upload to public/unlisted YouTube or a Drive link accessible to the
+      instructor; test access in a private browser and include the link in Canvas
+      or the report. Do not invent a link before uploading.
 - [ ] Keep evaluator-only `eval/gold/` out of model-facing material.
 - [ ] Describe `b004` as a known demonstration case, not an untouched test.
 - [ ] Distinguish tool-backed C results from unverified A/B predictions.
 - [ ] Say that a PASS covers selected rules only, not the whole layout or tape-out.
-- [ ] Present the fresh model grids with fixed denominators and accepted/error counts; keep earlier historical grids separate.
+- [ ] Present the historical model grids with fixed denominators and errors; keep separate runs distinct.
 - [ ] Do not show credentials, local environment files, or secret values.

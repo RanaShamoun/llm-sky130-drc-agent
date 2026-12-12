@@ -40,7 +40,7 @@ def verify_answer(answer, evidence, inspected_hash=None):
             "of objects, not strings. PASS/FAIL uses refusal_reason=null."
         )
     verdict = answer["verdict"]
-    if verdict not in {"PASS", "FAIL", "REFUSE"}:
+    if not isinstance(verdict, str) or verdict not in {"PASS", "FAIL", "REFUSE"}:
         raise VerificationError("Invalid verdict.")
     if not isinstance(answer["selections"], list) or not isinstance(
         answer["claims"], list
@@ -58,7 +58,10 @@ def verify_answer(answer, evidence, inspected_hash=None):
             "verdict": "REFUSE",
             "checks": [],
             "selections": [],
-            "explanation": "No geometric verdict issued. " + answer["refusal_reason"],
+            "explanation": (
+                "No geometric verdict issued. The agent declined this request; "
+                "whether refusal is appropriate has not been verified."
+            ),
             "verification_scope": "Refusal has no geometric claims. Whether refusal is appropriate is scored separately.",
         }
     if answer["refusal_reason"] is not None:
@@ -198,7 +201,13 @@ def verify_answer(answer, evidence, inspected_hash=None):
     return {
         "verdict": verdict,
         "checks": verified,
-        "selections": answer["selections"],
+        "selections": [
+            {
+                "rule_id": rule,
+                "justification": "Selected by the model; relevance has not been verified.",
+            }
+            for rule in selected
+        ],
         "explanation": "\n".join(sentences),
         "verification_scope": "Rule IDs, statuses, limits, marker measurements, and overall verdict match tool evidence. Selection relevance/completeness and free-text selection justifications are not certified.",
     }

@@ -13,7 +13,9 @@ This repository is prepared for instructor review. It contains the implementatio
 - Optional Gemini 3.5 Flash-Lite and OpenAI GPT-4o provider adapters are implemented.
 - A/B/C experiment runner supports resumable grids and evaluator-only scoring.
 - On November 25, 2026, 117 automated tests passed and 1 platform-specific test was skipped.
-- A fresh 168-record grid was completed for each of Qwen3 8B, GPT-4o, and Gemini 3.5 Flash-Lite under matching prompt, implementation, and public-input hashes.
+- The `recovered-experiments` branch contains complete 168-record frozen grids for Qwen3 8B, GPT-4o, and Gemini 3.5 Flash-Lite. All 504 records were re-scored and matched their saved metrics; public-input, prompt, and implementation hashes match across models.
+- The copied three-model held-out C runs each contain 81/81 records; their saved metrics were independently recomputed from the records. The copied project includes an environment file: do not stage or share the snapshot without reviewing it for credentials.
+- Three earlier Qwen3, GPT-4o and Llama 3.1 grids each contain all 168 records and were re-scored. Their Qwen prompt and implementation differ from GPT-4o/Llama, so they are not a controlled three-model ranking.
 
 The frozen-grid outcomes are summarized below. Accuracy uses the fixed 50-layout benchmark denominator; probe results and `ERROR` records are reported separately.
 
@@ -25,11 +27,61 @@ The frozen-grid outcomes are summarized below. Accuracy uses the fixed 50-layout
 
 The comparison has one repetition and uses a small, previously exposed benchmark. It is not a foundry-signoff study or a substitute for independent held-out layouts. Gemini's 9 errors included HTTP 503, turn-budget, and protocol failures; its 429 retry count was zero. GPT-4o and Gemini API cost values are estimates or held usage ledgers, not proof of final provider billing.
 
-See [Experiment Results](docs/EXPERIMENT_RESULTS.md), [Course Report Draft](docs/COURSE_REPORT_DRAFT.md), and [Demo Guide](docs/DEMO_GUIDE.md).
+See the [final report](docs/FINAL_REPORT_8PAGE.pdf), [Experiment Results](docs/EXPERIMENT_RESULTS.md), and [Demo Guide](docs/DEMO_GUIDE.md).
 
-## Independent held-out workflow
+## Deterministic baseline and held-out trade-offs
 
-A separate 24-layout held-out set has been generated and labeled with zero construction/oracle mismatches. It is kept outside the original 56-case public and gold benchmark:
+A retrospective baseline selects all rules tied for the highest score from the
+existing lexical retriever and replays those rules against archived full-deck
+reports. It obtained 46/50 verdicts and 30/50 exact selections on the exposed
+benchmark, and 20/24 verdicts and 12/24 exact selections on the held-out
+records. It was designed after inspecting the datasets, uses the same KLayout
+oracle, and does not evaluate refusal probes or live runtime. It is not a
+deployed replacement for the agent.
+
+On the three copied condition-C held-out runs, each covering three repetitions
+of 24 records and three probes, Qwen3, GPT-4o and Gemini had respectively
+0/81, 0/81 and 23/81 errors. Mean latencies were 283.40, 7.33 and 16.53 seconds;
+these include probes and errors. GPT-4o's total application-estimated API cost
+was $1.051; Gemini's total is unknown because 22 records have unknown costs.
+Qwen incurred no API charge, but local hardware and electricity are unmeasured.
+The systems and provider conditions differ; these are observations, not a
+controlled hardware comparison. Details and p95 values are in
+[Held-Out Evaluation](docs/HELDOUT_EVALUATION.md).
+
+After completing [Setup](docs/SETUP.md), reproduce the baseline without overwriting prior results:
+
+```sh
+python scripts/evaluate_retrieval_baseline.py --dataset exposed --output runs/experiments/retrieval-baseline-exposed-new.json
+python scripts/evaluate_retrieval_baseline.py --dataset heldout --output runs/experiments/retrieval-baseline-heldout-new.json
+```
+
+To re-score the complete locally copied historical runs without modifying them:
+
+```sh
+python scripts/audit_heldout_runs.py \
+  --run runs/runs_myLaptop/experiments/heldout-qwen3-c3-20261124 \
+  --run runs/runs_myLaptop/experiments/heldout-gpt4o-c3-20261125 \
+  --run runs/runs_myLaptop/experiments/heldout-gemini35-c3-20261125 \
+  --output runs/experiments/heldout-audit-new.json
+```
+
+Change those paths if the archived runs are stored elsewhere. The scripts reject
+an existing output file; `runs/` is Git-ignored, so preserve outputs separately.
+
+## LoRA feasibility pilot
+
+A small GPU pilot produced an unsupported tape-out claim and is not integrated
+into the agent. A separate LoRA follow-up improved conversion of
+evaluator-provided DRC evidence into verified structured claims; it did not test
+rule selection or the full agent. The agent rejects prose-only answers and
+replaces unverified model refusal reasons and selection justifications in final
+results with deterministic notices. See [LoRA Pilot](docs/LORA_PILOT.md) for
+both experiments, limitations, and reproduction commands.
+
+## Held-out workflow
+
+A separate held-out set has 24 records (15 distinct GDS hashes) and zero construction/oracle mismatches. It is kept outside the original 56-case public and gold benchmark:
 
 - Public layouts and questions: `eval/public/heldout/`
 - Private labels and oracle archive: `eval/gold/heldout/`
@@ -60,9 +112,13 @@ For stronger evidence, add `--repetitions 3` and run each model in a separate, n
 
 ## Benchmark scope and external suites
 
-The benchmark is not derived from a standard open-source SKY130/OpenROAD DRC suite. It is a project-constructed collection of synthetic rectangular layouts plus unsupported-scope probes. Oracle labels come from the pinned upstream KLayout SKY130 DRC deck in `data/sources.lock.json`, but that deck is not a complete installed fabrication PDK and the project does not claim external tape-out signoff. The 24-layout held-out set is mechanically independent from the original public development cases, but it is generated and labeled with the same geometry builder and same KLayout oracle. It therefore provides stronger generalization evidence than the exposed benchmark, not independent oracle or foundry validation.
+The benchmark is not derived from a standard open-source SKY130/OpenROAD DRC suite. It is a project-constructed collection of synthetic rectangular layouts plus unsupported-scope probes. Oracle labels come from the pinned upstream KLayout SKY130 DRC deck in `data/sources.lock.json`, but that deck is not a complete installed fabrication PDK and the project does not claim external tape-out signoff. The 24-record held-out set has no GDS hashes shared with the original benchmark, but uses the same geometry builder and KLayout oracle. It therefore provides stronger separation than the exposed benchmark, not independent oracle or foundry validation.
 
 ## Quick start
+
+First follow [Setup](docs/SETUP.md) to create a Python 3.11+ environment,
+install the required Python packages and standalone KLayout 0.30.13, and fetch
+the pinned deck. The commands below assume setup is complete.
 
 ### Windows
 
@@ -104,7 +160,7 @@ data/                  Pinned sources, rules, layers, and deck hashes
 eval/public/           Layouts and public questions
 eval/gold/             Private labels and oracle evidence
 docs/                  Setup, handoff, report, validation, and demo documents
-runs/                  Generated agent and experiment records, ignored by Git
+runs/                  Recovered tracked grids; other generated runs are ignored by Git
 ```
 
 Give models only `eval/public/`. Keep `eval/gold/` in the evaluator.
@@ -136,13 +192,36 @@ Do not run UI demonstrations while a cloud or local experiment is active.
   --output runs\experiments\final-comparison-gpt4o-20261121
 ```
 
-Full grids are expensive and should only be rerun intentionally. The current fresh results are preserved under:
+Full grids are expensive and should only be rerun intentionally. Historical
+summaries identify these original run directories:
 
 - `runs/experiments/final-comparison-qwen3-20261121/`
 - `runs/experiments/final-comparison-gpt4o-20261121/`
 - `runs/experiments/final-comparison-gemini35-20261121/`
 
-These directories are ignored by Git. Preserve or archive them separately when submitting or sharing the repository.
+The complete records are tracked on `main` at the paths above, having been
+merged from `recovered-experiments`. The earlier copies under
+`runs/runs_myLaptop/experiments/` are incomplete and should not be used as the
+complete frozen grids. Preserve manifests, records (including errors), traces
+and provider metadata. Review files for credentials or private information
+before sharing; never copy `.env` or API keys. Other `runs/` outputs remain
+Git-ignored and need separate archiving.
+
+`experiments score --output <copied-run-directory>` writes `metrics.json` and
+`results.md` into the specified directory, so run it on a working copy, not
+the untouched archive. Compare the regenerated metrics and manifest hashes
+against the paper, and investigate discrepancies rather than overwriting evidence.
+Historical code and data versions may be needed to reproduce historical scores.
+
+## Mapping the report to evidence
+
+| Report result | Code and evidence |
+|---|---|
+| Exposed A/B/C model grids | [Experiment Results](docs/EXPERIMENT_RESULTS.md); complete `final-comparison-*` runs are on `recovered-experiments`. |
+| Repeated held-out condition C | [Held-Out Evaluation](docs/HELDOUT_EVALUATION.md); 243 original records were re-scored locally. Public cases and evaluator labels are under `eval/public/heldout/` and `eval/gold/heldout/`. |
+| Deterministic retrieval baseline | `scripts/evaluate_retrieval_baseline.py`; replayed archived KLayout evidence, not a live-agent timing study. |
+| LoRA pilot and structured-claim conversion | [LoRA Pilot](docs/LORA_PILOT.md), including model revision, data, limitations, and commands. The generated adapter and raw predictions are Git-ignored and must be archived separately. |
+| Verification and evidence checks | `src/drc_explain/verification.py`, `scripts/verify_benchmark.py`, and `scripts/verify_heldout.py`; `python run.py check` runs the tests and archived-evidence checks. |
 
 ## Progress report
 

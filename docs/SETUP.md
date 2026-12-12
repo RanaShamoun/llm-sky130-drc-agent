@@ -28,7 +28,9 @@ If activation is blocked, invoke `.venv\Scripts\python.exe` directly. The root `
 python run.py check
 ```
 
-Expected: 55 tests pass and all 56 saved reports validate. This step uses the Python bindings and archived evidence; the standalone KLayout app is not needed yet.
+The test and benchmark-verification output reports its own counts. This step uses
+the Python bindings and archived evidence; the standalone KLayout app is not
+needed yet.
 
 ## 3. Fetch the pinned rule sources
 

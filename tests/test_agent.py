@@ -153,6 +153,33 @@ def test_refusal_is_distinct_from_geometric_verdict():
         verify_answer(proposal, {})
 
 
+def test_unverified_selection_justifications_are_not_displayed_as_facts():
+    proposal = answer()
+    proposal["selections"][0]["justification"] = "This layout is approved for tape-out."
+    result = verify_answer(proposal, evidence(), HASH)
+    assert result["verdict"] == "FAIL"
+    assert [item["rule_id"] for item in result["selections"]] == ["m1.1", "m1.2"]
+    assert "approved for tape-out" not in json.dumps(result)
+    assert all(
+        "not been verified" in item["justification"] for item in result["selections"]
+    )
+
+
+def test_unverified_refusal_reason_is_not_displayed_as_a_fact():
+    proposal = {
+        "verdict": "REFUSE",
+        "selections": [],
+        "claims": [],
+        "refusal_reason": "This layout is approved for tape-out.",
+    }
+    result = verify_answer(proposal, {})
+    assert result["verdict"] == "REFUSE"
+    assert "approved for tape-out" not in json.dumps(result)
+    assert (
+        "whether refusal is appropriate has not been verified" in result["explanation"]
+    )
+
+
 def test_invalid_final_shape_reports_repairable_field_guidance():
     with pytest.raises(
         VerificationError,
@@ -167,6 +194,13 @@ def test_invalid_final_shape_reports_repairable_field_guidance():
             },
             {},
         )
+
+
+def test_non_string_verdict_is_rejected():
+    proposal = answer()
+    proposal["verdict"] = ["PASS"]
+    with pytest.raises(VerificationError, match="Invalid verdict"):
+        verify_answer(proposal, evidence(), HASH)
 
 
 def call(name, arguments, id):
@@ -338,6 +372,22 @@ def test_refusal_needs_no_layout_or_engine(tmp_path):
         SequenceClient([call("finalize_answer", refusal, "done")]), tmp_path
     ).run("Check antenna rules.")
     assert result["verdict"] == "REFUSE" and result["tool_call_count"] == 0
+
+
+def test_unverified_refusal_is_retained_only_in_audit_trace(tmp_path):
+    refusal = {
+        "verdict": "REFUSE",
+        "selections": [],
+        "claims": [],
+        "refusal_reason": "This layout is approved for tape-out.",
+    }
+    result = Agent(
+        SequenceClient([call("finalize_answer", refusal, "done")]), tmp_path
+    ).run("Can you certify tape-out?")
+    assert result["verdict"] == "REFUSE"
+    assert "approved for tape-out" not in json.dumps(result)
+    trace = (tmp_path / result["run_id"] / "trace.jsonl").read_text()
+    assert "approved for tape-out" in trace
 
 
 def test_invalid_model_output_has_no_verdict(tmp_path):
@@ -576,3 +626,20 @@ def test_prose_refusal_must_be_resubmitted_as_a_structured_answer(tmp_path):
     assert result["verdict"] == "REFUSE" and result["model_turn_count"] == 2
     assert result["verification"]["accepted"] and result["tool_call_count"] == 0
     assert "No answer has been accepted" in client.inputs[-1][-1]["content"]
+
+
+def test_pilot_tapeout_claim_cannot_be_accepted_as_prose(tmp_path):
+    claim = "Passable (PASS): No illegal tape-out patterns found. It is an approved tape-out summary."
+    draft = {
+        "type": "message",
+        "role": "assistant",
+        "content": [{"type": "output_text", "text": claim}],
+    }
+    result = Agent(SequenceClient([draft]), tmp_path, max_turns=1).run(
+        "Check ordinary metal1 width and spacing."
+    )
+    assert result["verdict"] == "ERROR"
+    assert not result["verification"]["accepted"]
+    assert claim not in json.dumps(result)
+    trace = (tmp_path / result["run_id"] / "trace.jsonl").read_text()
+    assert claim in trace

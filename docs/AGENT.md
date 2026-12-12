@@ -53,7 +53,7 @@ The Ollama adapter also unwraps `selections` and `claims` when a local model ret
 
 5. Renders the authoritative plain-language explanation from the verified facts, with immutable rule source links and original marker evidence. Unsupported claims are rejected; a model can correct its proposal within the turn budget. A tool failure or exhausted budget produces ERROR, never PASS.
 
-PASS and FAIL apply only to the model-selected rules. The verifier cannot prove that the model selected every relevant rule; that remains a benchmark metric. Selection justifications and refusal reasons are model-written text and are not certified geometric facts. Numeric passing distances are never invented. The final explanation is a deterministic rendering of accepted model claims, not unrestricted model prose; state this in the report.
+PASS and FAIL apply only to the model-selected rules. The verifier cannot prove that the model selected every relevant rule; that remains a benchmark metric. Model-written selection justifications and refusal reasons are not certified facts, so the final result replaces them with deterministic notices. The original model output remains in the audit trace and must not be treated as verified. REFUSE still means the model declined; the verifier does not establish whether refusal was appropriate. Numeric passing distances are never invented. The final explanation is a deterministic rendering of accepted model claims, not unrestricted model prose; state this in the report.
 
 ## Files and outputs
 

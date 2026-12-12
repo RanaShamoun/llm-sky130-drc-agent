@@ -1,6 +1,25 @@
 # Experiment Results and Remaining Evaluation Gaps
 
-This report summarizes the Qwen3 8B full grid, the GPT-4o and Llama 3.1 8B full grids completed November 20-21, 2026, and the separate Llama protocol-retry smoke. The raw experiment directories are under `runs/experiments/`, which is ignored by Git; preserve those records and manifests separately when preparing a submission. The full grids share the same 56 cases, conditions, and one repetition. However, Qwen's prompt and implementation hashes differ from the matching GPT-4o/Llama hashes, so the three runs do not constitute a fully controlled three-model comparison. Report the Qwen results as contextual evidence, not as a strict model-only ranking against the other two.
+This report summarizes the Qwen3 8B full grid, the GPT-4o and Llama 3.1 8B full grids completed November 20-21, 2026, and the separate Llama protocol-retry smoke. Experiment directories are under `runs/`, which ignores new files by default; the recovered frozen-grid files were explicitly tracked and merged into `main`. Preserve other records and manifests separately when preparing a submission. The full grids share the same 56 cases, conditions, and one repetition. However, Qwen's prompt and implementation hashes differ from the matching GPT-4o/Llama hashes, so the three runs do not constitute a fully controlled three-model comparison. Report the Qwen results as contextual evidence, not as a strict model-only ranking against the other two.
+
+**Recovered-record audit, December 12:** The `recovered-experiments` branch
+contains all 168 records for each frozen grid. Their public-input, prompt and
+implementation hashes match across models; re-scoring all 504 records reproduced
+every saved metric within numerical rounding. The earlier local laptop copies
+were incomplete and are not the source of this audit. The earlier `main`,
+`gpt4o-full-20261120`, and `llama31-full-20261121` grids each contain all 168
+records; their public-input hashes and all saved metrics were re-checked with
+the current scorer. GPT-4o and Llama share a prompt and implementation, but
+Qwen differs, so these earlier runs do not support a controlled three-model
+ranking. The original three-model held-out C copies each contain 81/81 records,
+and their metrics were also re-scored; see [Held-Out Evaluation](HELDOUT_EVALUATION.md).
+
+An exploratory deterministic lexical-retrieval baseline, replayed against the
+archived full-deck reports, scored 46/50 exposed benchmark verdicts with 30/50
+exact selections, and 20/24 held-out verdicts with 12/24 exact selections.
+It was designed after the dataset was inspected, does not measure live runtime
+or refusal probes, and shares the same oracle. See the [README](../README.md)
+for reproduction commands and full limitations.
 
 ## Main Qwen3 A/B/C Run
 
@@ -86,6 +105,9 @@ A planned 16-case-per-model rerun was paused at the user's request at that time.
 
 ## Remaining Work
 
+This section describes the earlier, non-matching grids; the later frozen-grid
+comparison below addresses the matching-protocol issue for one repetition.
+
 1. If a strictly controlled three-model comparison is required, freeze one prompt and implementation and rerun all selected models consistently. The current runs are exploratory; preserve them and use a new output directory for any rerun. Do not start another full run unless it is approved and necessary.
 2. Use [the course report draft](COURSE_REPORT_DRAFT.md) and [the demo guide](DEMO_GUIDE.md) to finish the written and recorded deliverables. Clearly distinguish accepted outputs, errors, and accuracy denominators.
 3. Choose which existing analysis scripts, plots, and generated layouts are intended submission artifacts. Do not add all untracked files automatically.
@@ -106,7 +128,21 @@ Accepted counts use all 56 records, while accuracy remains a fixed 50-case bench
 - Qwen3: 168/168 completed, 5 errors (3 B and 2 C). C scored 50/50 benchmark verdicts and completed 54/56 records; this is the strongest Qwen C result in the frozen-grid set.
 - Gemini: 168/168 completed, 9 errors (3 A HTTP 503s, 2 B turn-budget failures, and 4 C protocol failures). C scored 46/50 benchmark verdicts and 52/56 accepted records.
 
-The raw records and manifests are under `runs/experiments/final-comparison-{qwen3,gpt4o,gemini35}-20261121/`. Do not pool these results with historical full grids or diagnostic runs: the implementation and prompt versions differ.
+The complete manifests and records are under `runs/experiments/final-comparison-{qwen3,gpt4o,gemini35}-20261121/` on the `recovered-experiments` branch. Do not pool these results with historical full grids or diagnostic runs: the implementation and prompt versions differ.
+
+The re-scored condition-C runs had the following observed latencies and costs;
+each includes all 56 records, including refusals and errors. p95 uses nearest
+rank. These are one-repetition observations on different provider/hardware
+setups, not controlled hardware benchmarks.
+
+| Model | Mean | p95 | Errors | Recorded API cost |
+|---|---:|---:|---:|---:|
+| Qwen3 8B | 326.41 s | 802.18 s | 2/56 | $0 API; local costs unmeasured |
+| GPT-4o | 13.31 s | 18.43 s | 0/56 | $0.774 estimated |
+| Gemini 3.5 Flash-Lite | 20.88 s | 31.03 s | 4/56 | $0.149 estimated |
+
+These are application estimates, not provider bills; Gemini's A-condition
+total remains unknown because some failed records have unknown costs.
 
 Gemini experiment support defaults to `gemini-3.5-flash-lite`, records model-specific paid-tier estimates and uses a persisted reservation ledger; its `--api-budget-usd` option is an application-level estimate guard, not a Google billing cap. The adapter retains `gemini-2.5-flash` pricing for historical compatibility. In a separate three-case diagnostic, A produced correct predictions for all three layouts. After the adapter began preserving `thoughtSignature`, B completed b004/b026 but exhausted its eight-turn limit on b037 after repeatedly omitting geometric claims. C produced verifier-accepted results for b004/b026 and an isolated b037 retry after its first attempt received HTTP 429. These diagnostic outcomes are not full-grid results; report the B b037 reliability error rather than selectively retrying it. Earlier 2.5 attempts failed on schema conversion and then HTTP 404. Google lists 3.5 Flash-Lite as stable, with standard paid-tier rates of $0.30/1M input, $0.03/1M cached input, and $2.50/1M output tokens as of November 21, 2026. See Google's [model page](https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite) and [pricing](https://ai.google.dev/gemini-api/docs/pricing#gemini-3.5-flash-lite).
 
@@ -115,6 +151,11 @@ On November 21, 2026, the user's AI Studio Free-tier page showed peak Gemini 3.5
 This rate-limit handling changes the implementation hash. The existing Gemini pilot records must remain historical; for an apples-to-apples three-model comparison, run fresh Qwen, GPT-4o, and Gemini grids under this frozen code, using identical cases, conditions, and repetitions. Do not selectively retry individual model failures when scoring the comparison.
 
 ## Independent held-out dataset
+
+A later hash audit found that the 24 held-out records contain only 15 distinct
+GDS hashes. Historical 24-case results below retain their original denominators,
+but the repeated hashes are not independent layouts; see
+[Held-Out Evaluation](HELDOUT_EVALUATION.md).
 
 A separate 24-layout held-out dataset and three refusal probes are now available under `eval/public/heldout/` and `eval/gold/heldout/`. It contains 6 near-boundary cases, 3 pass/fail pairs, 6 competing-rule layouts, and 6 conditional-enclosure layouts. The 24 private oracle labels passed construction checks with zero mismatches and are archived for native-RDB verification.
 
@@ -181,4 +222,4 @@ answer quality. Raw records are in
 
 After adding the throttle, a fresh single-record A/b004 smoke in `runs/experiments/gemini35-throttle-smoke-20261121-1610/` returned the expected FAIL prediction with model version `gemini-3.5-flash-lite`, one request attempt, zero 429 retries, and zero pacing wait. Its recorded $0.0006534 is the runner's standard paid-tier estimate, not a Google billing confirmation; the Free-tier dashboard is authoritative for actual charges. This A-condition smoke is unverified by design and is not rate-limit stress evidence or a full-grid result.
 
-The saved full-grid aggregates and records inspected for this report are local under `runs/experiments/main/`, `runs/experiments/gpt4o-full-20261120/`, and `runs/experiments/llama31-full-20261121/`. The later retry smoke and historical pilot/comparison outputs are in their own directories. These ignored raw records should be retained for reproducibility but are not automatically included in a Git submission.
+The complete earlier full-grid copies are local under `runs/runs_myLaptop/experiments/main/`, `runs/runs_myLaptop/experiments/gpt4o-full-20261120/`, and `runs/runs_myLaptop/experiments/llama31-full-20261121/`. The later retry smoke and historical pilot/comparison outputs are in their own directories. These ignored raw records should be retained for reproducibility but are not automatically included in a Git submission.

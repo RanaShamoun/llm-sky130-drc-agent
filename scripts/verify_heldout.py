@@ -58,8 +58,11 @@ for label in labels:
             )
     checks.append(label["case_id"])
 
+unique_hashes = len({label["gds_sha256"] for label in labels})
 summary = {
     "heldout_layouts": len(checks),
+    "unique_gds_hashes": unique_hashes,
+    "duplicate_gds_hash_records": len(labels) - unique_hashes,
     "case_ids": checks,
     "native_rdb_verified": True,
     "construction_mismatches": 0,

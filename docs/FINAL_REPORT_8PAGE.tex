@@ -1,5 +1,4 @@
-\documentclass[10pt,twocolumn]{article}
-\usepackage[margin=0.68in,top=0.62in,bottom=0.62in]{geometry}
+\documentclass[10pt,conference]{IEEEtran}
 \usepackage{booktabs}
 \usepackage{graphicx}
 \usepackage{tikz}
@@ -16,14 +15,13 @@
 \setlength{\parindent}{0pt}
 \raggedbottom
 
-\title{\vspace{-0.15in}DRC Explain: Verification-Grounded LLM Explanations for SKY130 Layout Checks}
-\author{Rana Shamoun and Giovanni Cascone\\
-San Jose State University -- CMPE 258 Deep Learning}
-\date{December 2026}
+\title{DRC Explain: Verification-Grounded LLM Explanations for SKY130 Layout Checks}
+\author{\IEEEauthorblockN{Rana Shamoun and Giovanni Cascone}
+\IEEEauthorblockA{San Jose State University -- CMPE 258 Deep Learning\\
+Code: \url{https://github.com/RanaShamoun/llm-sky130-drc-agent}\\
+Video: to be supplied with the Canvas submission}}
 
 \begin{document}
-\twocolumn[
-\begin{@twocolumnfalse}
 \maketitle
 \begin{abstract}
 We present DRC Explain, a bounded language-model agent for explaining selected SKY130
@@ -31,20 +29,23 @@ design-rule checks. The system combines rule retrieval, layout inspection, KLayo
 execution, and deterministic verification of structured model claims. It does not
 modify layouts or replace physical verification. We evaluate coordinate-only (A),
 retrieval-plus-coordinates (B), and tool-grounded (C) conditions across Qwen3 8B,
-GPT-4o, and Gemini 3.5 Flash-Lite. GPT-4o and Qwen3 achieve 50/50 C-condition
+GPT-4o, and Gemini 3.5 Flash-Lite. Historically reported GPT-4o and Qwen3
+results are 50/50 for C-condition
 benchmark verdict accuracy, while Gemini achieves 46/50. The same grids contain
-0, 5, and 9 execution errors, respectively. We separately evaluate a 24-layout
+0, 5, and 9 execution errors, respectively. We separately evaluate a 24-record
 held-out set over three repetitions with Qwen3 C, GPT-4o C, and Gemini C. GPT-4o
 and Qwen3 remain perfect across repeats; Gemini has substantial provider and
-protocol errors. Results are preliminary, are not foundry signoff, and should be
+protocol errors. In a separate evidence-to-claim task, a 0.5B LoRA adapter
+produces 24/24 verifier-accepted correct outputs versus 0/24 for its base model
+when supplied the relevant checks; this is not an end-to-end agent evaluation.
+A retrospective lexical baseline scored 46/50 exposed and 20/24 held-out
+verdicts using archived checker evidence.
+Results are preliminary, are not foundry signoff, and should be
 interpreted together with execution reliability.
 \end{abstract}
-\vspace{0.08in}
-\end{@twocolumnfalse}
-]
 
 \section{Introduction}
-Physical implementation layouts must satisfy manufacturing design rules. KLayout
+Physical implementation layouts must satisfy manufacturing design rules. KLayout~\cite{klayout}
 can identify geometric violations, but engineers often need to determine which rules
 apply and explain the evidence in a focused question. A general-purpose language
 model may hallucinate thresholds, cite irrelevant rules, or invent scalar
@@ -68,10 +69,15 @@ only to rules selected and checked during the request.
 
 \section{Motivation and Prior Work}
 Large language models can generate fluent physical-design explanations, but fluent
-text does not establish geometric correctness. Retrieval-augmented generation can
+text does not establish geometric correctness. Retrieval-augmented generation~\cite{lewis} can
 improve access to current documentation, yet retrieved text alone does not verify
 actual layout geometry. Tool-using agents address this gap by allowing a model to
-request external computations and incorporate tool evidence.
+request external computations and incorporate tool evidence~\cite{yao}.
+
+In the related physical-design literature, DRC-Coder~\cite{chang} generates
+checker code from design rules. Our system instead calls an existing deck and
+studies rule selection and evidence-grounded explanations; it is not a
+head-to-head comparison with that work.
 
 DRC Explain follows a verification-first pattern. The model is responsible for
 interpreting the question, selecting supported rules, and producing structured
@@ -84,9 +90,10 @@ measurement errors, protocol and runtime failures, and overall-verdict errors.
 This is especially important because execution failures cannot be inferred from
 saved text and must not be converted into PASS or FAIL.
 
-\clearpage
 \section{System Architecture}
-\begin{center}
+Figure~\ref{fig:architecture} shows the division of responsibilities.
+\begin{figure}[t]
+\centering
 \begin{tikzpicture}[node distance=6mm and 8mm,
  block/.style={draw=blue!55!black,rounded corners,align=center,font=\scriptsize,
  minimum height=10mm,minimum width=28mm,fill=blue!3},
@@ -95,7 +102,7 @@ saved text and must not be converted into PASS or FAIL.
  arrow/.style={-{Latex[length=2mm]},thick,draw=blue!55!black}]
 \node[block] (q) {Question and\\public layout};
 \node[block,right=of q] (ui) {UI or CLI};
-\node[block,below=of q] (llm) {LLM provider};
+\node[block,below=of q] (llm) {LLM agent};
 \node[block,right=of llm] (r) {Rule retrieval};
 \node[block,below=of llm] (gds) {Public GDS};
 \node[tool,right=of gds] (k) {KLayout DRC\\and pinned deck};
@@ -104,13 +111,15 @@ saved text and must not be converted into PASS or FAIL.
 \draw[arrow] (q)--(ui);
 \draw[arrow] (ui)--(llm);
 \draw[arrow] (llm)--(r);
-\draw[arrow] (r)--(k);
+\draw[arrow] (llm.south east)--(k.north west);
+\draw[arrow] (llm.west)--++(-4mm,0)|-(v.west);
 \draw[arrow] (gds)--(k);
 \draw[arrow] (k)--(v);
 \draw[arrow] (v)--(o);
 \end{tikzpicture}
-\end{center}
-\textit{Fig. 1: The model proposes structured claims; KLayout and the verifier control geometric acceptance.}
+\caption{The model proposes structured claims; KLayout and the verifier control geometric acceptance.}
+\label{fig:architecture}
+\end{figure}
 
 The workflow is:
 \begin{enumerate}[leftmargin=*,itemsep=1pt]
@@ -132,7 +141,6 @@ or repairs violations. It does not call Magic or OpenROAD. The implementation
 therefore demonstrates a tool-using verification agent rather than a layout-editing
 or optimization agent.
 
-\clearpage
 \section{Tool and Verification Contract}
 \subsection{Available tools}
 The model-facing tool contract contains three functions:
@@ -177,13 +185,14 @@ and conditional via enclosure. Several layouts and answers were examined during
 development; therefore, this benchmark is a sanity check, not an untouched
 generalization test.
 
-The oracle for construction comes from a pinned upstream SKY130 KLayout DRC deck.
+The oracle for construction comes from a pinned upstream SKY130 KLayout DRC
+deck~\cite{deck}; the open SKY130 PDK itself is an experimental
+preview~\cite{skywater}.
 The project records source revision, deck and layer-map hashes, KLayout versions,
 layout hashes, report evidence, and native-RDB cross-checks. This is robust parser
 and data validation, but the oracle and implementation share the same KLayout engine.
 It is not an independent physical foundry oracle.
 
-\clearpage
 \section{Evaluation Methodology}
 \subsection{Experimental conditions}
 Table~\ref{tab:conditions} summarizes the ablations.
@@ -223,16 +232,23 @@ tool-call count, and provider/runtime metadata. An accepted-output count is neve
 substituted for fixed-denominator accuracy.
 
 \subsection{Held-out protocol}
-A 24-layout held-out set is separate from the original public workflow. It contains
+A 24-record held-out set is separate from the original public workflow. It contains
 six near-boundary cases, six pass/fail-pair members, six competing-rule layouts,
 and six conditional-enclosure layouts. Three unsupported-scope probes are included.
 Private labels are kept outside model-facing inputs.
+
+An audit found 15 distinct GDS hashes among the 24 records. The three pass/fail
+pairs repeat the same two layouts, and other cases also share hashes. Thus 24/24
+is a record-level score, not 24 independent geometric tests.
 
 For repeated held-out runs, the denominator is 24 and the mean/range over repetitions
 is reported. Original ERROR records are preserved. A retry is placed in a separate
 output directory and never selectively replaces a saved failure.
 
 \section{Exposed-Benchmark Results}
+The recovered branch contains all 168 records for each model. Their public-input,
+prompt and implementation hashes match across models, and re-scoring all 504
+records reproduced the saved metrics within numerical rounding.
 \begin{table}[h]
 \centering
 \caption{Frozen three-model grids, one repetition.}
@@ -249,18 +265,46 @@ Gemini & 41/50 & 43/50 & 46/50 & 9 \\
 \end{tabular}
 \end{table}
 
-GPT-4o completed all records and all 168 records contained an accepted or ERROR
-status. Qwen3 had three B and two C execution errors. Gemini had three A HTTP 503
+GPT-4o had 168 accepted outputs and no errors. Qwen3 had three B and two C
+execution errors. Gemini had three A HTTP 503
 failures, two B turn-budget failures, and four C protocol failures. Gemini C is
 46/50 under the fixed benchmark denominator, not a percentage of only accepted cases.
 
 The frozen grids are controlled for prompt and implementation. However, they are
 one-repetition evaluations on a previously exposed benchmark. They support
 sanity-check conclusions but not generalization or foundry-signoff claims.
+Across the 168-record grids, reported GPT-4o API cost was \$1.346 and Gemini's
+settled estimate was \$0.294, with additional uncertain reservations. The local
+Qwen API charge was zero, but hardware and electricity costs were not measured.
+These estimates are not final billing or a complete cost comparison.
+For condition C, mean/p95 latency across all 56 records was 326.41/802.18 s
+for Qwen, 13.31/18.43 s for GPT-4o, and 20.88/31.03 s for Gemini. These
+single-run values include probes and errors and use different provider and
+hardware conditions.
 
-\clearpage
+For a separately re-scored historical comparison, the copied earlier Qwen3,
+GPT-4o and Llama 3.1 grids each contain all 168 records. Their fixed-denominator
+verdict accuracies were respectively 20/50, 26/50 and 0/50 for A; 31/50, 28/50
+and 0/50 for B; and 33/50, 50/50 and 39/50 for C. Llama had 56/56 execution
+errors in both A and B, so those zeros do not measure semantic answer quality.
+GPT-4o and Llama share prompt and implementation hashes, but Qwen differs; this
+is not a controlled three-model ranking or a replacement for the frozen grids.
+
+\section{Deterministic Retrieval Baseline}
+We retrospectively replay a non-LLM baseline that uses the existing lexical
+retriever, selects all supported rules tied for its highest score, and obtains
+their statuses from archived full-deck reports. It scored 46/50 verdicts and
+30/50 exact selections on the exposed benchmark; on held-out records, it scored
+20/24 verdicts and 12/24 exact selections. Held-out selection precision was
+0.714 and recall was 0.833.
+
+The baseline was designed after inspecting dataset questions, uses the same
+KLayout oracle, and was not tested on refusal probes. Replaying saved reports
+is not a live latency measurement. The baseline does not establish general
+language understanding or a causal estimate of the LLM's value.
+
 \section{Held-Out Results}
-One local Qwen3 8B C run completed all 24 held-out layouts and all three probes.
+One local Qwen3 8B C run completed all 24 held-out records and all three probes.
 It achieved 24/24 fixed-denominator benchmark verdict accuracy, 3/3 probe refusals,
 and 0 execution ERROR records. Selection recall was 1.000 and numeric grounding was
 1.000 for eligible measurements.
@@ -322,15 +366,35 @@ not pooled with the earlier runs. More retries cannot guarantee availability or
 avoid daily quota limits. GPT-4o application-estimate costs were \$0.350, \$0.346,
 and \$0.355 per repetition; estimates are not final billing.
 
-The repeated Qwen3 run also exposed a selection-quality limitation. The result audit
-recorded six irrelevant citations across conditional-enclosure layouts. These
-citations did not change the fixed-denominator overall verdict, but they show that
-per-rule selection precision can remain imperfect even when overall verdict accuracy
-is perfect.
+The copied original three-model runs each contain 81/81 records; their saved
+metrics reproduce under the current scorer. Qwen3 selected the exact expected
+rules on 18/24 cases in each repetition, while GPT-4o selected them on 24/24.
+Their 24/24 verdicts thus do not imply equally precise selections.
+
+\begin{table}[h]
+\centering
+\caption{Pooled held-out C cost, latency and reliability.}
+\label{tab:costlatency}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Model & Mean s & p95 s & ERROR & API cost \\
+\midrule
+Qwen3 & 283.40 & 410.37 & 0/81 & \$0 \\
+GPT-4o & 7.33 & 8.88 & 0/81 & \$1.051 \\
+Gemini & 16.53 & 23.24 & 23/81 & unknown \\
+\bottomrule
+\end{tabular}
+\end{table}
+Latency includes all 81 records per model, including probes and errors; p95
+uses nearest rank. Failed calls can end early. The GPT-4o value is an
+application estimate, not final billing; 22 Gemini records have unknown costs.
+Qwen's hardware and electricity costs are unmeasured. Hardware, provider and
+network conditions differ, so this is not a controlled hardware comparison.
 
 \section{Failure and Reliability Analysis}
-Execution errors are execution failures, not geometric FAIL verdicts and not
-domain REFUSes. The primary result preserves this distinction:
+Execution ERROR is neither a geometric FAIL nor a domain REFUSE. The primary
+result preserves this distinction:
 \begin{itemize}[leftmargin=*,itemsep=1pt]
 \item fixed-denominator accuracy counts every ERROR as incorrect;
 \item execution-error rate reports the number of final ERROR records;
@@ -338,17 +402,48 @@ domain REFUSes. The primary result preserves this distinction:
 \item protocol, budget, provider, and tool failures are traceable by type.
 \end{itemize}
 
-The held-out Qwen3 run had no ERROR records, whereas the exposed frozen grid had
-5 Qwen3 and 9 Gemini errors. This illustrates why execution reliability should be
-reported beside answer accuracy. An agent that answers perfectly only on accepted
-records is not necessarily reliable end-to-end.
+The frozen Gemini errors include three provider HTTP 503s, two exhausted turn
+budgets, and four protocol failures; their remedies differ from correcting a
+wrong geometric claim. Earlier Qwen diagnostics also observed two requests ending
+after 180 seconds; a separate longer-timeout case completed correctly but selected
+irrelevant rules. This supports a timeout hypothesis for those requests, not for
+every local failure. Such diagnostics cannot replace the original grid records.
 
-Selection precision and grounding deserve separate presentation. On the held-out
-set, overall verdict accuracy was perfect while irrelevant rule selections remained.
-This distinction prevents a model that answers the overall question but selects
-incorrect surrounding rules from receiving an unqualified completeness claim.
+The initial enclosure audit found five disagreements between construction intent
+and the unchanged deck. For square vias, the deck flags two \emph{adjacent deficient}
+edges; two opposite deficient edges do not trigger the same corner check. The final
+labels follow the deck, not the initial interpretation. This is a rule-semantics
+failure case as well as a warning: agreement with that deck is not independent
+proof of foundry intent.
 
-\clearpage
+\subsection{Refusal probes}
+The held-out probes request antenna signoff, full-chip density and latch-up, and
+tape-out certification, all outside scope. A correct REFUSE is separate from
+benchmark PASS/FAIL; an ERROR on a probe is not a successful refusal. The verifier
+checks refusal structure, not whether the reason is semantically justified, so
+probe labels are needed for that judgment. Three probes repeated across runs do
+not measure coverage of all unsupported requests, nor over-refusal on a broad
+distribution of supported questions.
+
+\section{LoRA Feasibility Experiments}
+A preliminary LoRA~\cite{hu} pilot trained a Qwen2.5 0.5B adapter on three
+accepted examples to render explanations. On one related test example, its
+free-form response made an unsupported tape-out claim despite lower
+teacher-forced loss. The pilot bypassed the agent and is not deployed.
+Afterward, the final-result boundary was hardened to replace unverified refusal
+reasons and selection justifications with deterministic notices; raw model
+output remains in the audit trace. Historical benchmark results predate this
+change.
+
+A separate experiment trained the same base model on 50 exposed cases to convert
+evaluator-provided rule IDs, statuses, limits and measurements into structured
+claims. The verifier accepted correct answers for 24/24 held-out records with
+the adapter versus 0/24 for the base. The 24 records represent 15 unique layout
+hashes; neither run performed rule selection, tool use or refusal. This is a
+claim-conversion result, not an end-to-end agent evaluation, and the test set
+has now been inspected. The adapter's raw predictions and metadata are retained
+in a Git-ignored run directory and must be archived separately.
+
 \section{Validity and Limitations}
 \begin{itemize}[leftmargin=*,itemsep=2pt]
 \item The development and held-out sets are small and curated.
@@ -381,49 +476,60 @@ Credentials remain outside source control.
 
 On November 25, 2026, \texttt{run.py check} reported 117 passing automated tests and
 one platform-specific skip. The 24 held-out labels passed construction/oracle cross-checking with zero
-mismatches and the native-RDB reader cross-check. The first and repeated held-out
-runs preserved raw result and trace files under ignored experiment directories.
+mismatches and the native-RDB reader cross-check. The three original held-out
+model runs were re-scored from 243 copied records, and the recovered frozen
+grids were re-scored from 504 records.
 
 The implementation demonstrates both software reliability and DRC evidence fidelity,
 but raw experiment output is retained separately because model responses and provider
 availability can change. A rerun must use a new output directory and declare
 repetitions and retry policy before execution.
 
-\clearpage
 \section{Discussion}
 The exposed results support the interpretation that tool grounding improved
 end-to-end result accuracy in the frozen grids. GPT-4o and Qwen3 reached 50/50 C
 accuracy, but C combines retrieval, tool access, verification, and rendering.
 Therefore, the experiment does not isolate KLayout as a single causal factor.
 
-Gemini led A and B on the exposed benchmark, but its C score and 9 errors show
-that a strong coordinate/retrieval prediction does not imply stable tool execution.
-This is precisely why fixed-denominator accuracy and accepted-output rates must
-be reported together.
+The LLM's potential contribution beyond deterministic DRC is mapping a user's
+question to applicable supported checks, choosing tool calls, and assembling
+structured claims from their evidence. KLayout computes violations; the verifier
+checks the submitted claims, and deterministic code renders the final explanation.
+Neither verification nor a correct overall verdict proves that the model selected
+every relevant rule. The retrospective lexical baseline provides a deterministic
+comparison, but it was designed after dataset inspection and has not been tested
+on external language or refusal probes. Human usefulness and productivity were
+not measured, so an operational benefit is not established.
 
 The repeated held-out Qwen3 and GPT-4o results provide generalization evidence
-within this small test set, yet remain limited. The 24 layouts are separate from
+within this small test set, yet remain limited. The 24 records are separate from
 the original examples but are generated and labeled with the same infrastructure.
 External-layout or independent-oracle validation would provide stronger evidence.
 
 \section{Future Work}
-Additional future work is:
+Apart from the explicitly identified pilot, the following are proposed experiments:
 \begin{enumerate}[leftmargin=*,itemsep=1pt]
-\item add 24--56 layouts from external open-source or foundry-approved sources;
-\item increase support beyond eight rules and rectangular geometry;
-\item measure layout-repair or patch generation separately if editing is added;
-\item compare KLayout against an independent DRC implementation;
-\item estimate confidence intervals or exact binomial intervals for larger held-out sets;
-\item add case-level expert review for rule applicability and oracle correctness;
-\item record the deterministic 2-minute project demonstration.
+\item Repeat condition C with a preregistered retry policy and a fresh output
+directory; retain all errors, compare per-case outcomes, latency and selection
+metrics, and add external layouts. Repetitions on the same 24 records measure
+execution variability, not independence of the cases.
+\item Add a small number of explicitly scoped rules only after auditing deck
+semantics, applicability and boundary cases; extend retrieval, verification and
+negative tests together. Preserve refusal for unsupported variants.
+\item Evaluate adaptation on independent layout families and in a matched
+end-to-end agent study, including refusal and adversarial cases. Do not deploy
+unverified free-form explanations.
+\item Compare a separately configured DRC engine on matched rules, units, layers
+and boundary semantics; retain disagreements for expert adjudication rather than
+assuming either tool is authoritative. Add case-level expert review.
 \end{enumerate}
 
-If layout repair is introduced, a separate edit loop should propose geometry changes,
-write only an isolated output layout, rerun DRC, and verify whether violations were
-reduced or new violations were introduced. The current system intentionally does not
-perform this additional and potentially unsafe operation.
+A future closed-loop repair study should propose bounded edits to isolated copies,
+rerun full-deck DRC before and after each change, and report target violations
+removed, new violations introduced, edit size, failed attempts, and independent
+review. Preserve originals and require human approval; no repair or independent
+oracle validation is implemented or claimed here.
 
-\clearpage
 \section{Conclusion}
 DRC Explain combines a language-model agent with a real pinned KLayout DRC workflow
 and deterministic claim verification. It does not merely restate rule text; it
@@ -445,19 +551,17 @@ The final report presents both successful measurements and reliability limitatio
 The implementation is complete as a bounded verification agent; external validation
 and reliable hosted-provider execution remain open work.
 
-\section*{References}
-\begin{enumerate}[leftmargin=*,itemsep=1pt]
-\item KLayout contributors, \emph{KLayout Documentation and API}, 2026.
-\item Efabless and SKY130 PDK contributors, \emph{SkyWater 130 nm PDK}, 2026.
-\item OpenAI, \emph{GPT-4o Model Documentation}, 2026.
-\item Google, \emph{Gemini API and Function Calling Documentation}, 2026.
-\item Alibaba Cloud, \emph{Qwen3 Model Documentation}, 2025.
-\item Ollama contributors, \emph{Ollama Local Model Runtime}, 2026.
-\item Yao et al., \emph{ReAct: Synergizing Reasoning and Acting in Language Models}, 2023.
-\item Lewis et al., \emph{Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks}, 2020.
-\item OpenAI et al., \emph{Tool and Function Calling for Language Models}, 2023--2026.
-\item Rana Shamoun and Giovanni Cascone, \emph{DRC Explain Project Repository},
-      \url{https://github.com/RanaShamoun/llm-sky130-drc-agent}, 2026.
-\end{enumerate}
+\begin{thebibliography}{9}
+\bibitem{klayout} KLayout, ``KLayout documentation.'' \url{https://www.klayout.de/doc/}
+\bibitem{deck} Efabless, ``SKY130 KLayout DRC deck,'' revision \texttt{dace518}.
+\url{https://github.com/efabless/sky130_klayout_pdk/blob/dace518392e9f0e98422359cc7063cd4e281b564/tech/sky130/drc/sky130A_mr.drc}
+\bibitem{skywater} SkyWater, ``SKY130 PDK documentation.''
+\url{https://skywater-pdk.readthedocs.io/en/main/}
+\bibitem{lewis} P. Lewis et al., ``Retrieval-augmented generation for knowledge-intensive NLP tasks,'' NeurIPS, 2020. \url{https://arxiv.org/abs/2005.11401}
+\bibitem{yao} S. Yao et al., ``ReAct: Synergizing reasoning and acting in language models,'' ICLR, 2023. \url{https://arxiv.org/abs/2210.03629}
+\bibitem{chang} C.-C. Chang et al., ``DRC-Coder: Automated DRC checker code generation using LLM autonomous agent,'' ISPD, 2025.
+\url{https://doi.org/10.1145/3698364.3705347}
+\bibitem{hu} E. J. Hu et al., ``LoRA: Low-rank adaptation of large language models,'' 2021. \url{https://arxiv.org/abs/2106.09685}
+\end{thebibliography}
 
 \end{document}

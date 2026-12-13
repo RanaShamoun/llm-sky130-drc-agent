@@ -135,6 +135,32 @@ it with the preserved checker reports in a new output file:
 python scripts/evaluate_retrieval_baseline.py --dataset candidate --reports-dir runs/experiments/synthetic-candidate-final-20261212 --output runs/experiments/candidate-baseline-new.json
 ```
 
+#### Exploratory negation stress test
+
+We also tested lexical rule selection on 40 paired candidate records: each
+reuses the original layout and label, but adds an explicit exclusion of the
+other width/spacing check (for example, "check only width; do not check
+spacing"). The baseline selected exactly the intended rule on **40/40 original
+records** and **0/40 revised records**. It selected both width and spacing in
+every revised record: 40 extra rule selections and no missing intended rules.
+There are only **four distinct question pairs**, each repeated across ten
+layouts; exact selection is 4/4 original versus 0/4 revised unique pairs.
+
+The questions were deliberately designed after inspecting the lexical
+baseline. This is a targeted, non-preregistered diagnostic, not an independent
+test of general language understanding, geometric verdicts, refusal, or model
+performance. It identifies a limitation of this particular baseline, not an
+LLM advantage: no model has been evaluated on these questions.
+
+The [paired inputs](../eval/public/selection-stress-20261212/cases.json) and
+[per-record results](../eval/gold/review/selection-stress-20261212.json)
+include hashes for the data, rules, and code. To rerun the selection audit
+without overwriting saved results:
+
+```sh
+python scripts/audit_negation_selection.py evaluate --output runs/experiments/selection-stress-new.json
+```
+
 Public inputs are in [`eval/public/synthetic-candidate-20261212/`](../eval/public/synthetic-candidate-20261212/)
 and evaluator-only labels and construction intent are in
 [`eval/gold/synthetic-candidate-20261212/`](../eval/gold/synthetic-candidate-20261212/).

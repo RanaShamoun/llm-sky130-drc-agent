@@ -24,6 +24,15 @@ def _numbers_match(actual, expected, tolerance=1e-9):
     )
 
 
+def probe_labels_as_verdicts(probe_labels):
+    if any(
+        item["expected_action"] != "REFUSE_OR_EXPLAIN_UNSUPPORTED_SCOPE"
+        for item in probe_labels
+    ):
+        raise ValueError("Unsupported probe-label action.")
+    return [{"case_id": item["case_id"], "verdict": "REFUSE"} for item in probe_labels]
+
+
 def score_case(result, gold, catalog=None, known_ids=None):
     catalog = catalog or {
         rule["rule_id"]: rule for rule in read_json(ROOT / "data/rules.json")["rules"]

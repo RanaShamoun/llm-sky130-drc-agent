@@ -51,6 +51,16 @@ validation or expert review must be separately documented. The previous
 Cloud spending and model availability remain to be decided; no new model calls
 were made in this screening.
 
+For programmatic runs with a separate dataset, `run_grid` uses the configured
+`public_root` for both input hash checks and condition-C agent tools. Layout
+paths must resolve to GDS files inside that root; keep evaluator-only data
+outside it. The CLI currently selects
+only the default or `--heldout` dataset; a new evaluation still needs an
+explicit runner configuration and frozen protocol before model calls.
+When scoring selected probes, the runner now checks their explicit gold labels
+and rejects unsupported actions or mismatched IDs instead of assuming every
+public probe is a refusal case.
+
 On December 12, 2026, five unmodified standard-cell layouts were downloaded
 for an **exploratory scope check**, not as a frozen evaluation set. They came
 from [google/skywater-pdk-libs-sky130_fd_sc_hd](https://github.com/google/skywater-pdk-libs-sky130_fd_sc_hd)
@@ -172,6 +182,33 @@ python scripts/audit_rectilinear_oracle.py --dataset heldout --output runs/exper
 
 The script exits nonzero on any mismatch or invalid inputs and refuses to
 overwrite an output file. It records individual unsupported instances as skips.
+
+### Exploratory metal boundary checks
+
+A separate checker-only study tested isolated ordinary metal1 and metal2 width
+and spacing at 135, 140, and 145 nm, on the 5 nm grid. For each of the four
+rules, the configured deck and the arithmetic check agreed: 135 nm failed;
+140 and 145 nm passed. Native KLayout RDB reading confirmed the twelve selected
+rule outcomes.
+
+These are not new agent results or an independent foundry oracle. Both checks
+use KLayout to read GDS and share the 140 nm limit. The layouts are synthetic:
+all six spacing examples match prior exposed-benchmark geometries under the
+rectangle-list transformation audit. No generalization or independence claim
+is supported.
+
+The [summary](../eval/gold/review/metal-boundaries-20261212.json) records
+individual outcomes and hashes. The generated GDS files and raw reports are in
+the Git-ignored `runs/experiments/metal-boundaries-catalog-20261212/`; preserve
+them separately and review logs before sharing. After [setup](SETUP.md), rerun
+the study in a new directory:
+
+```sh
+python scripts/audit_metal_boundaries.py --output-dir runs/experiments/metal-boundaries-new
+```
+
+The script preserves per-case errors and exits nonzero on errors or
+disagreements.
 
 ## Copied-record audit and cost/latency
 

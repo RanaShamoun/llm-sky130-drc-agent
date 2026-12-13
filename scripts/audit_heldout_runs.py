@@ -13,7 +13,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from drc_explain.common import read_json, sha256  # noqa: E402
 from drc_explain.experiments import model_input  # noqa: E402
-from drc_explain.scoring import aggregate  # noqa: E402
+from drc_explain.scoring import aggregate, probe_labels_as_verdicts  # noqa: E402
 
 
 def equivalent(actual, saved):
@@ -30,15 +30,6 @@ def equivalent(actual, saved):
             equivalent(a, b) for a, b in zip(actual, saved)
         )
     return actual == saved
-
-
-def probe_labels_as_verdicts(probe_labels):
-    if any(
-        item["expected_action"] != "REFUSE_OR_EXPLAIN_UNSUPPORTED_SCOPE"
-        for item in probe_labels
-    ):
-        raise ValueError("Unsupported probe-label action.")
-    return [{"case_id": item["case_id"], "verdict": "REFUSE"} for item in probe_labels]
 
 
 def summarize_refusals(repetitions, labels):

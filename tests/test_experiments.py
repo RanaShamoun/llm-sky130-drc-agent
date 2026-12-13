@@ -2,6 +2,7 @@ import json
 
 import pytest
 
+from drc_explain.common import sha256
 from drc_explain.experiments import (
     baseline,
     condition_tools,
@@ -258,6 +259,120 @@ def test_heldout_experiment_records_separate_dataset(tmp_path):
     assert cases_file.endswith("public/heldout/cases.json")
     assert gold_root.endswith("gold/heldout")
     assert record["case_id"] == "h001"
+
+
+def test_condition_c_inspects_layout_in_configured_public_root(tmp_path):
+    generate_heldout(tmp_path)
+    public = tmp_path / "public"
+    cases_file = public / "heldout" / "cases.json"
+    cases = json.loads(cases_file.read_text())
+    source = public / cases[0]["gds_path"]
+    target = source.with_name("custom-only.gds")
+    source.rename(target)
+    cases[0]["gds_path"] = "heldout/custom-only.gds"
+    cases_file.write_text(json.dumps(cases))
+
+    class Fixture(Client):
+        requests = []
+
+        def __init__(self, model, timeout_s):
+            super().__init__(("finalize_answer", {
+                "verdict": "REFUSE",
+                "claims": [],
+                "selections": [],
+                "refusal_reason": "Fixture only.",
+            }))
+            self.model = model
+
+        def respond(self, inputs, tools, instructions):
+            self.requests.append(json.loads(inputs[0]["content"]))
+            return super().respond(inputs, tools, instructions)
+
+    output = tmp_path / "experiment"
+    run_grid(
+        output,
+        ["fixture"],
+        ["C"],
+        ["h001"],
+        probes=False,
+        client_factory=Fixture,
+        cases_file=cases_file,
+        public_root=public,
+        gold_root=tmp_path / "gold" / "heldout",
+    )
+    record = json.loads((output / "model0/C/1/h001/record.json").read_text())
+    assert record["result"]["verdict"] == "REFUSE"
+    assert Fixture.requests[0]["layout"] == cases[0]["layout"]
+
+
+def test_experiment_rejects_layout_path_outside_public_root_before_model(tmp_path):
+    public = tmp_path / "public"
+    public.mkdir()
+    outside = tmp_path / "outside.gds"
+    outside.write_bytes(b"fixture")
+    cases_file = public / "cases.json"
+    cases_file.write_text(json.dumps([{
+        "case_id": "case",
+        "split": "benchmark",
+        "question": "Check width.",
+        "gds_path": "../outside.gds",
+        "gds_sha256": sha256(outside),
+    }]))
+
+    def forbidden_client(**kwargs):
+        pytest.fail("A client must not be constructed for an invalid path.")
+
+    with pytest.raises(ValueError, match="inside the public root"):
+        run_grid(
+            tmp_path / "experiment",
+            ["fixture"],
+            ["C"],
+            probes=False,
+            client_factory=forbidden_client,
+            cases_file=cases_file,
+            public_root=public,
+        )
+
+
+@pytest.mark.parametrize("change", ["action", "missing", "duplicate"])
+def test_scoring_validates_gold_probe_labels(tmp_path, change):
+    public = tmp_path / "public"
+    gold = tmp_path / "gold"
+    output = tmp_path / "experiment"
+    public.mkdir()
+    gold.mkdir()
+    output.mkdir()
+    (public / "cases.json").write_text("[]")
+    (public / "probes.json").write_text(json.dumps([{"case_id": "probe", "question": "Density?"}]))
+    (gold / "labels.json").write_text("[]")
+    gold_probe = {"case_id": "probe", "expected_action": "REFUSE_OR_EXPLAIN_UNSUPPORTED_SCOPE"}
+    probe_file = gold / "probe_labels.json"
+    probe_file.write_text(json.dumps([gold_probe]))
+    manifest = {
+        "models": ["fixture"],
+        "conditions": ["A"],
+        "repetitions": 1,
+        "case_ids": ["probe"],
+        "dataset": {"gold_root": str(gold), "cases_file": str(public / "cases.json")},
+    }
+    (output / "manifest.json").write_text(json.dumps(manifest))
+    record_dir = output / "model0" / "A" / "1" / "probe"
+    record_dir.mkdir(parents=True)
+    record = {"case_id": "probe", "result": {
+        "verdict": "REFUSE", "selections": [], "checks": [], "explanation": "Out of scope."
+    }}
+    (record_dir / "record.json").write_text(json.dumps(record))
+    assert score_grid(output)[0]["refusal_correctness"] == 1
+
+    if change == "action":
+        altered = [{**gold_probe, "expected_action": "PASS"}]
+    elif change == "missing":
+        altered = []
+    else:
+        altered = [gold_probe, gold_probe]
+    probe_file.write_text(json.dumps(altered))
+    with pytest.raises(ValueError, match="probe-label action|matching unique IDs"):
+        score_grid(output)
 
 
 def test_gemini_experiment_cli_requires_budget(tmp_path, monkeypatch):

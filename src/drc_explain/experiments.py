@@ -6,6 +6,7 @@ import argparse
 import hashlib
 import json
 import time
+from functools import partial
 from pathlib import Path
 
 from .agent import FINAL_TOOL, INSTRUCTIONS, Agent
@@ -313,8 +314,15 @@ def run_grid(
             raise ValueError("Unknown case IDs.")
         cases = [case for case in cases if case["case_id"] in case_ids]
     for case in cases:
-        if case.get("gds_path") and sha256(public_root / case["gds_path"]) != case["gds_sha256"]:
-            raise ValueError("Public layout hash mismatch.")
+        gds_path = case.get("gds_path")
+        if gds_path is not None:
+            if not isinstance(gds_path, str):
+                raise ValueError("Public layout path must be text.")
+            path = (public_root / gds_path).resolve()
+            if not path.is_relative_to(public_root) or path.suffix.lower() != ".gds":
+                raise ValueError("Public layout must be a GDS file inside the public root.")
+            if sha256(path) != case["gds_sha256"]:
+                raise ValueError("Public layout hash mismatch.")
     output = Path(output).resolve()
     output.mkdir(parents=True, exist_ok=True)
     provider_name = getattr(client_factory, "provider_name", "ollama-local")
@@ -409,7 +417,11 @@ def run_grid(
                     if not record_path.exists():
                         directory.mkdir(parents=True, exist_ok=True)
                         if condition == "C":
-                            result = Agent(clients[model], output_root=directory).run(case["question"], case.get("gds_path"), model_input(case)["top_cell"])
+                            result = Agent(
+                                clients[model],
+                                output_root=directory,
+                                toolset_factory=partial(Toolset, layout_root=public_root),
+                            ).run(case["question"], case.get("gds_path"), model_input(case)["top_cell"])
                         else:
                             result = baseline(case, condition, clients[model], directory)
                         write_json(record_path, {"case_id": case["case_id"], "model": model, "condition": condition, "repetition": repetition, "result": result})
@@ -419,7 +431,7 @@ def run_grid(
 
 
 def score_grid(output):
-    from .scoring import aggregate
+    from .scoring import aggregate, probe_labels_as_verdicts
 
     output = Path(output)
     manifest = read_json(output / "manifest.json")
@@ -430,7 +442,19 @@ def score_grid(output):
     labels = [label for label in read_json(gold_root / "labels.json") if label["split"] == "benchmark"]
     cases_file = Path(cases_value) if Path(cases_value).is_absolute() else ROOT / cases_value
     probes_file = cases_file.parent / "probes.json"
-    labels += [{"case_id": probe["case_id"], "verdict": "REFUSE"} for probe in read_json(probes_file)] if probes_file.is_file() else []
+    if probes_file.is_file():
+        probes = read_json(probes_file)
+        probe_ids = [probe["case_id"] for probe in probes]
+        if len(probe_ids) != len(set(probe_ids)):
+            raise ValueError("Public probe IDs must be unique.")
+        if set(probe_ids) & {label["case_id"] for label in labels}:
+            raise ValueError("Probe IDs must not overlap benchmark label IDs.")
+        if set(probe_ids) & set(manifest["case_ids"]):
+            probe_labels = probe_labels_as_verdicts(read_json(gold_root / "probe_labels.json"))
+            gold_ids = [label["case_id"] for label in probe_labels]
+            if len(gold_ids) != len(set(gold_ids)) or set(gold_ids) != set(probe_ids):
+                raise ValueError("Public probes and gold probe labels must have matching unique IDs.")
+            labels += probe_labels
     categories = read_json(ROOT / "data/deck_categories.json")
     known = set(categories["categories"])
     tables = []

@@ -1,0 +1,228 @@
+{
+  "input_sha256": {
+    "arithmetic": "deef296f8a7b47f55ad5d551f9fdc5953579c615337e1218b6fc11104ccca69a",
+    "checker": "477aa04f5ce8b1cc50c32ce34bc28454d71f2c3fc1a51dcc1ab491bc078340ee",
+    "layout_reader": "3b5a16aaa486ca4d36b761c410b1b9fa2fe5191873ea5940c2af694d616d60c7",
+    "rules": "39315e87b24cccd791c85501dd5a62729222ceae2c3cc7652632ce415c6992dd",
+    "script": "7122a43ce068d2527909dd747581744f122e378e5a13772864d0524e83392333"
+  },
+  "results": [
+    {
+      "arithmetic_status": "FAIL",
+      "case_id": "m1-width-135",
+      "deck_status": "FAIL",
+      "gds_sha256": "73e9d2a3fb7315135c8ef8115f05eb74a00701bfc08b168411a0179de517134f",
+      "kind": "width",
+      "layer": "m1",
+      "matches": true,
+      "provenance": {
+        "deck_sha256": "caf4a6b08cb12f78d6bb2d120737424c786b3bae8d6489234b9b269e91107bfc",
+        "klayout_version": "KLayout 0.30.13",
+        "layer_map_sha256": "7caca63445153c269bfb8d4431ae9c89eebdfd3c5835cc4966aba8c0018f4ddf",
+        "source_revision": "dace518392e9f0e98422359cc7063cd4e281b564"
+      },
+      "rule_id": "m1.1",
+      "status": "COMPLETED",
+      "value_nm": 135
+    },
+    {
+      "arithmetic_status": "PASS",
+      "case_id": "m1-width-140",
+      "deck_status": "PASS",
+      "gds_sha256": "2aa3a3c1375bfe860c6b1900c7e5519f4f0367f5522bbf20f9453314902fa23d",
+      "kind": "width",
+      "layer": "m1",
+      "matches": true,
+      "provenance": {
+        "deck_sha256": "caf4a6b08cb12f78d6bb2d120737424c786b3bae8d6489234b9b269e91107bfc",
+        "klayout_version": "KLayout 0.30.13",
+        "layer_map_sha256": "7caca63445153c269bfb8d4431ae9c89eebdfd3c5835cc4966aba8c0018f4ddf",
+        "source_revision": "dace518392e9f0e98422359cc7063cd4e281b564"
+      },
+      "rule_id": "m1.1",
+      "status": "COMPLETED",
+      "value_nm": 140
+    },
+    {
+      "arithmetic_status": "PASS",
+      "case_id": "m1-width-145",
+      "deck_status": "PASS",
+      "gds_sha256": "619c9720c0a4ad07a7ec8e146ae83f7cc12d722c0464d1d47c3eb302c6a67ffc",
+      "kind": "width",
+      "layer": "m1",
+      "matches": true,
+      "provenance": {
+        "deck_sha256": "caf4a6b08cb12f78d6bb2d120737424c786b3bae8d6489234b9b269e91107bfc",
+        "klayout_version": "KLayout 0.30.13",
+        "layer_map_sha256": "7caca63445153c269bfb8d4431ae9c89eebdfd3c5835cc4966aba8c0018f4ddf",
+        "source_revision": "dace518392e9f0e98422359cc7063cd4e281b564"
+      },
+      "rule_id": "m1.1",
+      "status": "COMPLETED",
+      "value_nm": 145
+    },
+    {
+      "arithmetic_status": "FAIL",
+      "case_id": "m1-spacing-135",
+      "deck_status": "FAIL",
+      "gds_sha256": "e5448ab5043ce238a12b9744dad9c8b5d0ea87cf9b8ec014cb99f41028561b6b",
+      "kind": "spacing",
+      "layer": "m1",
+      "matches": true,
+      "provenance": {
+        "deck_sha256": "caf4a6b08cb12f78d6bb2d120737424c786b3bae8d6489234b9b269e91107bfc",
+        "klayout_version": "KLayout 0.30.13",
+        "layer_map_sha256": "7caca63445153c269bfb8d4431ae9c89eebdfd3c5835cc4966aba8c0018f4ddf",
+        "source_revision": "dace518392e9f0e98422359cc7063cd4e281b564"
+      },
+      "rule_id": "m1.2",
+      "status": "COMPLETED",
+      "value_nm": 135
+    },
+    {
+      "arithmetic_status": "PASS",
+      "case_id": "m1-spacing-140",
+      "deck_status": "PASS",
+      "gds_sha256": "f663f90fab7c87455a8ba8919a5abaa665d9f63f2ffe7b37812edbabefeeba1c",
+      "kind": "spacing",
+      "layer": "m1",
+      "matches": true,
+      "provenance": {
+        "deck_sha256": "caf4a6b08cb12f78d6bb2d120737424c786b3bae8d6489234b9b269e91107bfc",
+        "klayout_version": "KLayout 0.30.13",
+        "layer_map_sha256": "7caca63445153c269bfb8d4431ae9c89eebdfd3c5835cc4966aba8c0018f4ddf",
+        "source_revision": "dace518392e9f0e98422359cc7063cd4e281b564"
+      },
+      "rule_id": "m1.2",
+      "status": "COMPLETED",
+      "value_nm": 140
+    },
+    {
+      "arithmetic_status": "PASS",
+      "case_id": "m1-spacing-145",
+      "deck_status": "PASS",
+      "gds_sha256": "5953bf20b4c4eefd160629d7536c1910170b2c2eec95c8789e904d03135e1682",
+      "kind": "spacing",
+      "layer": "m1",
+      "matches": true,
+      "provenance": {
+        "deck_sha256": "caf4a6b08cb12f78d6bb2d120737424c786b3bae8d6489234b9b269e91107bfc",
+        "klayout_version": "KLayout 0.30.13",
+        "layer_map_sha256": "7caca63445153c269bfb8d4431ae9c89eebdfd3c5835cc4966aba8c0018f4ddf",
+        "source_revision": "dace518392e9f0e98422359cc7063cd4e281b564"
+      },
+      "rule_id": "m1.2",
+      "status": "COMPLETED",
+      "value_nm": 145
+    },
+    {
+      "arithmetic_status": "FAIL",
+      "case_id": "m2-width-135",
+      "deck_status": "FAIL",
+      "gds_sha256": "3b022936226e79b6beea4996e83716d1d55e8f6861b69c41366e64d52640e70e",
+      "kind": "width",
+      "layer": "m2",
+      "matches": true,
+      "provenance": {
+        "deck_sha256": "caf4a6b08cb12f78d6bb2d120737424c786b3bae8d6489234b9b269e91107bfc",
+        "klayout_version": "KLayout 0.30.13",
+        "layer_map_sha256": "7caca63445153c269bfb8d4431ae9c89eebdfd3c5835cc4966aba8c0018f4ddf",
+        "source_revision": "dace518392e9f0e98422359cc7063cd4e281b564"
+      },
+      "rule_id": "m2.1",
+      "status": "COMPLETED",
+      "value_nm": 135
+    },
+    {
+      "arithmetic_status": "PASS",
+      "case_id": "m2-width-140",
+      "deck_status": "PASS",
+      "gds_sha256": "7139cc8f317c01ab7391b2a6729bc3ab96d351b5d3bfae8fda15bd8d3366b134",
+      "kind": "width",
+      "layer": "m2",
+      "matches": true,
+      "provenance": {
+        "deck_sha256": "caf4a6b08cb12f78d6bb2d120737424c786b3bae8d6489234b9b269e91107bfc",
+        "klayout_version": "KLayout 0.30.13",
+        "layer_map_sha256": "7caca63445153c269bfb8d4431ae9c89eebdfd3c5835cc4966aba8c0018f4ddf",
+        "source_revision": "dace518392e9f0e98422359cc7063cd4e281b564"
+      },
+      "rule_id": "m2.1",
+      "status": "COMPLETED",
+      "value_nm": 140
+    },
+    {
+      "arithmetic_status": "PASS",
+      "case_id": "m2-width-145",
+      "deck_status": "PASS",
+      "gds_sha256": "4fb0f01c2353eea0421cc16fd23bffee979fc2eb018a79b05a12b16c2b275a87",
+      "kind": "width",
+      "layer": "m2",
+      "matches": true,
+      "provenance": {
+        "deck_sha256": "caf4a6b08cb12f78d6bb2d120737424c786b3bae8d6489234b9b269e91107bfc",
+        "klayout_version": "KLayout 0.30.13",
+        "layer_map_sha256": "7caca63445153c269bfb8d4431ae9c89eebdfd3c5835cc4966aba8c0018f4ddf",
+        "source_revision": "dace518392e9f0e98422359cc7063cd4e281b564"
+      },
+      "rule_id": "m2.1",
+      "status": "COMPLETED",
+      "value_nm": 145
+    },
+    {
+      "arithmetic_status": "FAIL",
+      "case_id": "m2-spacing-135",
+      "deck_status": "FAIL",
+      "gds_sha256": "cfbea7d0e6611c14d17a2bd6c050dd23f792c2b8ef006503cde62a7cb4859133",
+      "kind": "spacing",
+      "layer": "m2",
+      "matches": true,
+      "provenance": {
+        "deck_sha256": "caf4a6b08cb12f78d6bb2d120737424c786b3bae8d6489234b9b269e91107bfc",
+        "klayout_version": "KLayout 0.30.13",
+        "layer_map_sha256": "7caca63445153c269bfb8d4431ae9c89eebdfd3c5835cc4966aba8c0018f4ddf",
+        "source_revision": "dace518392e9f0e98422359cc7063cd4e281b564"
+      },
+      "rule_id": "m2.2",
+      "status": "COMPLETED",
+      "value_nm": 135
+    },
+    {
+      "arithmetic_status": "PASS",
+      "case_id": "m2-spacing-140",
+      "deck_status": "PASS",
+      "gds_sha256": "4766f1a42416ef0dd06e1ae647b3eb940b2656584d25cf742dcbd95fb212b9db",
+      "kind": "spacing",
+      "layer": "m2",
+      "matches": true,
+      "provenance": {
+        "deck_sha256": "caf4a6b08cb12f78d6bb2d120737424c786b3bae8d6489234b9b269e91107bfc",
+        "klayout_version": "KLayout 0.30.13",
+        "layer_map_sha256": "7caca63445153c269bfb8d4431ae9c89eebdfd3c5835cc4966aba8c0018f4ddf",
+        "source_revision": "dace518392e9f0e98422359cc7063cd4e281b564"
+      },
+      "rule_id": "m2.2",
+      "status": "COMPLETED",
+      "value_nm": 140
+    },
+    {
+      "arithmetic_status": "PASS",
+      "case_id": "m2-spacing-145",
+      "deck_status": "PASS",
+      "gds_sha256": "d356d612a39c58ae8fb6154ef2f1d609f6fb95c53f85d5883f10f0290c88cc85",
+      "kind": "spacing",
+      "layer": "m2",
+      "matches": true,
+      "provenance": {
+        "deck_sha256": "caf4a6b08cb12f78d6bb2d120737424c786b3bae8d6489234b9b269e91107bfc",
+        "klayout_version": "KLayout 0.30.13",
+        "layer_map_sha256": "7caca63445153c269bfb8d4431ae9c89eebdfd3c5835cc4966aba8c0018f4ddf",
+        "source_revision": "dace518392e9f0e98422359cc7063cd4e281b564"
+      },
+      "rule_id": "m2.2",
+      "status": "COMPLETED",
+      "value_nm": 145
+    }
+  ],
+  "scope": "Exploratory checker-only tests of isolated rectangular metal width and spacing at 135, 140, and 145 nm. Arithmetic shares the documented limit and KLayout GDS reader; it is not an independent foundry oracle. These cases are not a fresh agent benchmark."
+}

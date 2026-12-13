@@ -94,6 +94,27 @@ used only to check runner and scoring integration. These candidates have not
 been frozen as a preregistered evaluation, and no refusal rates have been
 measured.
 
+The [dataset snapshot](../eval/gold/review/synthetic-candidate-snapshot-20261212.json)
+records hashes for the 50 cases, 12 probes, labels, construction metadata,
+referenced GDS files and model inputs. Its model-input hash matches the
+62-input scripted fixture run. It is a **dataset snapshot only**: it does not
+freeze models, retry policy, scoring implementation, repetitions, budget or
+output locations, and it does not establish a preregistered evaluation.
+
+Before and after any future evaluation, manually verify the snapshot:
+
+```sh
+python scripts/snapshot_candidate_dataset.py verify --file eval/gold/review/synthetic-candidate-snapshot-20261212.json
+```
+
+Verification checks the saved hashes, labels against construction and the
+arithmetic check, cross-check provenance, and geometry overlap. It does not
+rerun the deck, independently verify probe rationale, or inspect future model
+records. The experiment runner does **not** enforce the snapshot automatically;
+an evaluation must also compare its manifest's public-input hash. Do not
+overwrite the snapshot to conceal changes; document changes and create a new
+snapshot and protocol instead.
+
 Public inputs are in [`eval/public/synthetic-candidate-20261212/`](../eval/public/synthetic-candidate-20261212/)
 and evaluator-only labels and construction intent are in
 [`eval/gold/synthetic-candidate-20261212/`](../eval/gold/synthetic-candidate-20261212/).

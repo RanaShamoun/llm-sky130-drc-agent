@@ -27,7 +27,7 @@ The frozen-grid outcomes are summarized below. Accuracy uses the fixed 50-layout
 
 The comparison has one repetition and uses a small, previously exposed benchmark. It is not a foundry-signoff study or a substitute for independent held-out layouts. Gemini's 9 errors included HTTP 503, turn-budget, and protocol failures; its 429 retry count was zero. GPT-4o and Gemini API cost values are estimates or held usage ledgers, not proof of final provider billing.
 
-See the [final report](docs/FINAL_REPORT_8PAGE.pdf), [Experiment Results](docs/EXPERIMENT_RESULTS.md), and [Demo Guide](docs/DEMO_GUIDE.md).
+See the [final report](docs/FINAL_REPORT_8PAGE.pdf), [Experiment Results](docs/EXPERIMENT_RESULTS.md), and [Demo Guide](docs/DEMO_GUIDE.md). The older `docs/FINAL_REPORT.pdf` and course-report draft are historical and predate the geometry-overlap audit.
 
 ## Deterministic baseline and held-out trade-offs
 
@@ -81,7 +81,7 @@ both experiments, limitations, and reproduction commands.
 
 ## Held-out workflow
 
-A separate held-out set has 24 records (15 distinct GDS hashes) and zero construction/oracle mismatches. It is kept outside the original 56-case public and gold benchmark:
+A separate held-out set has 24 records (15 distinct GDS hashes and 14 distinct geometries after translation, rotation, and reflection) and zero construction/oracle mismatches. Eight records match three exposed-benchmark geometries after translation, so this is not a geometrically independent test set. Files are kept outside the original 56-case public and gold benchmark:
 
 - Public layouts and questions: `eval/public/heldout/`
 - Private labels and oracle archive: `eval/gold/heldout/`
@@ -112,7 +112,7 @@ For stronger evidence, add `--repetitions 3` and run each model in a separate, n
 
 ## Benchmark scope and external suites
 
-The benchmark is not derived from a standard open-source SKY130/OpenROAD DRC suite. It is a project-constructed collection of synthetic rectangular layouts plus unsupported-scope probes. Oracle labels come from the pinned upstream KLayout SKY130 DRC deck in `data/sources.lock.json`, but that deck is not a complete installed fabrication PDK and the project does not claim external tape-out signoff. The 24-record held-out set has no GDS hashes shared with the original benchmark, but uses the same geometry builder and KLayout oracle. It therefore provides stronger separation than the exposed benchmark, not independent oracle or foundry validation.
+The benchmark is not derived from a standard open-source SKY130/OpenROAD DRC suite. It is a project-constructed collection of synthetic rectangular layouts plus unsupported-scope probes. Oracle labels come from the pinned upstream KLayout SKY130 DRC deck in `data/sources.lock.json`, but that deck is not a complete installed fabrication PDK and the project does not claim external tape-out signoff. Although the held-out GDS hashes do not overlap the original benchmark, eight held-out records match exposed-benchmark geometry after translation. The sets also use the same geometry builder and KLayout oracle; they are not independent geometric or foundry validation.
 
 ## Quick start
 
@@ -220,6 +220,9 @@ Historical code and data versions may be needed to reproduce historical scores.
 | Exposed A/B/C model grids | [Experiment Results](docs/EXPERIMENT_RESULTS.md); complete `final-comparison-*` runs are on `recovered-experiments`. |
 | Repeated held-out condition C | [Held-Out Evaluation](docs/HELDOUT_EVALUATION.md); 243 original records were re-scored locally. Public cases and evaluator labels are under `eval/public/heldout/` and `eval/gold/heldout/`. |
 | Deterministic retrieval baseline | `scripts/evaluate_retrieval_baseline.py`; replayed archived KLayout evidence, not a live-agent timing study. |
+| Arithmetic label cross-check | `scripts/audit_rectilinear_oracle.py`; limited aligned rectangular width/spacing only, with results and exclusions in [Held-Out Evaluation](docs/HELDOUT_EVALUATION.md). |
+| Geometry overlap audit | `scripts/audit_layout_uniqueness.py`; identifies rectangle-list matches up to translation, rotation and reflection, not statistical independence. |
+| External checker screen | `scripts/audit_external_checker.py`; five external cells and one seeded control, without running the agent or an independent oracle. See [Held-Out Evaluation](docs/HELDOUT_EVALUATION.md). |
 | LoRA pilot and structured-claim conversion | [LoRA Pilot](docs/LORA_PILOT.md), including model revision, data, limitations, and commands. The generated adapter and raw predictions are Git-ignored and must be archived separately. |
 | Verification and evidence checks | `src/drc_explain/verification.py`, `scripts/verify_benchmark.py`, and `scripts/verify_heldout.py`; `python run.py check` runs the tests and archived-evidence checks. |
 

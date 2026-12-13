@@ -109,7 +109,7 @@ This section describes the earlier, non-matching grids; the later frozen-grid
 comparison below addresses the matching-protocol issue for one repetition.
 
 1. If a strictly controlled three-model comparison is required, freeze one prompt and implementation and rerun all selected models consistently. The current runs are exploratory; preserve them and use a new output directory for any rerun. Do not start another full run unless it is approved and necessary.
-2. Use [the course report draft](COURSE_REPORT_DRAFT.md) and [the demo guide](DEMO_GUIDE.md) to finish the written and recorded deliverables. Clearly distinguish accepted outputs, errors, and accuracy denominators.
+2. Use [the current report](FINAL_REPORT_8PAGE.pdf) and [the demo guide](DEMO_GUIDE.md) to finish the written and recorded deliverables. Clearly distinguish accepted outputs, errors, and accuracy denominators.
 3. Choose which existing analysis scripts, plots, and generated layouts are intended submission artifacts. Do not add all untracked files automatically.
 
 ## Controlled frozen-grid comparison (November 22, 2026)
@@ -150,16 +150,18 @@ On November 21, 2026, the user's AI Studio Free-tier page showed peak Gemini 3.5
 
 This rate-limit handling changes the implementation hash. The existing Gemini pilot records must remain historical; for an apples-to-apples three-model comparison, run fresh Qwen, GPT-4o, and Gemini grids under this frozen code, using identical cases, conditions, and repetitions. Do not selectively retry individual model failures when scoring the comparison.
 
-## Independent held-out dataset
+## Held-out dataset and geometry overlap
 
 A later hash audit found that the 24 held-out records contain only 15 distinct
 GDS hashes. Historical 24-case results below retain their original denominators,
-but the repeated hashes are not independent layouts; see
+but the repeated hashes are not independent layouts. A geometry audit found
+14 unique held-out geometries after rigid transformations and eight records
+matching three exposed-benchmark geometries after translation; see
 [Held-Out Evaluation](HELDOUT_EVALUATION.md).
 
 A separate 24-layout held-out dataset and three refusal probes are now available under `eval/public/heldout/` and `eval/gold/heldout/`. It contains 6 near-boundary cases, 3 pass/fail pairs, 6 competing-rule layouts, and 6 conditional-enclosure layouts. The 24 private oracle labels passed construction checks with zero mismatches and are archived for native-RDB verification.
 
-The held-out run is repeat-ready through `run.py experiments run --heldout`. It is intentionally not mixed with the 56-case benchmark or the frozen November 21-22 grids. A first held-out run should establish baseline accuracy; a later repeated run should report the mean and range over at least three repetitions. The held-out layouts remain generated from the project’s geometry builder and checked by the same KLayout engine, so they strengthen methodological independence but do not replace an external physical oracle.
+The held-out run is repeat-ready through `run.py experiments run --heldout` and is reported separately from the exposed grids. Historical runs are summarized below. Because some held-out geometries match the benchmark and all use the same builder and checker, this is not an independent geometric test or external physical oracle.
 
 ### First held-out pilot, November 24, 2026
 

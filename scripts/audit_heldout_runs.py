@@ -32,6 +32,53 @@ def equivalent(actual, saved):
     return actual == saved
 
 
+def probe_labels_as_verdicts(probe_labels):
+    if any(
+        item["expected_action"] != "REFUSE_OR_EXPLAIN_UNSUPPORTED_SCOPE"
+        for item in probe_labels
+    ):
+        raise ValueError("Unsupported probe-label action.")
+    return [{"case_id": item["case_id"], "verdict": "REFUSE"} for item in probe_labels]
+
+
+def summarize_refusals(repetitions, labels):
+    gold = {label["case_id"]: label["verdict"] for label in labels}
+    if len(gold) != len(labels) or not gold or not repetitions:
+        raise ValueError("Labels and repetitions must be nonempty with unique IDs.")
+    if any(verdict not in {"PASS", "FAIL", "REFUSE"} for verdict in gold.values()):
+        raise ValueError("Unexpected gold verdict.")
+    counts = {
+        "supported_cases": 0,
+        "supported_refusals": 0,
+        "supported_errors": 0,
+        "probe_cases": 0,
+        "probe_grounded_refusals": 0,
+        "probe_ungrounded_refusals": 0,
+        "probe_geometric_verdicts": 0,
+        "probe_errors": 0,
+    }
+    for repetition in repetitions:
+        scores = repetition["case_scores"]
+        ids = [score["case_id"] for score in scores]
+        if len(ids) != len(set(ids)) or set(ids) != set(gold):
+            raise ValueError("Case scores and labels must have matching unique IDs.")
+        for score in scores:
+            verdict = score["predicted_verdict"]
+            if verdict not in {"PASS", "FAIL", "REFUSE", "ERROR"}:
+                raise ValueError(f"Unexpected predicted verdict: {verdict}")
+            if gold[score["case_id"]] != "REFUSE":
+                counts["supported_cases"] += 1
+                counts["supported_refusals"] += verdict == "REFUSE"
+                counts["supported_errors"] += verdict == "ERROR"
+            else:
+                counts["probe_cases"] += 1
+                counts["probe_grounded_refusals"] += verdict == "REFUSE" and score["grounded"]
+                counts["probe_ungrounded_refusals"] += verdict == "REFUSE" and not score["grounded"]
+                counts["probe_geometric_verdicts"] += verdict in {"PASS", "FAIL"}
+                counts["probe_errors"] += verdict == "ERROR"
+    return counts
+
+
 def audit_run(path, cases, labels, known_ids):
     manifest_path = path / "manifest.json"
     manifest = read_json(manifest_path)
@@ -123,6 +170,7 @@ def audit_run(path, cases, labels, known_ids):
         "p95_latency_s": latencies[math.ceil(0.95 * len(latencies)) - 1],
         "api_cost_usd": sum(costs) if all(cost is not None for cost in costs) else None,
         "missing_api_cost_records": sum(cost is None for cost in costs),
+        "refusal_summary": summarize_refusals(repetitions, labels),
         "repetitions": repetitions,
     }, manifest
 
@@ -138,10 +186,8 @@ def main():
     if len(cases) != len(case_list):
         raise ValueError("Duplicate public case IDs.")
     labels = read_json(ROOT / "eval/gold/heldout/labels.json")
-    labels += [
-        {"case_id": item["case_id"], "verdict": "REFUSE"}
-        for item in read_json(public / "probes.json")
-    ]
+    probe_labels_path = ROOT / "eval/gold/heldout/probe_labels.json"
+    labels += probe_labels_as_verdicts(read_json(probe_labels_path))
     if len(labels) != len(cases) or {label["case_id"] for label in labels} != set(
         cases
     ):
@@ -174,6 +220,7 @@ def main():
             "rules": sha256(ROOT / "data/rules.json"),
             "deck_categories": sha256(ROOT / "data/deck_categories.json"),
             "labels": sha256(ROOT / "eval/gold/heldout/labels.json"),
+            "probe_labels": sha256(probe_labels_path),
         },
         "runs": results,
     }

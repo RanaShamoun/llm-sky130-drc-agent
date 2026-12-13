@@ -1,0 +1,107 @@
+{
+  "checker_sha256": "477aa04f5ce8b1cc50c32ce34bc28454d71f2c3fc1a51dcc1ab491bc078340ee",
+  "control": {
+    "added_metal1_rectangle_nm": [
+      3570,
+      4960,
+      3670,
+      5460
+    ],
+    "detected": true,
+    "expected_rule": "m1.1",
+    "source_cell": "inv_1"
+  },
+  "results": [
+    {
+      "case": "sky130_fd_sc_hd__inv_1",
+      "checked_category_count": 169,
+      "gds_sha256": "18a9cfa399957c7c7b5fc75175e03fc921d56ecc6b8de8fae34ba301bb7914c4",
+      "provenance": {
+        "deck_sha256": "caf4a6b08cb12f78d6bb2d120737424c786b3bae8d6489234b9b269e91107bfc",
+        "klayout_version": "KLayout 0.30.13",
+        "layer_map_sha256": "7caca63445153c269bfb8d4431ae9c89eebdfd3c5835cc4966aba8c0018f4ddf",
+        "source_revision": "dace518392e9f0e98422359cc7063cd4e281b564"
+      },
+      "source_url": "https://github.com/google/skywater-pdk-libs-sky130_fd_sc_hd/blob/ac7fb61f06e6470b94e8afdf7c25268f62fbd7b1/cells/inv/sky130_fd_sc_hd__inv_1.gds",
+      "status": "COMPLETED",
+      "violated_categories": {}
+    },
+    {
+      "case": "sky130_fd_sc_hd__nand2_2",
+      "checked_category_count": 169,
+      "gds_sha256": "ffd92048dda55ee84e4f9e401e1c4ca539233587d74a2ce665e4e9d86c550682",
+      "provenance": {
+        "deck_sha256": "caf4a6b08cb12f78d6bb2d120737424c786b3bae8d6489234b9b269e91107bfc",
+        "klayout_version": "KLayout 0.30.13",
+        "layer_map_sha256": "7caca63445153c269bfb8d4431ae9c89eebdfd3c5835cc4966aba8c0018f4ddf",
+        "source_revision": "dace518392e9f0e98422359cc7063cd4e281b564"
+      },
+      "source_url": "https://github.com/google/skywater-pdk-libs-sky130_fd_sc_hd/blob/ac7fb61f06e6470b94e8afdf7c25268f62fbd7b1/cells/nand2/sky130_fd_sc_hd__nand2_2.gds",
+      "status": "COMPLETED",
+      "violated_categories": {}
+    },
+    {
+      "case": "sky130_fd_sc_hd__buf_4",
+      "checked_category_count": 169,
+      "gds_sha256": "50d31323ec85291e1631f826576c7add7482994f711756a5f4c4c90eb81153f0",
+      "provenance": {
+        "deck_sha256": "caf4a6b08cb12f78d6bb2d120737424c786b3bae8d6489234b9b269e91107bfc",
+        "klayout_version": "KLayout 0.30.13",
+        "layer_map_sha256": "7caca63445153c269bfb8d4431ae9c89eebdfd3c5835cc4966aba8c0018f4ddf",
+        "source_revision": "dace518392e9f0e98422359cc7063cd4e281b564"
+      },
+      "source_url": "https://github.com/google/skywater-pdk-libs-sky130_fd_sc_hd/blob/ac7fb61f06e6470b94e8afdf7c25268f62fbd7b1/cells/buf/sky130_fd_sc_hd__buf_4.gds",
+      "status": "COMPLETED",
+      "violated_categories": {}
+    },
+    {
+      "case": "sky130_fd_sc_hd__dfxtp_2",
+      "checked_category_count": 169,
+      "gds_sha256": "ef7ab0bd10e1ca4f05c6f303d17649b1fdf9ba31e8fe244393f741017ee128a1",
+      "provenance": {
+        "deck_sha256": "caf4a6b08cb12f78d6bb2d120737424c786b3bae8d6489234b9b269e91107bfc",
+        "klayout_version": "KLayout 0.30.13",
+        "layer_map_sha256": "7caca63445153c269bfb8d4431ae9c89eebdfd3c5835cc4966aba8c0018f4ddf",
+        "source_revision": "dace518392e9f0e98422359cc7063cd4e281b564"
+      },
+      "source_url": "https://github.com/google/skywater-pdk-libs-sky130_fd_sc_hd/blob/ac7fb61f06e6470b94e8afdf7c25268f62fbd7b1/cells/dfxtp/sky130_fd_sc_hd__dfxtp_2.gds",
+      "status": "COMPLETED",
+      "violated_categories": {}
+    },
+    {
+      "case": "sky130_fd_sc_hd__conb_1",
+      "checked_category_count": 169,
+      "gds_sha256": "10101c0ecbdaa9ade3e7b46840d5135bc129b87afa086f73e8c3f37f0a290e95",
+      "provenance": {
+        "deck_sha256": "caf4a6b08cb12f78d6bb2d120737424c786b3bae8d6489234b9b269e91107bfc",
+        "klayout_version": "KLayout 0.30.13",
+        "layer_map_sha256": "7caca63445153c269bfb8d4431ae9c89eebdfd3c5835cc4966aba8c0018f4ddf",
+        "source_revision": "dace518392e9f0e98422359cc7063cd4e281b564"
+      },
+      "source_url": "https://github.com/google/skywater-pdk-libs-sky130_fd_sc_hd/blob/ac7fb61f06e6470b94e8afdf7c25268f62fbd7b1/cells/conb/sky130_fd_sc_hd__conb_1.gds",
+      "status": "COMPLETED",
+      "violated_categories": {}
+    },
+    {
+      "case": "inv-width-defect-control",
+      "checked_category_count": 169,
+      "gds_sha256": "0cd440530182a16bf3afe366fb50138f369aaa48664d2d1583a4f44808662f19",
+      "provenance": {
+        "deck_sha256": "caf4a6b08cb12f78d6bb2d120737424c786b3bae8d6489234b9b269e91107bfc",
+        "klayout_version": "KLayout 0.30.13",
+        "layer_map_sha256": "7caca63445153c269bfb8d4431ae9c89eebdfd3c5835cc4966aba8c0018f4ddf",
+        "source_revision": "dace518392e9f0e98422359cc7063cd4e281b564"
+      },
+      "status": "COMPLETED",
+      "violated_categories": {
+        "m1.1": 1,
+        "m1.6": 1
+      }
+    }
+  ],
+  "scope": "Exploratory configured full-deck checks, not agent runs, foundry signoff, or an independent DRC oracle. The five cells are outside the agent's supported layout scope.",
+  "script_sha256": "479ca77f797135ebe355041b3ac929090f0464aa06d33e0eed9329f7d186b35e",
+  "source_license": "https://github.com/google/skywater-pdk-libs-sky130_fd_sc_hd/blob/ac7fb61f06e6470b94e8afdf7c25268f62fbd7b1/LICENSE",
+  "source_repository": "https://github.com/google/skywater-pdk-libs-sky130_fd_sc_hd",
+  "source_revision": "ac7fb61f06e6470b94e8afdf7c25268f62fbd7b1"
+}

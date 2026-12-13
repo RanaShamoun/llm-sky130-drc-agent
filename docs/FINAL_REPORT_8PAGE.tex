@@ -38,6 +38,7 @@ and Qwen3 remain perfect across repeats; Gemini has substantial provider and
 protocol errors. In a separate evidence-to-claim task, a 0.5B LoRA adapter
 produces 24/24 verifier-accepted correct outputs versus 0/24 for its base model
 when supplied the relevant checks; this is not an end-to-end agent evaluation.
+Eight held-out records match exposed benchmark geometry after translation.
 A retrospective lexical baseline scored 46/50 exposed and 20/24 held-out
 verdicts using archived checker evidence.
 Results are preliminary, are not foundry signoff, and should be
@@ -193,6 +194,19 @@ layout hashes, report evidence, and native-RDB cross-checks. This is robust pars
 and data validation, but the oracle and implementation share the same KLayout engine.
 It is not an independent physical foundry oracle.
 
+An exploratory arithmetic cross-check, without executing the DRC deck, agreed
+with 60 width/spacing rule labels across 36 exposed records and 24 labels across
+18 held-out records (12 distinct GDS hashes). It excluded 40 enclosure instances
+and checks only disjoint, aligned rectangular geometry. It shares the 0.140~\textmu m
+rule limit and uses KLayout to read GDS, so it is not an independent foundry oracle.
+
+An exploratory checker-only screen used five external SkyWater standard cells.
+The configured deck reported no violation markers on them; a copied cell with a
+deliberately narrow metal rectangle triggered width and area violations. Seal,
+floating-metal and off-grid checks were disabled. These cells are outside the
+agent's input scope, so this is not an agent evaluation or independent oracle
+validation.
+
 \section{Evaluation Methodology}
 \subsection{Experimental conditions}
 Table~\ref{tab:conditions} summarizes the ablations.
@@ -237,9 +251,10 @@ six near-boundary cases, six pass/fail-pair members, six competing-rule layouts,
 and six conditional-enclosure layouts. Three unsupported-scope probes are included.
 Private labels are kept outside model-facing inputs.
 
-An audit found 15 distinct GDS hashes among the 24 records. The three pass/fail
-pairs repeat the same two layouts, and other cases also share hashes. Thus 24/24
-is a record-level score, not 24 independent geometric tests.
+An audit found 15 distinct GDS hashes and 14 distinct rectangle geometries
+after translation, rotation and reflection among the 24 records. Eight records
+match three exposed-benchmark geometries after translation. Thus 24/24 is a
+record-level score, not 24 independent geometric tests.
 
 For repeated held-out runs, the denominator is 24 and the mean/range over repetitions
 is reported. Original ERROR records are preserved. A retry is placed in a separate
@@ -425,6 +440,12 @@ probe labels are needed for that judgment. Three probes repeated across runs do
 not measure coverage of all unsupported requests, nor over-refusal on a broad
 distribution of supported questions.
 
+In the original three-repetition C runs, each model produced 9/9 structurally
+correct refusals on those repeated probes and 0/72 refusals on supported
+records. Gemini had 23/72 supported-record ERRORs, so its behavior on those
+attempts is unknown. Structural scoring does not verify the refusal rationale;
+the probes lack layouts and the historical runs predate final-result hardening.
+
 \section{LoRA Feasibility Experiments}
 A preliminary LoRA~\cite{hu} pilot trained a Qwen2.5 0.5B adapter on three
 accepted examples to render explanations. On one related test example, its
@@ -439,7 +460,8 @@ A separate experiment trained the same base model on 50 exposed cases to convert
 evaluator-provided rule IDs, statuses, limits and measurements into structured
 claims. The verifier accepted correct answers for 24/24 held-out records with
 the adapter versus 0/24 for the base. The 24 records represent 15 unique layout
-hashes; neither run performed rule selection, tool use or refusal. This is a
+hashes; eight match training-set geometry after translation. Neither run performed
+rule selection, tool use or refusal. The model received facts, not layout coordinates. This is a
 claim-conversion result, not an end-to-end agent evaluation, and the test set
 has now been inspected. The adapter's raw predictions and metadata are retained
 in a Git-ignored run directory and must be archived separately.
@@ -450,6 +472,7 @@ in a Git-ignored run directory and must be archived separately.
 \item The benchmark was exposed during team debugging and demonstrations.
 \item The held-out layouts use the same geometry builder and KLayout deck as the
       original benchmark.
+\item Eight held-out records match exposed-benchmark geometry after translation.
 \item The oracle and implementation share KLayout, introducing possible shared-tool bias.
 \item The project does not evaluate an external OpenROAD or Magic DRC suite.
 \item One repetition on each exposed frozen grid provides no run-to-run uncertainty.
@@ -501,10 +524,11 @@ comparison, but it was designed after dataset inspection and has not been tested
 on external language or refusal probes. Human usefulness and productivity were
 not measured, so an operational benefit is not established.
 
-The repeated held-out Qwen3 and GPT-4o results provide generalization evidence
-within this small test set, yet remain limited. The 24 records are separate from
-the original examples but are generated and labeled with the same infrastructure.
-External-layout or independent-oracle validation would provide stronger evidence.
+The repeated held-out Qwen3 and GPT-4o results demonstrate stability on this
+small record set, but eight records share geometry with exposed benchmark cases.
+Both sets are generated and labeled with the same infrastructure.
+End-to-end external-layout evaluation and broader independent-oracle validation
+would provide stronger evidence.
 
 \section{Future Work}
 Apart from the explicitly identified pilot, the following are proposed experiments:
@@ -528,7 +552,7 @@ A future closed-loop repair study should propose bounded edits to isolated copie
 rerun full-deck DRC before and after each change, and report target violations
 removed, new violations introduced, edit size, failed attempts, and independent
 review. Preserve originals and require human approval; no repair or independent
-oracle validation is implemented or claimed here.
+full-rule physical-oracle validation is implemented or claimed here.
 
 \section{Conclusion}
 DRC Explain combines a language-model agent with a real pinned KLayout DRC workflow

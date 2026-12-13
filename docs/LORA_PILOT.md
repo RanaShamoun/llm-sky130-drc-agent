@@ -127,7 +127,10 @@ These are **record-level conversion results**, not DRC-agent verdict accuracy.
 The base model returned structured input rather than a valid final answer for
 all 24 records. The test records have 15 unique GDS hashes; all 15 hashes are
 represented by correct adapted answers. Their hashes do not overlap training,
-but both sets share geometry families and an oracle. The held-out records have
+but eight held-out records match three training-set benchmark geometries after
+translation. The model was supplied rule facts rather than layout coordinates;
+this is not evidence that it memorized geometry. Both sets also share geometry
+families and an oracle. The held-out records have
 now been inspected for this experiment and should not be called untouched in
 future work. No refusal probes or adversarial model evaluation were run.
 

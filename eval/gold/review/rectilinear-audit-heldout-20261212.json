@@ -1,0 +1,249 @@
+{
+  "dataset": "heldout",
+  "scope": "Exploratory arithmetic cross-check of ordinary aligned rectangular metal width and spacing. Uses KLayout to read GDS and the same 0.140um rule limit; no DRC deck is executed. Not an independent foundry oracle.",
+  "input_sha256": {
+    "cases": "44d5e7cfbe6a4cf167e209a1ac404c06c4a88e6cacb2560fff25484681d883b9",
+    "labels": "5c9bc37ef249e4413b1c9073a2d5dfbaa845eace91018245ef3aacacbfa2e9b4",
+    "layout_reader": "3b5a16aaa486ca4d36b761c410b1b9fa2fe5191873ea5940c2af694d616d60c7",
+    "script": "deef296f8a7b47f55ad5d551f9fdc5953579c615337e1218b6fc11104ccca69a"
+  },
+  "checked_rule_instances": 24,
+  "checked_cases": 18,
+  "mismatches": 0,
+  "skipped_rule_instances": 12,
+  "skipped_reasons": {
+    "Rule is not a supported width or spacing rule.": 12
+  },
+  "checked": [
+    {
+      "case_id": "h001",
+      "rule_id": "m1.2",
+      "arithmetic_status": "FAIL",
+      "archived_status": "FAIL",
+      "matches": true
+    },
+    {
+      "case_id": "h002",
+      "rule_id": "m2.2",
+      "arithmetic_status": "FAIL",
+      "archived_status": "FAIL",
+      "matches": true
+    },
+    {
+      "case_id": "h003",
+      "rule_id": "m1.2",
+      "arithmetic_status": "FAIL",
+      "archived_status": "FAIL",
+      "matches": true
+    },
+    {
+      "case_id": "h004",
+      "rule_id": "m2.2",
+      "arithmetic_status": "PASS",
+      "archived_status": "PASS",
+      "matches": true
+    },
+    {
+      "case_id": "h005",
+      "rule_id": "m1.2",
+      "arithmetic_status": "PASS",
+      "archived_status": "PASS",
+      "matches": true
+    },
+    {
+      "case_id": "h006",
+      "rule_id": "m2.2",
+      "arithmetic_status": "PASS",
+      "archived_status": "PASS",
+      "matches": true
+    },
+    {
+      "case_id": "h007",
+      "rule_id": "m1.2",
+      "arithmetic_status": "FAIL",
+      "archived_status": "FAIL",
+      "matches": true
+    },
+    {
+      "case_id": "h008",
+      "rule_id": "m1.2",
+      "arithmetic_status": "PASS",
+      "archived_status": "PASS",
+      "matches": true
+    },
+    {
+      "case_id": "h009",
+      "rule_id": "m1.2",
+      "arithmetic_status": "FAIL",
+      "archived_status": "FAIL",
+      "matches": true
+    },
+    {
+      "case_id": "h010",
+      "rule_id": "m1.2",
+      "arithmetic_status": "PASS",
+      "archived_status": "PASS",
+      "matches": true
+    },
+    {
+      "case_id": "h011",
+      "rule_id": "m1.2",
+      "arithmetic_status": "FAIL",
+      "archived_status": "FAIL",
+      "matches": true
+    },
+    {
+      "case_id": "h012",
+      "rule_id": "m1.2",
+      "arithmetic_status": "PASS",
+      "archived_status": "PASS",
+      "matches": true
+    },
+    {
+      "case_id": "h013",
+      "rule_id": "m1.1",
+      "arithmetic_status": "FAIL",
+      "archived_status": "FAIL",
+      "matches": true
+    },
+    {
+      "case_id": "h013",
+      "rule_id": "m1.2",
+      "arithmetic_status": "FAIL",
+      "archived_status": "FAIL",
+      "matches": true
+    },
+    {
+      "case_id": "h014",
+      "rule_id": "m1.1",
+      "arithmetic_status": "FAIL",
+      "archived_status": "FAIL",
+      "matches": true
+    },
+    {
+      "case_id": "h014",
+      "rule_id": "m1.2",
+      "arithmetic_status": "PASS",
+      "archived_status": "PASS",
+      "matches": true
+    },
+    {
+      "case_id": "h015",
+      "rule_id": "m1.1",
+      "arithmetic_status": "PASS",
+      "archived_status": "PASS",
+      "matches": true
+    },
+    {
+      "case_id": "h015",
+      "rule_id": "m1.2",
+      "arithmetic_status": "FAIL",
+      "archived_status": "FAIL",
+      "matches": true
+    },
+    {
+      "case_id": "h016",
+      "rule_id": "m1.1",
+      "arithmetic_status": "PASS",
+      "archived_status": "PASS",
+      "matches": true
+    },
+    {
+      "case_id": "h016",
+      "rule_id": "m1.2",
+      "arithmetic_status": "PASS",
+      "archived_status": "PASS",
+      "matches": true
+    },
+    {
+      "case_id": "h017",
+      "rule_id": "m1.1",
+      "arithmetic_status": "FAIL",
+      "archived_status": "FAIL",
+      "matches": true
+    },
+    {
+      "case_id": "h017",
+      "rule_id": "m1.2",
+      "arithmetic_status": "PASS",
+      "archived_status": "PASS",
+      "matches": true
+    },
+    {
+      "case_id": "h018",
+      "rule_id": "m1.1",
+      "arithmetic_status": "PASS",
+      "archived_status": "PASS",
+      "matches": true
+    },
+    {
+      "case_id": "h018",
+      "rule_id": "m1.2",
+      "arithmetic_status": "FAIL",
+      "archived_status": "FAIL",
+      "matches": true
+    }
+  ],
+  "skipped": [
+    {
+      "case_id": "h019",
+      "rule_id": "via.4a",
+      "reason": "Rule is not a supported width or spacing rule."
+    },
+    {
+      "case_id": "h019",
+      "rule_id": "via.5a",
+      "reason": "Rule is not a supported width or spacing rule."
+    },
+    {
+      "case_id": "h020",
+      "rule_id": "via.4a",
+      "reason": "Rule is not a supported width or spacing rule."
+    },
+    {
+      "case_id": "h020",
+      "rule_id": "via.5a",
+      "reason": "Rule is not a supported width or spacing rule."
+    },
+    {
+      "case_id": "h021",
+      "rule_id": "via.4a",
+      "reason": "Rule is not a supported width or spacing rule."
+    },
+    {
+      "case_id": "h021",
+      "rule_id": "via.5a",
+      "reason": "Rule is not a supported width or spacing rule."
+    },
+    {
+      "case_id": "h022",
+      "rule_id": "via.4a",
+      "reason": "Rule is not a supported width or spacing rule."
+    },
+    {
+      "case_id": "h022",
+      "rule_id": "via.5a",
+      "reason": "Rule is not a supported width or spacing rule."
+    },
+    {
+      "case_id": "h023",
+      "rule_id": "via.4a",
+      "reason": "Rule is not a supported width or spacing rule."
+    },
+    {
+      "case_id": "h023",
+      "rule_id": "via.5a",
+      "reason": "Rule is not a supported width or spacing rule."
+    },
+    {
+      "case_id": "h024",
+      "rule_id": "via.4a",
+      "reason": "Rule is not a supported width or spacing rule."
+    },
+    {
+      "case_id": "h024",
+      "rule_id": "via.5a",
+      "reason": "Rule is not a supported width or spacing rule."
+    }
+  ]
+}

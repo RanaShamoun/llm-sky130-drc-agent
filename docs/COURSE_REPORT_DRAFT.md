@@ -2,6 +2,10 @@
 
 **Status:** Course-report draft. A fresh controlled grid for Qwen3 8B, GPT-4o, and Gemini 3.5 Flash-Lite is available under matching prompt, implementation, and public-input hashes. Earlier Llama/Qwen/GPT grids remain historical and must not be pooled with this comparison.
 
+**Historical draft:** This document predates the geometry-overlap audit. Use the
+[current report](FINAL_REPORT_8PAGE.pdf) and [held-out evaluation](HELDOUT_EVALUATION.md)
+for the corrected limitations.
+
 ## Abstract
 
 This project explores a bounded language-model agent for explaining selected SKY130 design-rule checks (DRC). The model interprets a layout question, retrieves supported rule definitions, selects rules, and requests checks from KLayout. A deterministic verifier compares the model's structured claims with the tool evidence and renders the accepted explanation. A 50-layout benchmark and six unsupported-scope probes were evaluated with Qwen3 8B, GPT-4o, and Gemini 3.5 Flash-Lite under three conditions: coordinates only (A), coordinates plus rule retrieval (B), and the complete tool-assisted agent (C). The fresh frozen-grid verdict accuracies were 46%, 58%, and 100% for Qwen; 58%, 54%, and 100% for GPT-4o; and 82%, 86%, and 92% for Gemini. Gemini had 9 execution errors and Qwen had 5; GPT-4o had none. These one-repetition runs are controlled across the three models but still use a small, previously exposed benchmark and an oracle based on the same KLayout engine as the checker.

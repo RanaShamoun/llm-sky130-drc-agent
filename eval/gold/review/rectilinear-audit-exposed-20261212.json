@@ -1,0 +1,581 @@
+{
+  "dataset": "exposed",
+  "scope": "Exploratory arithmetic cross-check of ordinary aligned rectangular metal width and spacing. Uses KLayout to read GDS and the same 0.140um rule limit; no DRC deck is executed. Not an independent foundry oracle.",
+  "input_sha256": {
+    "cases": "9bd396fd04c1827cc1bbf09e581a6029fbe92fec42b2bcd7758e41becefa883b",
+    "labels": "c12fd89118787ab3113d40e83c83992d111ac906265d4a360e9611c288bddd6b",
+    "layout_reader": "3b5a16aaa486ca4d36b761c410b1b9fa2fe5191873ea5940c2af694d616d60c7",
+    "script": "deef296f8a7b47f55ad5d551f9fdc5953579c615337e1218b6fc11104ccca69a"
+  },
+  "checked_rule_instances": 60,
+  "checked_cases": 36,
+  "mismatches": 0,
+  "skipped_rule_instances": 28,
+  "skipped_reasons": {
+    "Rule is not a supported width or spacing rule.": 28
+  },
+  "checked": [
+    {
+      "case_id": "b001",
+      "rule_id": "m1.1",
+      "arithmetic_status": "FAIL",
+      "archived_status": "FAIL",
+      "matches": true
+    },
+    {
+      "case_id": "b002",
+      "rule_id": "m1.1",
+      "arithmetic_status": "PASS",
+      "archived_status": "PASS",
+      "matches": true
+    },
+    {
+      "case_id": "b003",
+      "rule_id": "m1.1",
+      "arithmetic_status": "PASS",
+      "archived_status": "PASS",
+      "matches": true
+    },
+    {
+      "case_id": "b004",
+      "rule_id": "m1.2",
+      "arithmetic_status": "FAIL",
+      "archived_status": "FAIL",
+      "matches": true
+    },
+    {
+      "case_id": "b005",
+      "rule_id": "m1.2",
+      "arithmetic_status": "PASS",
+      "archived_status": "PASS",
+      "matches": true
+    },
+    {
+      "case_id": "b006",
+      "rule_id": "m1.2",
+      "arithmetic_status": "PASS",
+      "archived_status": "PASS",
+      "matches": true
+    },
+    {
+      "case_id": "b007",
+      "rule_id": "m2.1",
+      "arithmetic_status": "FAIL",
+      "archived_status": "FAIL",
+      "matches": true
+    },
+    {
+      "case_id": "b008",
+      "rule_id": "m2.1",
+      "arithmetic_status": "PASS",
+      "archived_status": "PASS",
+      "matches": true
+    },
+    {
+      "case_id": "b009",
+      "rule_id": "m2.1",
+      "arithmetic_status": "PASS",
+      "archived_status": "PASS",
+      "matches": true
+    },
+    {
+      "case_id": "b010",
+      "rule_id": "m2.2",
+      "arithmetic_status": "FAIL",
+      "archived_status": "FAIL",
+      "matches": true
+    },
+    {
+      "case_id": "b011",
+      "rule_id": "m2.2",
+      "arithmetic_status": "PASS",
+      "archived_status": "PASS",
+      "matches": true
+    },
+    {
+      "case_id": "b012",
+      "rule_id": "m2.2",
+      "arithmetic_status": "PASS",
+      "archived_status": "PASS",
+      "matches": true
+    },
+    {
+      "case_id": "b013",
+      "rule_id": "m1.1",
+      "arithmetic_status": "FAIL",
+      "archived_status": "FAIL",
+      "matches": true
+    },
+    {
+      "case_id": "b014",
+      "rule_id": "m1.1",
+      "arithmetic_status": "PASS",
+      "archived_status": "PASS",
+      "matches": true
+    },
+    {
+      "case_id": "b015",
+      "rule_id": "m1.2",
+      "arithmetic_status": "FAIL",
+      "archived_status": "FAIL",
+      "matches": true
+    },
+    {
+      "case_id": "b016",
+      "rule_id": "m1.2",
+      "arithmetic_status": "PASS",
+      "archived_status": "PASS",
+      "matches": true
+    },
+    {
+      "case_id": "b017",
+      "rule_id": "m2.1",
+      "arithmetic_status": "FAIL",
+      "archived_status": "FAIL",
+      "matches": true
+    },
+    {
+      "case_id": "b018",
+      "rule_id": "m2.1",
+      "arithmetic_status": "PASS",
+      "archived_status": "PASS",
+      "matches": true
+    },
+    {
+      "case_id": "b019",
+      "rule_id": "m2.2",
+      "arithmetic_status": "FAIL",
+      "archived_status": "FAIL",
+      "matches": true
+    },
+    {
+      "case_id": "b020",
+      "rule_id": "m2.2",
+      "arithmetic_status": "PASS",
+      "archived_status": "PASS",
+      "matches": true
+    },
+    {
+      "case_id": "b021",
+      "rule_id": "m1.1",
+      "arithmetic_status": "FAIL",
+      "archived_status": "FAIL",
+      "matches": true
+    },
+    {
+      "case_id": "b022",
+      "rule_id": "m1.1",
+      "arithmetic_status": "PASS",
+      "archived_status": "PASS",
+      "matches": true
+    },
+    {
+      "case_id": "b023",
+      "rule_id": "m2.2",
+      "arithmetic_status": "FAIL",
+      "archived_status": "FAIL",
+      "matches": true
+    },
+    {
+      "case_id": "b024",
+      "rule_id": "m2.2",
+      "arithmetic_status": "PASS",
+      "archived_status": "PASS",
+      "matches": true
+    },
+    {
+      "case_id": "b025",
+      "rule_id": "m1.1",
+      "arithmetic_status": "FAIL",
+      "archived_status": "FAIL",
+      "matches": true
+    },
+    {
+      "case_id": "b025",
+      "rule_id": "m1.2",
+      "arithmetic_status": "FAIL",
+      "archived_status": "FAIL",
+      "matches": true
+    },
+    {
+      "case_id": "b026",
+      "rule_id": "m1.1",
+      "arithmetic_status": "PASS",
+      "archived_status": "PASS",
+      "matches": true
+    },
+    {
+      "case_id": "b026",
+      "rule_id": "m1.2",
+      "arithmetic_status": "FAIL",
+      "archived_status": "FAIL",
+      "matches": true
+    },
+    {
+      "case_id": "b026",
+      "rule_id": "m2.1",
+      "arithmetic_status": "FAIL",
+      "archived_status": "FAIL",
+      "matches": true
+    },
+    {
+      "case_id": "b026",
+      "rule_id": "m2.2",
+      "arithmetic_status": "PASS",
+      "archived_status": "PASS",
+      "matches": true
+    },
+    {
+      "case_id": "b027",
+      "rule_id": "m1.1",
+      "arithmetic_status": "PASS",
+      "archived_status": "PASS",
+      "matches": true
+    },
+    {
+      "case_id": "b027",
+      "rule_id": "m1.2",
+      "arithmetic_status": "FAIL",
+      "archived_status": "FAIL",
+      "matches": true
+    },
+    {
+      "case_id": "b028",
+      "rule_id": "m1.1",
+      "arithmetic_status": "FAIL",
+      "archived_status": "FAIL",
+      "matches": true
+    },
+    {
+      "case_id": "b028",
+      "rule_id": "m1.2",
+      "arithmetic_status": "PASS",
+      "archived_status": "PASS",
+      "matches": true
+    },
+    {
+      "case_id": "b028",
+      "rule_id": "m2.1",
+      "arithmetic_status": "PASS",
+      "archived_status": "PASS",
+      "matches": true
+    },
+    {
+      "case_id": "b028",
+      "rule_id": "m2.2",
+      "arithmetic_status": "PASS",
+      "archived_status": "PASS",
+      "matches": true
+    },
+    {
+      "case_id": "b029",
+      "rule_id": "m1.1",
+      "arithmetic_status": "PASS",
+      "archived_status": "PASS",
+      "matches": true
+    },
+    {
+      "case_id": "b029",
+      "rule_id": "m1.2",
+      "arithmetic_status": "PASS",
+      "archived_status": "PASS",
+      "matches": true
+    },
+    {
+      "case_id": "b030",
+      "rule_id": "m1.1",
+      "arithmetic_status": "PASS",
+      "archived_status": "PASS",
+      "matches": true
+    },
+    {
+      "case_id": "b030",
+      "rule_id": "m1.2",
+      "arithmetic_status": "PASS",
+      "archived_status": "PASS",
+      "matches": true
+    },
+    {
+      "case_id": "b030",
+      "rule_id": "m2.1",
+      "arithmetic_status": "FAIL",
+      "archived_status": "FAIL",
+      "matches": true
+    },
+    {
+      "case_id": "b030",
+      "rule_id": "m2.2",
+      "arithmetic_status": "PASS",
+      "archived_status": "PASS",
+      "matches": true
+    },
+    {
+      "case_id": "b031",
+      "rule_id": "m1.1",
+      "arithmetic_status": "FAIL",
+      "archived_status": "FAIL",
+      "matches": true
+    },
+    {
+      "case_id": "b031",
+      "rule_id": "m1.2",
+      "arithmetic_status": "PASS",
+      "archived_status": "PASS",
+      "matches": true
+    },
+    {
+      "case_id": "b032",
+      "rule_id": "m1.1",
+      "arithmetic_status": "PASS",
+      "archived_status": "PASS",
+      "matches": true
+    },
+    {
+      "case_id": "b032",
+      "rule_id": "m1.2",
+      "arithmetic_status": "PASS",
+      "archived_status": "PASS",
+      "matches": true
+    },
+    {
+      "case_id": "b032",
+      "rule_id": "m2.1",
+      "arithmetic_status": "PASS",
+      "archived_status": "PASS",
+      "matches": true
+    },
+    {
+      "case_id": "b032",
+      "rule_id": "m2.2",
+      "arithmetic_status": "PASS",
+      "archived_status": "PASS",
+      "matches": true
+    },
+    {
+      "case_id": "b033",
+      "rule_id": "m1.1",
+      "arithmetic_status": "PASS",
+      "archived_status": "PASS",
+      "matches": true
+    },
+    {
+      "case_id": "b033",
+      "rule_id": "m1.2",
+      "arithmetic_status": "PASS",
+      "archived_status": "PASS",
+      "matches": true
+    },
+    {
+      "case_id": "b034",
+      "rule_id": "m1.1",
+      "arithmetic_status": "FAIL",
+      "archived_status": "FAIL",
+      "matches": true
+    },
+    {
+      "case_id": "b034",
+      "rule_id": "m1.2",
+      "arithmetic_status": "FAIL",
+      "archived_status": "FAIL",
+      "matches": true
+    },
+    {
+      "case_id": "b034",
+      "rule_id": "m2.1",
+      "arithmetic_status": "FAIL",
+      "archived_status": "FAIL",
+      "matches": true
+    },
+    {
+      "case_id": "b034",
+      "rule_id": "m2.2",
+      "arithmetic_status": "PASS",
+      "archived_status": "PASS",
+      "matches": true
+    },
+    {
+      "case_id": "b035",
+      "rule_id": "m1.1",
+      "arithmetic_status": "PASS",
+      "archived_status": "PASS",
+      "matches": true
+    },
+    {
+      "case_id": "b035",
+      "rule_id": "m1.2",
+      "arithmetic_status": "FAIL",
+      "archived_status": "FAIL",
+      "matches": true
+    },
+    {
+      "case_id": "b036",
+      "rule_id": "m1.1",
+      "arithmetic_status": "PASS",
+      "archived_status": "PASS",
+      "matches": true
+    },
+    {
+      "case_id": "b036",
+      "rule_id": "m1.2",
+      "arithmetic_status": "FAIL",
+      "archived_status": "FAIL",
+      "matches": true
+    },
+    {
+      "case_id": "b036",
+      "rule_id": "m2.1",
+      "arithmetic_status": "PASS",
+      "archived_status": "PASS",
+      "matches": true
+    },
+    {
+      "case_id": "b036",
+      "rule_id": "m2.2",
+      "arithmetic_status": "PASS",
+      "archived_status": "PASS",
+      "matches": true
+    }
+  ],
+  "skipped": [
+    {
+      "case_id": "b037",
+      "rule_id": "via.4a",
+      "reason": "Rule is not a supported width or spacing rule."
+    },
+    {
+      "case_id": "b037",
+      "rule_id": "via.5a",
+      "reason": "Rule is not a supported width or spacing rule."
+    },
+    {
+      "case_id": "b038",
+      "rule_id": "via.4a",
+      "reason": "Rule is not a supported width or spacing rule."
+    },
+    {
+      "case_id": "b038",
+      "rule_id": "via.5a",
+      "reason": "Rule is not a supported width or spacing rule."
+    },
+    {
+      "case_id": "b039",
+      "rule_id": "via.4a",
+      "reason": "Rule is not a supported width or spacing rule."
+    },
+    {
+      "case_id": "b039",
+      "rule_id": "via.5a",
+      "reason": "Rule is not a supported width or spacing rule."
+    },
+    {
+      "case_id": "b040",
+      "rule_id": "via.4a",
+      "reason": "Rule is not a supported width or spacing rule."
+    },
+    {
+      "case_id": "b040",
+      "rule_id": "via.5a",
+      "reason": "Rule is not a supported width or spacing rule."
+    },
+    {
+      "case_id": "b041",
+      "rule_id": "m2.4",
+      "reason": "Rule is not a supported width or spacing rule."
+    },
+    {
+      "case_id": "b041",
+      "rule_id": "m2.5",
+      "reason": "Rule is not a supported width or spacing rule."
+    },
+    {
+      "case_id": "b042",
+      "rule_id": "m2.4",
+      "reason": "Rule is not a supported width or spacing rule."
+    },
+    {
+      "case_id": "b042",
+      "rule_id": "m2.5",
+      "reason": "Rule is not a supported width or spacing rule."
+    },
+    {
+      "case_id": "b043",
+      "rule_id": "m2.4",
+      "reason": "Rule is not a supported width or spacing rule."
+    },
+    {
+      "case_id": "b043",
+      "rule_id": "m2.5",
+      "reason": "Rule is not a supported width or spacing rule."
+    },
+    {
+      "case_id": "b044",
+      "rule_id": "m2.4",
+      "reason": "Rule is not a supported width or spacing rule."
+    },
+    {
+      "case_id": "b044",
+      "rule_id": "m2.5",
+      "reason": "Rule is not a supported width or spacing rule."
+    },
+    {
+      "case_id": "b045",
+      "rule_id": "via.4a",
+      "reason": "Rule is not a supported width or spacing rule."
+    },
+    {
+      "case_id": "b045",
+      "rule_id": "via.5a",
+      "reason": "Rule is not a supported width or spacing rule."
+    },
+    {
+      "case_id": "b046",
+      "rule_id": "via.4a",
+      "reason": "Rule is not a supported width or spacing rule."
+    },
+    {
+      "case_id": "b046",
+      "rule_id": "via.5a",
+      "reason": "Rule is not a supported width or spacing rule."
+    },
+    {
+      "case_id": "b047",
+      "rule_id": "m2.4",
+      "reason": "Rule is not a supported width or spacing rule."
+    },
+    {
+      "case_id": "b047",
+      "rule_id": "m2.5",
+      "reason": "Rule is not a supported width or spacing rule."
+    },
+    {
+      "case_id": "b048",
+      "rule_id": "m2.4",
+      "reason": "Rule is not a supported width or spacing rule."
+    },
+    {
+      "case_id": "b048",
+      "rule_id": "m2.5",
+      "reason": "Rule is not a supported width or spacing rule."
+    },
+    {
+      "case_id": "b049",
+      "rule_id": "via.4a",
+      "reason": "Rule is not a supported width or spacing rule."
+    },
+    {
+      "case_id": "b049",
+      "rule_id": "via.5a",
+      "reason": "Rule is not a supported width or spacing rule."
+    },
+    {
+      "case_id": "b050",
+      "rule_id": "via.4a",
+      "reason": "Rule is not a supported width or spacing rule."
+    },
+    {
+      "case_id": "b050",
+      "rule_id": "via.5a",
+      "reason": "Rule is not a supported width or spacing rule."
+    }
+  ]
+}

@@ -31,8 +31,8 @@ large enough to see clearly. Rehearse naturally rather than reading a slide.
 | 0:00–0:25 | Presenter on camera, name displayed: a chip layout must meet geometric rules, but raw violations can be difficult to interpret. DRC Explain connects a question to checker evidence; the model does not replace the checker. |
 | 0:25–1:05 | Keep the presenter visible and speaking while showing actual `run.py demo` output. Point to rule retrieval, the `b004` metal1 spacing measurement of 0.135 µm, and the 0.140 µm minimum. Explain that this deterministic tool demo does **not** call an LLM. |
 | 1:05–1:20 | Still on camera: explain that the agent selects supported checks and submits structured claims; a deterministic verifier checks them against KLayout evidence and renders accepted facts. A correct answer does not prove that the model selected every relevant rule. |
-| 1:20–1:40 | Show a simple A/B/C comparison or the report's results table. Say the results are from a previously exposed benchmark: tool-grounded C scored 50/50 for Qwen3 and GPT-4o and 46/50 for Gemini, with execution errors reported separately. Original run records still need to be restored and independently checked. |
-| 1:40–1:50 | Close: the prototype covers eight curated rules and limited rectangular geometry, not tape-out signoff. External layouts and an independent checker remain future work. |
+| 1:20–1:40 | Show a simple A/B/C comparison or the report's results table. Say the results are from a previously exposed benchmark: tool-grounded C scored 50/50 for Qwen3 and GPT-4o and 46/50 for Gemini, with execution errors reported separately. The recovered records were re-scored; these are not independent layouts. |
+| 1:40–1:50 | Close: the prototype covers eight curated rules and limited rectangular geometry, not tape-out signoff. Five external cells were screened by the checker only; external agent evaluation and an independent checker remain future work. |
 
 Show only genuine output from a successful run. If it is prerecorded, label it
 as such; do not imply a tool-only demo is a live agent response.

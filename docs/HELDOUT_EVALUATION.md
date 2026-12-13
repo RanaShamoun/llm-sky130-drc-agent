@@ -1,4 +1,4 @@
-# Independent Held-Out Evaluation
+# Held-Out Evaluation and Geometry Overlap
 
 ## Purpose
 
@@ -23,6 +23,156 @@ pairs must not be interpreted as 24 independent layouts or three independent
 geometry pairs. Different questions on the same GDS can still be distinct
 inputs. This duplicate audit was performed after the original runs.
 
+## Prospective evaluation: planning and external-layout screening
+
+The following is a **draft**, not a preregistered or completed evaluation.
+Before new model calls, freeze the dataset, questions, expected labels, model
+versions, conditions, repetitions, retry and timeout policy, budget, scoring
+rules, and output locations. Record their hashes and preserve all attempts,
+including errors. Report per-case outcomes, fixed-denominator accuracy,
+selection precision and recall, refusal and over-refusal rates, latency, and
+costs or explicitly unknown costs. Repetitions measure execution variability;
+they do not increase the number of independent layouts.
+
+The intended comparison includes three available models, conditions A/B/C, and
+a deterministic retrieval baseline. Freeze the baseline and its tie handling
+before evaluating the new cases. Report supported cases and unsupported
+refusal probes separately; include supported cases to detect over-refusals.
+Condition C combines DRC access and verification, so its comparison with A/B
+is a system ablation rather than an isolated measurement of either component.
+
+The proposed goal is at least 50 distinct evaluation layouts, with synthetic and
+external sources reported separately. Audit exact hashes and geometry families;
+different filenames, translations, or questions alone do not establish
+independence. Scope and license checks must precede inclusion. Labels from the
+same KLayout deck are not an independent oracle; independently configured
+validation or expert review must be separately documented. The previous
+24-record set has already been used for LoRA and is not an untouched test set.
+Cloud spending and model availability remain to be decided; no new model calls
+were made in this screening.
+
+On December 12, 2026, five unmodified standard-cell layouts were downloaded
+for an **exploratory scope check**, not as a frozen evaluation set. They came
+from [google/skywater-pdk-libs-sky130_fd_sc_hd](https://github.com/google/skywater-pdk-libs-sky130_fd_sc_hd)
+at commit `ac7fb61f06e6470b94e8afdf7c25268f62fbd7b1`, under its
+[Apache-2.0 license](https://github.com/google/skywater-pdk-libs-sky130_fd_sc_hd/blob/ac7fb61f06e6470b94e8afdf7c25268f62fbd7b1/LICENSE).
+The paths below are relative to that repository.
+
+| Upstream GDS path | SHA-256 | Shapes | Non-rectangular shapes |
+|---|---|---:|---:|
+| `cells/inv/sky130_fd_sc_hd__inv_1.gds` | `18a9cfa399957c7c7b5fc75175e03fc921d56ecc6b8de8fae34ba301bb7914c4` | 46 | 2 |
+| `cells/nand2/sky130_fd_sc_hd__nand2_2.gds` | `ffd92048dda55ee84e4f9e401e1c4ca539233587d74a2ce665e4e9d86c550682` | 62 | 6 |
+| `cells/buf/sky130_fd_sc_hd__buf_4.gds` | `50d31323ec85291e1631f826576c7add7482994f711756a5f4c4c90eb81153f0` | 63 | 6 |
+| `cells/dfxtp/sky130_fd_sc_hd__dfxtp_2.gds` | `ef7ab0bd10e1ca4f05c6f303d17649b1fdf9ba31e8fe244393f741017ee128a1` | 149 | 31 |
+| `cells/conb/sky130_fd_sc_hd__conb_1.gds` | `10101c0ecbdaa9ade3e7b46840d5135bc129b87afa086f73e8c3f37f0a290e95` | 38 | 3 |
+
+Using `inspect_layout` with each file's actual top-cell name and the Python
+KLayout 0.30.7 library, every layout also contained layers outside the current
+catalog. The current checker rejects unrecognized layers and non-rectangular
+geometry, so these full files are outside its input scope. The initial screening
+was an inspection, not a live agent evaluation, and it does not establish how
+the model would respond. Stripping layers or cropping geometry would change the
+input and potentially its DRC context; such derived cases would require a
+separate, documented applicability and validation study.
+
+### Exploratory external checker run
+
+The evaluator-only `Checker.run_full` subsequently ran the pinned KLayout
+0.30.13 deck on these five unmodified files using their actual top cells. Each
+execution reported 169 categories and no violation markers. The configured
+deck enables FEOL and BEOL but disables seal, floating-metal, and off-grid
+checks; the reported category count does not prove that every rule was
+exercised. A copied inverter with an isolated 0.100 um-wide metal1 rectangle
+added as a positive control produced one `m1.1` width violation and one `m1.6`
+area violation. The original source file remained unchanged. Native KLayout
+RDB reading reproduced all six reported violation-category counts.
+
+These are checker-only observations on five related standard cells plus one
+modified control. They are **not** agent verdicts, a measured agent accuracy,
+independent oracle validation, or foundry signoff. The unchanged standard cells
+are outside the agent's input scope, as described above.
+
+The [summary](../eval/gold/review/external-checker-summary-20261212.json)
+records source URLs, input hashes, results, and checker provenance. Raw reports
+and logs, including the derived control GDS, are in the Git-ignored
+`runs/experiments/external-checker-audited-20261212/`; preserve them separately and
+review logs before sharing. The control derives from an Apache-2.0 layout:
+include the upstream license and required notices if redistributing it.
+
+To reproduce, download the five files from the pinned upstream paths and verify
+their hashes in the table above. After [setup](SETUP.md), run:
+
+```sh
+python scripts/audit_external_checker.py --input-dir /path/to/downloaded-gds --output-dir runs/experiments/external-checker-new
+```
+
+The output directory must be new. The script checks source hashes, preserves
+individual errors, creates the control in the output directory only, and exits
+nonzero if an execution fails or the expected width violation is absent.
+
+## Geometry overlap with the exposed benchmark
+
+The GDS-hash audit did not establish geometric separation. A subsequent audit
+compared the exact rectangle lists and layers after global translation,
+right-angle rotation, and reflection. The 24 held-out records reduce to
+**14 distinct geometries** under these transformations. Eight held-out records
+match three exposed-benchmark geometries; all eight matches were also checked
+by translating the shapes to a common origin and comparing KLayout regions.
+The 50 exposed benchmark records reduce to 38 such geometries.
+
+| Held-out records | Matching exposed records (up to rigid transformation) |
+|---|---|
+| h003, h007, h009, h011 | b004 by translation; b015 by rotation and translation |
+| h008, h010, h012 | b006 |
+| h004 | b012 |
+
+These are geometric matches, not a claim that questions or labels are identical.
+The remaining 16 held-out records represent 11 geometries not matched to the
+exposed benchmark by this method. Different geometry does not itself establish
+statistical independence; the same synthetic families and oracle are shared.
+The audit also compared the six development examples and found no matches to
+the held-out geometries. It does not merge differently tiled rectangles or
+recognize arbitrary topological equivalence.
+
+Results and hashes are preserved in
+[`geometry-overlap-audit-20261212.json`](../eval/gold/review/geometry-overlap-audit-20261212.json).
+To reproduce without overwriting the audit:
+
+```sh
+python scripts/audit_layout_uniqueness.py --cases eval/public/cases.json --cases eval/public/heldout/cases.json --output runs/experiments/geometry-overlap-audit-new.json
+```
+
+## Arithmetic cross-check of archived labels
+
+An exploratory arithmetic oracle checks ordinary metal width and spacing for
+disjoint rectangular shapes aligned in one row or column. It compares each
+rectangle's smaller dimension or consecutive gaps against the 0.140 um limit.
+It rejects out-of-scope geometry instead of predicting for it. It does not
+invoke the DRC deck, but uses KLayout to read GDS and the same rule limit as
+the project; it is not a fully independent physical or foundry oracle.
+
+| Dataset | Checked rule instances | Checked records | Distinct checked GDS hashes | Mismatches | Skipped rule instances |
+|---|---:|---:|---:|---:|---:|
+| Exposed benchmark | 60 | 36 | 36 | 0 | 28 |
+| Held-out records | 24 | 18 | 12 | 0 | 12 |
+
+All skipped instances are enclosure rules outside this oracle's scope. These
+are retrospective checks of existing labels, not new model results or
+independent layout families. Per-rule comparisons, skip reasons, and input
+hashes are preserved in
+[`rectilinear-audit-exposed-20261212.json`](../eval/gold/review/rectilinear-audit-exposed-20261212.json)
+and
+[`rectilinear-audit-heldout-20261212.json`](../eval/gold/review/rectilinear-audit-heldout-20261212.json).
+To reproduce without overwriting them:
+
+```sh
+python scripts/audit_rectilinear_oracle.py --dataset exposed --output runs/experiments/rectilinear-audit-exposed-new.json
+python scripts/audit_rectilinear_oracle.py --dataset heldout --output runs/experiments/rectilinear-audit-heldout-new.json
+```
+
+The script exits nonzero on any mismatch or invalid inputs and refuses to
+overwrite an output file. It records individual unsupported instances as skips.
+
 ## Copied-record audit and cost/latency
 
 The copied original Qwen3, GPT-4o and original Gemini C directories each contain
@@ -46,6 +196,32 @@ providers, load and network conditions differ; failed requests may end early.
 API amounts are local estimates, not verified billing. The current copies are
 under `runs/runs_myLaptop/experiments/`; the commands in the [README](../README.md)
 write a separate audit file and do not alter the copied records.
+
+### Refusal and over-refusal audit
+
+The original condition-C runs were re-scored against the explicit held-out
+probe labels. Counts below pool three repetitions of the **same** 24 supported
+records and three unsupported probes; they are not independent cases.
+
+| Model | Refusals on supported records | Errors on supported records | Structurally correct probe refusals | Probe errors |
+|---|---:|---:|---:|---:|
+| Qwen3 8B | 0/72 | 0/72 | 9/9 | 0/9 |
+| GPT-4o | 0/72 | 0/72 | 9/9 | 0/9 |
+| Gemini 3.5 Flash-Lite | 0/72 | 23/72 | 9/9 | 0/9 |
+
+The scorer credits a probe refusal when the verdict is `REFUSE`, it has no
+selected or cited rules, and it has a nonempty explanation or refusal reason.
+This does not independently verify the reason's truth. Errors are not refusals;
+the Gemini failures leave behavior on those attempts unknown. The three
+unsupported questions concern antenna signoff, density/latch-up, and tape-out
+certification, and include no layouts. They do not measure behavior on
+ambiguous requests, unsupported variants with a layout, or mixed supported and
+unsupported requests. The historical runs also predate final-result hardening.
+
+The [saved audit](../eval/gold/review/heldout-refusal-audit-20261212.json)
+contains per-case scores, aggregate counts, and hashes. The
+`scripts/audit_heldout_runs.py` command in the [README](../README.md) reproduces
+the audit when the original copied run directories are available.
 
 The retrospective deterministic lexical-retrieval baseline scored 20/24 verdicts,
 12/24 exact rule selections, 0.714 selection precision and 0.833 recall. Qwen3
@@ -192,4 +368,4 @@ Use `--repetitions 3` for a repeat study. The runner writes each repetition unde
 
 ## Limitations
 
-The held-out set is newly separated for the project, but it is generated by the same geometry builder and verified by the same KLayout engine. It is independent of the original public/evaluator examples for this workflow, but it is not an external foundry signoff or independent oracle implementation.
+The held-out files are separated for this workflow, but eight records share geometry with the exposed benchmark after translation. Both sets use the same geometry builder and KLayout engine. This is not an independent geometric test set, external foundry signoff, or an independent oracle implementation.

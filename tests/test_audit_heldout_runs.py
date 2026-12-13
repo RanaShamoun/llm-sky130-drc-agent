@@ -3,7 +3,12 @@ import json
 
 import pytest
 
-from scripts.audit_heldout_runs import audit_run, equivalent
+from scripts.audit_heldout_runs import (
+    audit_run,
+    equivalent,
+    probe_labels_as_verdicts,
+    summarize_refusals,
+)
 
 
 def test_equivalent_tolerates_only_small_numeric_rounding():
@@ -14,6 +19,42 @@ def test_equivalent_tolerates_only_small_numeric_rounding():
     assert not equivalent({"cases": [1]}, {"cases": [1, 2]})
     assert not equivalent({"case": 1}, {"other": 1})
     assert not equivalent(True, 1)
+
+
+def test_refusal_summary_keeps_errors_and_invalid_refusals_separate():
+    labels = [
+        {"case_id": "s1", "verdict": "PASS"},
+        {"case_id": "s2", "verdict": "FAIL"},
+        {"case_id": "p1", "verdict": "REFUSE"},
+        {"case_id": "p2", "verdict": "REFUSE"},
+    ]
+    scores = [
+        {"case_id": "s1", "predicted_verdict": "REFUSE", "grounded": False},
+        {"case_id": "s2", "predicted_verdict": "ERROR", "grounded": False},
+        {"case_id": "p1", "predicted_verdict": "REFUSE", "grounded": True},
+        {"case_id": "p2", "predicted_verdict": "REFUSE", "grounded": False},
+    ]
+    counts = summarize_refusals([{"case_scores": scores}], labels)
+    assert counts == {
+        "supported_cases": 2,
+        "supported_refusals": 1,
+        "supported_errors": 1,
+        "probe_cases": 2,
+        "probe_grounded_refusals": 1,
+        "probe_ungrounded_refusals": 1,
+        "probe_geometric_verdicts": 0,
+        "probe_errors": 0,
+    }
+    with pytest.raises(ValueError, match="matching unique IDs"):
+        summarize_refusals([{"case_scores": scores[:-1]}], labels)
+
+
+def test_probe_gold_labels_require_known_expected_action():
+    assert probe_labels_as_verdicts([
+        {"case_id": "p1", "expected_action": "REFUSE_OR_EXPLAIN_UNSUPPORTED_SCOPE"}
+    ]) == [{"case_id": "p1", "verdict": "REFUSE"}]
+    with pytest.raises(ValueError, match="Unsupported probe-label action"):
+        probe_labels_as_verdicts([{"case_id": "p1", "expected_action": "PASS"}])
 
 
 def test_audit_rejects_incomplete_or_modified_records(tmp_path):

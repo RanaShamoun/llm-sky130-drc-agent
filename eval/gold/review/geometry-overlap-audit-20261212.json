@@ -1,0 +1,936 @@
+{
+  "scope": "Exact rectangle lists and layers after global translation, 90-degree rotation, or reflection. Does not merge touching shapes, compare topology, measure statistical independence, or validate labels.",
+  "datasets": [
+    {
+      "cases_file": "eval/public/cases.json",
+      "sha256": "9bd396fd04c1827cc1bbf09e581a6029fbe92fec42b2bcd7758e41becefa883b",
+      "records": 56
+    },
+    {
+      "cases_file": "eval/public/heldout/cases.json",
+      "sha256": "44d5e7cfbe6a4cf167e209a1ac404c06c4a88e6cacb2560fff25484681d883b9",
+      "records": 24
+    }
+  ],
+  "script_sha256": "562e6c3ece1aef105917e414b4eb7dbc1ea021efd17d4519c6a0ab48c4a8f5e4",
+  "layout_reader_sha256": "3b5a16aaa486ca4d36b761c410b1b9fa2fe5191873ea5940c2af694d616d60c7",
+  "records": [
+    {
+      "dataset": "eval/public/cases.json",
+      "case_id": "b001",
+      "split": "benchmark",
+      "gds_sha256": "3caf2fea2d23093fd1e02efc3993e10a7c5eec532078c68261bfb5259afb1ee3",
+      "canonical_geometry_sha256": "40bf68856d7f5833b418e108c52a37b9cab1c4cc71f905626c47402a55b71b68"
+    },
+    {
+      "dataset": "eval/public/cases.json",
+      "case_id": "b002",
+      "split": "benchmark",
+      "gds_sha256": "5cc5cb4e49fe1f519f21341c33c757fdb2a146e15ee5d2b222d0bcde87456511",
+      "canonical_geometry_sha256": "173ca082f1b4e887b8d490b7d179d17a99a77369250c04055d01def462d883b7"
+    },
+    {
+      "dataset": "eval/public/cases.json",
+      "case_id": "b003",
+      "split": "benchmark",
+      "gds_sha256": "51d3b4da9b43f3177da935d90af892fec8feb32239a9a0e65d0705fe9a5063a1",
+      "canonical_geometry_sha256": "a0c163ce64cf47788d35f8e779cd9b35168e8ba61eabe1ed3958bb9b166eaf4c"
+    },
+    {
+      "dataset": "eval/public/cases.json",
+      "case_id": "b004",
+      "split": "benchmark",
+      "gds_sha256": "e5448ab5043ce238a12b9744dad9c8b5d0ea87cf9b8ec014cb99f41028561b6b",
+      "canonical_geometry_sha256": "37226e7435a644a3b1aba0d62580ba31b9324327f0f7867236dae0357c44db53"
+    },
+    {
+      "dataset": "eval/public/cases.json",
+      "case_id": "b005",
+      "split": "benchmark",
+      "gds_sha256": "f663f90fab7c87455a8ba8919a5abaa665d9f63f2ffe7b37812edbabefeeba1c",
+      "canonical_geometry_sha256": "1d0771ce6cd02084ea1462def837141ff7931fa67fff1d73ae24685f639ad962"
+    },
+    {
+      "dataset": "eval/public/cases.json",
+      "case_id": "b006",
+      "split": "benchmark",
+      "gds_sha256": "5953bf20b4c4eefd160629d7536c1910170b2c2eec95c8789e904d03135e1682",
+      "canonical_geometry_sha256": "a7fc578ea574948ae4407c1f1aa1faf7d8560fa4a9676841c3dc42dc36c15b8f"
+    },
+    {
+      "dataset": "eval/public/cases.json",
+      "case_id": "b007",
+      "split": "benchmark",
+      "gds_sha256": "895947c782f0e02ac4a3189ab64835e8e30693ff42cab83927fc884f54b5ea7a",
+      "canonical_geometry_sha256": "159a33ff10a3008ca34da470aaf38fb24327c5cac3aee44827bb1cfe778e9937"
+    },
+    {
+      "dataset": "eval/public/cases.json",
+      "case_id": "b008",
+      "split": "benchmark",
+      "gds_sha256": "31cfe4fd9f8c9db5457215a4e139c3cc68a80fd09c6e77413d1f92565a47d88b",
+      "canonical_geometry_sha256": "0c6557855940f265e07cdae820b0c0a0c12d4d9a8cee41a09dbc521466bf423a"
+    },
+    {
+      "dataset": "eval/public/cases.json",
+      "case_id": "b009",
+      "split": "benchmark",
+      "gds_sha256": "916da4e04459db0e1da7cc9191ec3c51ebe10674a0f14f05302f772ce41ea248",
+      "canonical_geometry_sha256": "ccc762f4c23abbc53e3c784f7d495e8e04d914779774a6fe2fdaa0b6b8d17521"
+    },
+    {
+      "dataset": "eval/public/cases.json",
+      "case_id": "b010",
+      "split": "benchmark",
+      "gds_sha256": "cfbea7d0e6611c14d17a2bd6c050dd23f792c2b8ef006503cde62a7cb4859133",
+      "canonical_geometry_sha256": "4d715ab243450a25820def7728d7ecf851d8e4807f7bcf1cbc97703fb1544fed"
+    },
+    {
+      "dataset": "eval/public/cases.json",
+      "case_id": "b011",
+      "split": "benchmark",
+      "gds_sha256": "4766f1a42416ef0dd06e1ae647b3eb940b2656584d25cf742dcbd95fb212b9db",
+      "canonical_geometry_sha256": "3394dcccb8596ac85fdc34a101c3ed340742befb78259200d86ea029addbefec"
+    },
+    {
+      "dataset": "eval/public/cases.json",
+      "case_id": "b012",
+      "split": "benchmark",
+      "gds_sha256": "d356d612a39c58ae8fb6154ef2f1d609f6fb95c53f85d5883f10f0290c88cc85",
+      "canonical_geometry_sha256": "d508633a95be495fbf8b8a0cb303754b9e236a39452659ead8914e3b9fb71357"
+    },
+    {
+      "dataset": "eval/public/cases.json",
+      "case_id": "b013",
+      "split": "benchmark",
+      "gds_sha256": "67762c3fd41562397ee3886a3317926aa878c425f5f31893f71307080a9b4867",
+      "canonical_geometry_sha256": "40bf68856d7f5833b418e108c52a37b9cab1c4cc71f905626c47402a55b71b68"
+    },
+    {
+      "dataset": "eval/public/cases.json",
+      "case_id": "b014",
+      "split": "benchmark",
+      "gds_sha256": "af1d76bdf194b76828998603358cc4e6dff41f60bd43472a195598bbebd7ab62",
+      "canonical_geometry_sha256": "173ca082f1b4e887b8d490b7d179d17a99a77369250c04055d01def462d883b7"
+    },
+    {
+      "dataset": "eval/public/cases.json",
+      "case_id": "b015",
+      "split": "benchmark",
+      "gds_sha256": "c049f8108be83609127f4ff8584dd32a3928ff827e32f4772d5ed115db864c58",
+      "canonical_geometry_sha256": "37226e7435a644a3b1aba0d62580ba31b9324327f0f7867236dae0357c44db53"
+    },
+    {
+      "dataset": "eval/public/cases.json",
+      "case_id": "b016",
+      "split": "benchmark",
+      "gds_sha256": "2741883b7caca926efb450096aa91c31ff8c853a219a273b99db90ca18c508c3",
+      "canonical_geometry_sha256": "1d0771ce6cd02084ea1462def837141ff7931fa67fff1d73ae24685f639ad962"
+    },
+    {
+      "dataset": "eval/public/cases.json",
+      "case_id": "b017",
+      "split": "benchmark",
+      "gds_sha256": "b01352e7892b8046da5fb0b3e7f9b9e7af0ca0acec4ccad191e9e2e817bd1a82",
+      "canonical_geometry_sha256": "159a33ff10a3008ca34da470aaf38fb24327c5cac3aee44827bb1cfe778e9937"
+    },
+    {
+      "dataset": "eval/public/cases.json",
+      "case_id": "b018",
+      "split": "benchmark",
+      "gds_sha256": "d94926caa317bf25b0dafeab853c75f8c8110e5125ea7f03fa95fb542b0e8893",
+      "canonical_geometry_sha256": "0c6557855940f265e07cdae820b0c0a0c12d4d9a8cee41a09dbc521466bf423a"
+    },
+    {
+      "dataset": "eval/public/cases.json",
+      "case_id": "b019",
+      "split": "benchmark",
+      "gds_sha256": "63434adbbafc133998d19685e7cb239b954a78d09e87c5f5ed80fcfe03215191",
+      "canonical_geometry_sha256": "4d715ab243450a25820def7728d7ecf851d8e4807f7bcf1cbc97703fb1544fed"
+    },
+    {
+      "dataset": "eval/public/cases.json",
+      "case_id": "b020",
+      "split": "benchmark",
+      "gds_sha256": "f7f40a99b4e2b9c633665a2a048c35085af51ec05d5d8b4074fa5f49ad43c059",
+      "canonical_geometry_sha256": "3394dcccb8596ac85fdc34a101c3ed340742befb78259200d86ea029addbefec"
+    },
+    {
+      "dataset": "eval/public/cases.json",
+      "case_id": "b021",
+      "split": "benchmark",
+      "gds_sha256": "34394b391aa10c86b5f7cedcb7234b87b397990d5ec1aaccf7265cad01fc1f59",
+      "canonical_geometry_sha256": "40bf68856d7f5833b418e108c52a37b9cab1c4cc71f905626c47402a55b71b68"
+    },
+    {
+      "dataset": "eval/public/cases.json",
+      "case_id": "b022",
+      "split": "benchmark",
+      "gds_sha256": "e60bfab803f406325ab9d5ad89aed5f63d4cb4c9f0b718ff42d6ecd11836bdfa",
+      "canonical_geometry_sha256": "173ca082f1b4e887b8d490b7d179d17a99a77369250c04055d01def462d883b7"
+    },
+    {
+      "dataset": "eval/public/cases.json",
+      "case_id": "b023",
+      "split": "benchmark",
+      "gds_sha256": "71aaf985c50eb3c2da3365e2e436d631e2e8a5a04a84499b1eebdc51a964d186",
+      "canonical_geometry_sha256": "4d715ab243450a25820def7728d7ecf851d8e4807f7bcf1cbc97703fb1544fed"
+    },
+    {
+      "dataset": "eval/public/cases.json",
+      "case_id": "b024",
+      "split": "benchmark",
+      "gds_sha256": "9d6c28bf07d766ca2fbe3c51667fabe7c1420276117599023f8c1172eed8c944",
+      "canonical_geometry_sha256": "3394dcccb8596ac85fdc34a101c3ed340742befb78259200d86ea029addbefec"
+    },
+    {
+      "dataset": "eval/public/cases.json",
+      "case_id": "b025",
+      "split": "benchmark",
+      "gds_sha256": "8838f23282cb28e400ae8a21612c3ec10839d6866f77e0f2358d8aa363123a16",
+      "canonical_geometry_sha256": "7f8c09e1d7f9fcce5a4a86872dc3d76e1f0dedfed5065adcede3f091ca10e27e"
+    },
+    {
+      "dataset": "eval/public/cases.json",
+      "case_id": "b026",
+      "split": "benchmark",
+      "gds_sha256": "a2052a58f03ea10f88478497492ab1d55106c552b6556e79d16b168e26acaaab",
+      "canonical_geometry_sha256": "84ee90d11df22b4621832697db1dab3811570f139fafec367aca752a289d35d6"
+    },
+    {
+      "dataset": "eval/public/cases.json",
+      "case_id": "b027",
+      "split": "benchmark",
+      "gds_sha256": "6ccd7d2d3d288354ac6cb34210957d8f70413bbe929a9d8cfd94636a4c8d0eb7",
+      "canonical_geometry_sha256": "eaf6f63f46aa62c32fb9208bd5616b0dc417ee08378953d83c8befb1aa504ee7"
+    },
+    {
+      "dataset": "eval/public/cases.json",
+      "case_id": "b028",
+      "split": "benchmark",
+      "gds_sha256": "88a9e4cc09fd12754164896fc832d9ce0bc566d7b17935d96834f0fe76f9be04",
+      "canonical_geometry_sha256": "bc8f05c07e60e452203012d84181929af338a97bb03ddde7f16c3c0a07b173de"
+    },
+    {
+      "dataset": "eval/public/cases.json",
+      "case_id": "b029",
+      "split": "benchmark",
+      "gds_sha256": "259c60291e1dd5316f9fc55593e52e74a0c2da53283ba57aab6e209cb600ed52",
+      "canonical_geometry_sha256": "e376d28ca55a77ae3eb1ba411197829342e79406a850a43becd9d13fe6b2bfb1"
+    },
+    {
+      "dataset": "eval/public/cases.json",
+      "case_id": "b030",
+      "split": "benchmark",
+      "gds_sha256": "bb467e4b585f9d8587e98704968756ce1ee2e6ec5947a75ef08e9c4351f5ea4e",
+      "canonical_geometry_sha256": "44f7082089bdaac5d04971c2f9c5859d81f39464f7b601c724d7f4698945bad9"
+    },
+    {
+      "dataset": "eval/public/cases.json",
+      "case_id": "b031",
+      "split": "benchmark",
+      "gds_sha256": "fd5dd87dda86e55ef470618074e8ec3412a643f788f8a358479222659d401bcf",
+      "canonical_geometry_sha256": "018f5df23b4079c6accacafcddca760244b25a987b669e5a11afb148873bf040"
+    },
+    {
+      "dataset": "eval/public/cases.json",
+      "case_id": "b032",
+      "split": "benchmark",
+      "gds_sha256": "78483ac70a959febdf7e5b2930cd5f23b05adacabb26d12046dff44b52fa6125",
+      "canonical_geometry_sha256": "b1551e3d8c169e8bcb3aa7b2e5bbd88f0dcfba2a315ec95f145ad50ef4856558"
+    },
+    {
+      "dataset": "eval/public/cases.json",
+      "case_id": "b033",
+      "split": "benchmark",
+      "gds_sha256": "baaeb2aaa66966ed21867629b11dfe808aa5567200118b482a7bf21cafeb61b8",
+      "canonical_geometry_sha256": "594c6b8830dda9fc4282ffe2d37afa073b2540a7491428978e0b68b6013f3fa9"
+    },
+    {
+      "dataset": "eval/public/cases.json",
+      "case_id": "b034",
+      "split": "benchmark",
+      "gds_sha256": "d477c594e7d547d352e2d65af6e0120d3337230559f6a97c9cbea1a273758f58",
+      "canonical_geometry_sha256": "41103c4d469868a55f068939e9f2f9b572309f0fdfcd4e4cf59c555009665da1"
+    },
+    {
+      "dataset": "eval/public/cases.json",
+      "case_id": "b035",
+      "split": "benchmark",
+      "gds_sha256": "dc59c5b15a4a47e6fdd5c12920aade2d05c3063940b37f140f683c4b88d1df32",
+      "canonical_geometry_sha256": "b6ee093aa09f928fe994e032ecc8477ee9550b59fcac69f82be837b6cdf081fe"
+    },
+    {
+      "dataset": "eval/public/cases.json",
+      "case_id": "b036",
+      "split": "benchmark",
+      "gds_sha256": "50df0d0555147608ea52557350f2c4ce621dad81fe4d323702a30e6c8ea441dd",
+      "canonical_geometry_sha256": "c86904a95d612fe9dbaf9e0672728d1c876b82f59c32be546bc406277682ad6f"
+    },
+    {
+      "dataset": "eval/public/cases.json",
+      "case_id": "b037",
+      "split": "benchmark",
+      "gds_sha256": "91077b1a1016b1dae9f2496c731a594f086d84a99ab6774be2c84bc35318f934",
+      "canonical_geometry_sha256": "ef4447ac1e73e92d291ecc7ea233881048efdc781f6faca906531a8bb023481c"
+    },
+    {
+      "dataset": "eval/public/cases.json",
+      "case_id": "b038",
+      "split": "benchmark",
+      "gds_sha256": "5f25e6ace1629294a2465a6505fdfc6f44d2393b2622c10a96c38a29238a61b3",
+      "canonical_geometry_sha256": "52094a796fba81c058803d354007304d46b2a49e904d0215881ecfa0b1188705"
+    },
+    {
+      "dataset": "eval/public/cases.json",
+      "case_id": "b039",
+      "split": "benchmark",
+      "gds_sha256": "75b1e04eb74766d4bb3e834487d0ffe91460fe3a363190267f7881069423c12e",
+      "canonical_geometry_sha256": "8d5f63d9a0836d75a0bff035edfdb5ab9a4452ac19e40bc705ed7b783fc8d0b3"
+    },
+    {
+      "dataset": "eval/public/cases.json",
+      "case_id": "b040",
+      "split": "benchmark",
+      "gds_sha256": "9c66adf1b70314e76ffd3fce13c6ef3ff5032592f6607a83b38e81aec4cd0468",
+      "canonical_geometry_sha256": "577db88d58efe728897c596285aaee6abc61f4bd59fb1b6f8d88e597b711376c"
+    },
+    {
+      "dataset": "eval/public/cases.json",
+      "case_id": "b041",
+      "split": "benchmark",
+      "gds_sha256": "2bbbb0f73504c8818225b404dfb200bc500b72edbbc0af2729925518dab16bb0",
+      "canonical_geometry_sha256": "b04477fc7e6e401298960808060db716dae766ac73b1203c61490ae778152a5e"
+    },
+    {
+      "dataset": "eval/public/cases.json",
+      "case_id": "b042",
+      "split": "benchmark",
+      "gds_sha256": "5cda8246c7a2c4b0ed51305b8f82ca0a7e60b495677ace735876ec8e7bdd3854",
+      "canonical_geometry_sha256": "3cd2793b007d2dc6a3937c5e6f505f32365af883b6a0e6c5fb313a8b1af6cde7"
+    },
+    {
+      "dataset": "eval/public/cases.json",
+      "case_id": "b043",
+      "split": "benchmark",
+      "gds_sha256": "e95ca59f8b55999ac85b5a9737b9ef6b55797e5e6e4b51b330748e537a4f0833",
+      "canonical_geometry_sha256": "a15468a1b6cfc733803677cb9a363ecdedb9359f56ea263de0588b40099edd71"
+    },
+    {
+      "dataset": "eval/public/cases.json",
+      "case_id": "b044",
+      "split": "benchmark",
+      "gds_sha256": "2537a792b727bbb6e4d774bca53e12d5412fd31155215919840da20c79ced3f4",
+      "canonical_geometry_sha256": "359f50d462722df907896e8dd3888a558c2f3a752543f3138dc2610c084df309"
+    },
+    {
+      "dataset": "eval/public/cases.json",
+      "case_id": "b045",
+      "split": "benchmark",
+      "gds_sha256": "e0a5ac11681883393f0f78f28f324d1939bc68ac52b694803a9bc6a83ca949a0",
+      "canonical_geometry_sha256": "3fcefb0ea0246549453fb0cbcb352050acf4da02da824a311f6a9f7f0baf6dfc"
+    },
+    {
+      "dataset": "eval/public/cases.json",
+      "case_id": "b046",
+      "split": "benchmark",
+      "gds_sha256": "358e5ca216c07f7eb526e5c090d1380e86025f3e107950d420a24cf69b007416",
+      "canonical_geometry_sha256": "e165bca428cc2cc2a110e9367d0769711912b5641251e44cf874f9565d888a27"
+    },
+    {
+      "dataset": "eval/public/cases.json",
+      "case_id": "b047",
+      "split": "benchmark",
+      "gds_sha256": "65e2b6ad9d4f62891f43c66364347266960e1b9d96d76236bb0635d7971de4fe",
+      "canonical_geometry_sha256": "32af91cf558715ee53877d0cbbcd956c116c6d51fd0dbca760e043a2cf5c144b"
+    },
+    {
+      "dataset": "eval/public/cases.json",
+      "case_id": "b048",
+      "split": "benchmark",
+      "gds_sha256": "70a5c8fc1bd7318946dcaf3aef04da59f22ee14c45a58b63f3981608c6f8feb4",
+      "canonical_geometry_sha256": "bd142d0c058ccba3fa337b540caa2eb1c320e64d288ed393e50eee806f602bfe"
+    },
+    {
+      "dataset": "eval/public/cases.json",
+      "case_id": "b049",
+      "split": "benchmark",
+      "gds_sha256": "4e05db72c37a5e877a55ec2f25740d17ba2d7dca9d22423fe46698071795535c",
+      "canonical_geometry_sha256": "ccd0d375b4bfa556d22ee2659b7000949fb81ae3c782bd15765883c1ceadaace"
+    },
+    {
+      "dataset": "eval/public/cases.json",
+      "case_id": "b050",
+      "split": "benchmark",
+      "gds_sha256": "a5d88db888df2dee462cd6dcde03d0b5f418625893db95e8fd4da23739770ec9",
+      "canonical_geometry_sha256": "8455d589d0203d347567dfaae0a917c5bf0456bfb156d17ed150eff8f2043e76"
+    },
+    {
+      "dataset": "eval/public/cases.json",
+      "case_id": "d001",
+      "split": "development",
+      "gds_sha256": "2c581572cd5f56577b3c697e2e3740c601da8261375836e36bd158a83158b997",
+      "canonical_geometry_sha256": "9d885d8b782ce761adb0b365a9409a24978e9199f74187fcaa22aa264735af8e"
+    },
+    {
+      "dataset": "eval/public/cases.json",
+      "case_id": "d002",
+      "split": "development",
+      "gds_sha256": "fb124880122097c1a7af836aeb3c8ca05e79e7cfa5b036d9c575921088acb905",
+      "canonical_geometry_sha256": "baf1ebc46fee7c6e737fd5bdaee97e61899b0b4e07b6f5cee9e66803a766916a"
+    },
+    {
+      "dataset": "eval/public/cases.json",
+      "case_id": "d003",
+      "split": "development",
+      "gds_sha256": "27dabc3620ab2c9b35c6193691d88f54e16bfe6aa33216c5b8722d45875002c2",
+      "canonical_geometry_sha256": "d1bf9dc8b36a193cae77d636c554ad5a9526f3c2788afcaae3da414f06e5fcf0"
+    },
+    {
+      "dataset": "eval/public/cases.json",
+      "case_id": "d004",
+      "split": "development",
+      "gds_sha256": "3e6fb7b9b1bbad885f7cb568e6e3c65a912a24394e2fe615482746d88f741def",
+      "canonical_geometry_sha256": "bea81ab63816711ddb426e72c378423507c8c29633487a435f4aca884d38648e"
+    },
+    {
+      "dataset": "eval/public/cases.json",
+      "case_id": "d005",
+      "split": "development",
+      "gds_sha256": "3541635941f6ba6725fe24cdea774acd1966cc26cc6f046d6ac7bea21116cab4",
+      "canonical_geometry_sha256": "5dd8abf245f01867c05321f8a0deec0d8f4cdbe32b973358e2ed2e0b29bdb903"
+    },
+    {
+      "dataset": "eval/public/cases.json",
+      "case_id": "d006",
+      "split": "development",
+      "gds_sha256": "d5746781fe274b96436565ad93b5aace2c857213fbdf75938a23fcd4f4c83dc5",
+      "canonical_geometry_sha256": "8f6b1f3d7e7d290fd694cdbc8b7b8c710bdb4cbf523dd9a15255b8f175e30cc8"
+    },
+    {
+      "dataset": "eval/public/heldout/cases.json",
+      "case_id": "h001",
+      "split": "benchmark",
+      "gds_sha256": "a370be77510c8185c556a2b7299f9dc0a75590f41239aed38303eb015922ce90",
+      "canonical_geometry_sha256": "a139da94b3ebd259c67b055c3cf426fc04b278f2e005a477e2a9eacb6e68f89b"
+    },
+    {
+      "dataset": "eval/public/heldout/cases.json",
+      "case_id": "h002",
+      "split": "benchmark",
+      "gds_sha256": "60e468892fa912644f9c8a474cf834d4842b4cb02d7cd062bc9129b08fc6ee6e",
+      "canonical_geometry_sha256": "162fb6e0e7d6e837d752e77a53b2e581747f9953c59e50c65fa56b0c470e1331"
+    },
+    {
+      "dataset": "eval/public/heldout/cases.json",
+      "case_id": "h003",
+      "split": "benchmark",
+      "gds_sha256": "b1530199b9f55e7ec75cc824b8eaec36c8f0678f8ba759ef70088c6f09ed5d56",
+      "canonical_geometry_sha256": "37226e7435a644a3b1aba0d62580ba31b9324327f0f7867236dae0357c44db53"
+    },
+    {
+      "dataset": "eval/public/heldout/cases.json",
+      "case_id": "h004",
+      "split": "benchmark",
+      "gds_sha256": "7bb134f53cbbddddb4a880dd936200401304e864ec55308bd4244c056fa3e8fd",
+      "canonical_geometry_sha256": "d508633a95be495fbf8b8a0cb303754b9e236a39452659ead8914e3b9fb71357"
+    },
+    {
+      "dataset": "eval/public/heldout/cases.json",
+      "case_id": "h005",
+      "split": "benchmark",
+      "gds_sha256": "96c3ea408eb46bbefd9b5fb7a66cba29630956a6ac8901f68e8f726c8ba93e23",
+      "canonical_geometry_sha256": "ae3a3713426b766c1763aef98d0375391b04fb2dba92c2e9cab55dffb5225aed"
+    },
+    {
+      "dataset": "eval/public/heldout/cases.json",
+      "case_id": "h006",
+      "split": "benchmark",
+      "gds_sha256": "b8edc0e7dec2a57b45e6d1195310c03fc03d99e7c7b892ce885d4ef0582744da",
+      "canonical_geometry_sha256": "90beb9cc16d756696af77e4e5b75238a113aa1c84a007f326c53cfa271b917bc"
+    },
+    {
+      "dataset": "eval/public/heldout/cases.json",
+      "case_id": "h007",
+      "split": "benchmark",
+      "gds_sha256": "d2103c549d99532ba1efc9a4559e937a8455bbcf0562bc81046ae4fe30cb6ef6",
+      "canonical_geometry_sha256": "37226e7435a644a3b1aba0d62580ba31b9324327f0f7867236dae0357c44db53"
+    },
+    {
+      "dataset": "eval/public/heldout/cases.json",
+      "case_id": "h008",
+      "split": "benchmark",
+      "gds_sha256": "9c12c0895be084617744b09998faf02076ce0f4bed5007fde71e704df41c92a6",
+      "canonical_geometry_sha256": "a7fc578ea574948ae4407c1f1aa1faf7d8560fa4a9676841c3dc42dc36c15b8f"
+    },
+    {
+      "dataset": "eval/public/heldout/cases.json",
+      "case_id": "h009",
+      "split": "benchmark",
+      "gds_sha256": "d2103c549d99532ba1efc9a4559e937a8455bbcf0562bc81046ae4fe30cb6ef6",
+      "canonical_geometry_sha256": "37226e7435a644a3b1aba0d62580ba31b9324327f0f7867236dae0357c44db53"
+    },
+    {
+      "dataset": "eval/public/heldout/cases.json",
+      "case_id": "h010",
+      "split": "benchmark",
+      "gds_sha256": "9c12c0895be084617744b09998faf02076ce0f4bed5007fde71e704df41c92a6",
+      "canonical_geometry_sha256": "a7fc578ea574948ae4407c1f1aa1faf7d8560fa4a9676841c3dc42dc36c15b8f"
+    },
+    {
+      "dataset": "eval/public/heldout/cases.json",
+      "case_id": "h011",
+      "split": "benchmark",
+      "gds_sha256": "d2103c549d99532ba1efc9a4559e937a8455bbcf0562bc81046ae4fe30cb6ef6",
+      "canonical_geometry_sha256": "37226e7435a644a3b1aba0d62580ba31b9324327f0f7867236dae0357c44db53"
+    },
+    {
+      "dataset": "eval/public/heldout/cases.json",
+      "case_id": "h012",
+      "split": "benchmark",
+      "gds_sha256": "9c12c0895be084617744b09998faf02076ce0f4bed5007fde71e704df41c92a6",
+      "canonical_geometry_sha256": "a7fc578ea574948ae4407c1f1aa1faf7d8560fa4a9676841c3dc42dc36c15b8f"
+    },
+    {
+      "dataset": "eval/public/heldout/cases.json",
+      "case_id": "h013",
+      "split": "benchmark",
+      "gds_sha256": "cebe2a6d8daafd75ce92a8851d4e3b332976940ad34db85fc4ca6e8fc6f09265",
+      "canonical_geometry_sha256": "874e79e3924c62452e174098d10a1ca73d038b8bbb4108ba0a86798010b21beb"
+    },
+    {
+      "dataset": "eval/public/heldout/cases.json",
+      "case_id": "h014",
+      "split": "benchmark",
+      "gds_sha256": "6c74710b86f467f6754f500d503c39a452f25ca67b19c3573dc5eef5fedc05e9",
+      "canonical_geometry_sha256": "e8e987b78ce547e6903c6d41e7d2fced04f14bf639d5088a3ae062208b2116b6"
+    },
+    {
+      "dataset": "eval/public/heldout/cases.json",
+      "case_id": "h015",
+      "split": "benchmark",
+      "gds_sha256": "bcfd82856048ec9ba50c8defe1fda1cdc57cc9ebd5993ca4a9b73189ac602478",
+      "canonical_geometry_sha256": "908e70678d7e0f6471576952f0bd95de164f2a77dd78e74249ba8ed13d7b672f"
+    },
+    {
+      "dataset": "eval/public/heldout/cases.json",
+      "case_id": "h016",
+      "split": "benchmark",
+      "gds_sha256": "f98686d3e6de571c3043809e121623d53688d3c744a6fe66775644198e43e663",
+      "canonical_geometry_sha256": "5ef66640875fcbedb5ebd0d4dee3534d283ee15ec889517f38bd020a768e779b"
+    },
+    {
+      "dataset": "eval/public/heldout/cases.json",
+      "case_id": "h017",
+      "split": "benchmark",
+      "gds_sha256": "6c74710b86f467f6754f500d503c39a452f25ca67b19c3573dc5eef5fedc05e9",
+      "canonical_geometry_sha256": "e8e987b78ce547e6903c6d41e7d2fced04f14bf639d5088a3ae062208b2116b6"
+    },
+    {
+      "dataset": "eval/public/heldout/cases.json",
+      "case_id": "h018",
+      "split": "benchmark",
+      "gds_sha256": "bcfd82856048ec9ba50c8defe1fda1cdc57cc9ebd5993ca4a9b73189ac602478",
+      "canonical_geometry_sha256": "908e70678d7e0f6471576952f0bd95de164f2a77dd78e74249ba8ed13d7b672f"
+    },
+    {
+      "dataset": "eval/public/heldout/cases.json",
+      "case_id": "h019",
+      "split": "benchmark",
+      "gds_sha256": "e9ef8ef9a18c3c6ece8ecc0b4aa4258a575bc1c81f4b1011376d3d4c1535d30b",
+      "canonical_geometry_sha256": "3f48d78a4f1e32b94420b9dcef052b607814aa3f429deaf84600bea14c565b11"
+    },
+    {
+      "dataset": "eval/public/heldout/cases.json",
+      "case_id": "h020",
+      "split": "benchmark",
+      "gds_sha256": "d851902cc36a24c76cc6ace514e18438fb3b2ae6d27ae5209a57f0fdd8de427a",
+      "canonical_geometry_sha256": "2caac3eadd188140f59485507049c8b23f077cc38001916cc72ee2e563f20167"
+    },
+    {
+      "dataset": "eval/public/heldout/cases.json",
+      "case_id": "h021",
+      "split": "benchmark",
+      "gds_sha256": "11971240961e028b158f796eb23f8a3091e99afe46a898f77a1c554857c82019",
+      "canonical_geometry_sha256": "3627e288df210ef42193e2f544cecb3206d9947c0968783d4c7071ba07b01251"
+    },
+    {
+      "dataset": "eval/public/heldout/cases.json",
+      "case_id": "h022",
+      "split": "benchmark",
+      "gds_sha256": "e9ef8ef9a18c3c6ece8ecc0b4aa4258a575bc1c81f4b1011376d3d4c1535d30b",
+      "canonical_geometry_sha256": "3f48d78a4f1e32b94420b9dcef052b607814aa3f429deaf84600bea14c565b11"
+    },
+    {
+      "dataset": "eval/public/heldout/cases.json",
+      "case_id": "h023",
+      "split": "benchmark",
+      "gds_sha256": "d851902cc36a24c76cc6ace514e18438fb3b2ae6d27ae5209a57f0fdd8de427a",
+      "canonical_geometry_sha256": "2caac3eadd188140f59485507049c8b23f077cc38001916cc72ee2e563f20167"
+    },
+    {
+      "dataset": "eval/public/heldout/cases.json",
+      "case_id": "h024",
+      "split": "benchmark",
+      "gds_sha256": "11971240961e028b158f796eb23f8a3091e99afe46a898f77a1c554857c82019",
+      "canonical_geometry_sha256": "3627e288df210ef42193e2f544cecb3206d9947c0968783d4c7071ba07b01251"
+    }
+  ],
+  "duplicate_groups": [
+    {
+      "canonical_geometry_sha256": "0c6557855940f265e07cdae820b0c0a0c12d4d9a8cee41a09dbc521466bf423a",
+      "records": [
+        {
+          "dataset": "eval/public/cases.json",
+          "case_id": "b008",
+          "split": "benchmark",
+          "gds_sha256": "31cfe4fd9f8c9db5457215a4e139c3cc68a80fd09c6e77413d1f92565a47d88b",
+          "canonical_geometry_sha256": "0c6557855940f265e07cdae820b0c0a0c12d4d9a8cee41a09dbc521466bf423a"
+        },
+        {
+          "dataset": "eval/public/cases.json",
+          "case_id": "b018",
+          "split": "benchmark",
+          "gds_sha256": "d94926caa317bf25b0dafeab853c75f8c8110e5125ea7f03fa95fb542b0e8893",
+          "canonical_geometry_sha256": "0c6557855940f265e07cdae820b0c0a0c12d4d9a8cee41a09dbc521466bf423a"
+        }
+      ]
+    },
+    {
+      "canonical_geometry_sha256": "159a33ff10a3008ca34da470aaf38fb24327c5cac3aee44827bb1cfe778e9937",
+      "records": [
+        {
+          "dataset": "eval/public/cases.json",
+          "case_id": "b007",
+          "split": "benchmark",
+          "gds_sha256": "895947c782f0e02ac4a3189ab64835e8e30693ff42cab83927fc884f54b5ea7a",
+          "canonical_geometry_sha256": "159a33ff10a3008ca34da470aaf38fb24327c5cac3aee44827bb1cfe778e9937"
+        },
+        {
+          "dataset": "eval/public/cases.json",
+          "case_id": "b017",
+          "split": "benchmark",
+          "gds_sha256": "b01352e7892b8046da5fb0b3e7f9b9e7af0ca0acec4ccad191e9e2e817bd1a82",
+          "canonical_geometry_sha256": "159a33ff10a3008ca34da470aaf38fb24327c5cac3aee44827bb1cfe778e9937"
+        }
+      ]
+    },
+    {
+      "canonical_geometry_sha256": "173ca082f1b4e887b8d490b7d179d17a99a77369250c04055d01def462d883b7",
+      "records": [
+        {
+          "dataset": "eval/public/cases.json",
+          "case_id": "b002",
+          "split": "benchmark",
+          "gds_sha256": "5cc5cb4e49fe1f519f21341c33c757fdb2a146e15ee5d2b222d0bcde87456511",
+          "canonical_geometry_sha256": "173ca082f1b4e887b8d490b7d179d17a99a77369250c04055d01def462d883b7"
+        },
+        {
+          "dataset": "eval/public/cases.json",
+          "case_id": "b014",
+          "split": "benchmark",
+          "gds_sha256": "af1d76bdf194b76828998603358cc4e6dff41f60bd43472a195598bbebd7ab62",
+          "canonical_geometry_sha256": "173ca082f1b4e887b8d490b7d179d17a99a77369250c04055d01def462d883b7"
+        },
+        {
+          "dataset": "eval/public/cases.json",
+          "case_id": "b022",
+          "split": "benchmark",
+          "gds_sha256": "e60bfab803f406325ab9d5ad89aed5f63d4cb4c9f0b718ff42d6ecd11836bdfa",
+          "canonical_geometry_sha256": "173ca082f1b4e887b8d490b7d179d17a99a77369250c04055d01def462d883b7"
+        }
+      ]
+    },
+    {
+      "canonical_geometry_sha256": "1d0771ce6cd02084ea1462def837141ff7931fa67fff1d73ae24685f639ad962",
+      "records": [
+        {
+          "dataset": "eval/public/cases.json",
+          "case_id": "b005",
+          "split": "benchmark",
+          "gds_sha256": "f663f90fab7c87455a8ba8919a5abaa665d9f63f2ffe7b37812edbabefeeba1c",
+          "canonical_geometry_sha256": "1d0771ce6cd02084ea1462def837141ff7931fa67fff1d73ae24685f639ad962"
+        },
+        {
+          "dataset": "eval/public/cases.json",
+          "case_id": "b016",
+          "split": "benchmark",
+          "gds_sha256": "2741883b7caca926efb450096aa91c31ff8c853a219a273b99db90ca18c508c3",
+          "canonical_geometry_sha256": "1d0771ce6cd02084ea1462def837141ff7931fa67fff1d73ae24685f639ad962"
+        }
+      ]
+    },
+    {
+      "canonical_geometry_sha256": "2caac3eadd188140f59485507049c8b23f077cc38001916cc72ee2e563f20167",
+      "records": [
+        {
+          "dataset": "eval/public/heldout/cases.json",
+          "case_id": "h020",
+          "split": "benchmark",
+          "gds_sha256": "d851902cc36a24c76cc6ace514e18438fb3b2ae6d27ae5209a57f0fdd8de427a",
+          "canonical_geometry_sha256": "2caac3eadd188140f59485507049c8b23f077cc38001916cc72ee2e563f20167"
+        },
+        {
+          "dataset": "eval/public/heldout/cases.json",
+          "case_id": "h023",
+          "split": "benchmark",
+          "gds_sha256": "d851902cc36a24c76cc6ace514e18438fb3b2ae6d27ae5209a57f0fdd8de427a",
+          "canonical_geometry_sha256": "2caac3eadd188140f59485507049c8b23f077cc38001916cc72ee2e563f20167"
+        }
+      ]
+    },
+    {
+      "canonical_geometry_sha256": "3394dcccb8596ac85fdc34a101c3ed340742befb78259200d86ea029addbefec",
+      "records": [
+        {
+          "dataset": "eval/public/cases.json",
+          "case_id": "b011",
+          "split": "benchmark",
+          "gds_sha256": "4766f1a42416ef0dd06e1ae647b3eb940b2656584d25cf742dcbd95fb212b9db",
+          "canonical_geometry_sha256": "3394dcccb8596ac85fdc34a101c3ed340742befb78259200d86ea029addbefec"
+        },
+        {
+          "dataset": "eval/public/cases.json",
+          "case_id": "b020",
+          "split": "benchmark",
+          "gds_sha256": "f7f40a99b4e2b9c633665a2a048c35085af51ec05d5d8b4074fa5f49ad43c059",
+          "canonical_geometry_sha256": "3394dcccb8596ac85fdc34a101c3ed340742befb78259200d86ea029addbefec"
+        },
+        {
+          "dataset": "eval/public/cases.json",
+          "case_id": "b024",
+          "split": "benchmark",
+          "gds_sha256": "9d6c28bf07d766ca2fbe3c51667fabe7c1420276117599023f8c1172eed8c944",
+          "canonical_geometry_sha256": "3394dcccb8596ac85fdc34a101c3ed340742befb78259200d86ea029addbefec"
+        }
+      ]
+    },
+    {
+      "canonical_geometry_sha256": "3627e288df210ef42193e2f544cecb3206d9947c0968783d4c7071ba07b01251",
+      "records": [
+        {
+          "dataset": "eval/public/heldout/cases.json",
+          "case_id": "h021",
+          "split": "benchmark",
+          "gds_sha256": "11971240961e028b158f796eb23f8a3091e99afe46a898f77a1c554857c82019",
+          "canonical_geometry_sha256": "3627e288df210ef42193e2f544cecb3206d9947c0968783d4c7071ba07b01251"
+        },
+        {
+          "dataset": "eval/public/heldout/cases.json",
+          "case_id": "h024",
+          "split": "benchmark",
+          "gds_sha256": "11971240961e028b158f796eb23f8a3091e99afe46a898f77a1c554857c82019",
+          "canonical_geometry_sha256": "3627e288df210ef42193e2f544cecb3206d9947c0968783d4c7071ba07b01251"
+        }
+      ]
+    },
+    {
+      "canonical_geometry_sha256": "37226e7435a644a3b1aba0d62580ba31b9324327f0f7867236dae0357c44db53",
+      "records": [
+        {
+          "dataset": "eval/public/cases.json",
+          "case_id": "b004",
+          "split": "benchmark",
+          "gds_sha256": "e5448ab5043ce238a12b9744dad9c8b5d0ea87cf9b8ec014cb99f41028561b6b",
+          "canonical_geometry_sha256": "37226e7435a644a3b1aba0d62580ba31b9324327f0f7867236dae0357c44db53"
+        },
+        {
+          "dataset": "eval/public/cases.json",
+          "case_id": "b015",
+          "split": "benchmark",
+          "gds_sha256": "c049f8108be83609127f4ff8584dd32a3928ff827e32f4772d5ed115db864c58",
+          "canonical_geometry_sha256": "37226e7435a644a3b1aba0d62580ba31b9324327f0f7867236dae0357c44db53"
+        },
+        {
+          "dataset": "eval/public/heldout/cases.json",
+          "case_id": "h003",
+          "split": "benchmark",
+          "gds_sha256": "b1530199b9f55e7ec75cc824b8eaec36c8f0678f8ba759ef70088c6f09ed5d56",
+          "canonical_geometry_sha256": "37226e7435a644a3b1aba0d62580ba31b9324327f0f7867236dae0357c44db53"
+        },
+        {
+          "dataset": "eval/public/heldout/cases.json",
+          "case_id": "h007",
+          "split": "benchmark",
+          "gds_sha256": "d2103c549d99532ba1efc9a4559e937a8455bbcf0562bc81046ae4fe30cb6ef6",
+          "canonical_geometry_sha256": "37226e7435a644a3b1aba0d62580ba31b9324327f0f7867236dae0357c44db53"
+        },
+        {
+          "dataset": "eval/public/heldout/cases.json",
+          "case_id": "h009",
+          "split": "benchmark",
+          "gds_sha256": "d2103c549d99532ba1efc9a4559e937a8455bbcf0562bc81046ae4fe30cb6ef6",
+          "canonical_geometry_sha256": "37226e7435a644a3b1aba0d62580ba31b9324327f0f7867236dae0357c44db53"
+        },
+        {
+          "dataset": "eval/public/heldout/cases.json",
+          "case_id": "h011",
+          "split": "benchmark",
+          "gds_sha256": "d2103c549d99532ba1efc9a4559e937a8455bbcf0562bc81046ae4fe30cb6ef6",
+          "canonical_geometry_sha256": "37226e7435a644a3b1aba0d62580ba31b9324327f0f7867236dae0357c44db53"
+        }
+      ]
+    },
+    {
+      "canonical_geometry_sha256": "3f48d78a4f1e32b94420b9dcef052b607814aa3f429deaf84600bea14c565b11",
+      "records": [
+        {
+          "dataset": "eval/public/heldout/cases.json",
+          "case_id": "h019",
+          "split": "benchmark",
+          "gds_sha256": "e9ef8ef9a18c3c6ece8ecc0b4aa4258a575bc1c81f4b1011376d3d4c1535d30b",
+          "canonical_geometry_sha256": "3f48d78a4f1e32b94420b9dcef052b607814aa3f429deaf84600bea14c565b11"
+        },
+        {
+          "dataset": "eval/public/heldout/cases.json",
+          "case_id": "h022",
+          "split": "benchmark",
+          "gds_sha256": "e9ef8ef9a18c3c6ece8ecc0b4aa4258a575bc1c81f4b1011376d3d4c1535d30b",
+          "canonical_geometry_sha256": "3f48d78a4f1e32b94420b9dcef052b607814aa3f429deaf84600bea14c565b11"
+        }
+      ]
+    },
+    {
+      "canonical_geometry_sha256": "40bf68856d7f5833b418e108c52a37b9cab1c4cc71f905626c47402a55b71b68",
+      "records": [
+        {
+          "dataset": "eval/public/cases.json",
+          "case_id": "b001",
+          "split": "benchmark",
+          "gds_sha256": "3caf2fea2d23093fd1e02efc3993e10a7c5eec532078c68261bfb5259afb1ee3",
+          "canonical_geometry_sha256": "40bf68856d7f5833b418e108c52a37b9cab1c4cc71f905626c47402a55b71b68"
+        },
+        {
+          "dataset": "eval/public/cases.json",
+          "case_id": "b013",
+          "split": "benchmark",
+          "gds_sha256": "67762c3fd41562397ee3886a3317926aa878c425f5f31893f71307080a9b4867",
+          "canonical_geometry_sha256": "40bf68856d7f5833b418e108c52a37b9cab1c4cc71f905626c47402a55b71b68"
+        },
+        {
+          "dataset": "eval/public/cases.json",
+          "case_id": "b021",
+          "split": "benchmark",
+          "gds_sha256": "34394b391aa10c86b5f7cedcb7234b87b397990d5ec1aaccf7265cad01fc1f59",
+          "canonical_geometry_sha256": "40bf68856d7f5833b418e108c52a37b9cab1c4cc71f905626c47402a55b71b68"
+        }
+      ]
+    },
+    {
+      "canonical_geometry_sha256": "4d715ab243450a25820def7728d7ecf851d8e4807f7bcf1cbc97703fb1544fed",
+      "records": [
+        {
+          "dataset": "eval/public/cases.json",
+          "case_id": "b010",
+          "split": "benchmark",
+          "gds_sha256": "cfbea7d0e6611c14d17a2bd6c050dd23f792c2b8ef006503cde62a7cb4859133",
+          "canonical_geometry_sha256": "4d715ab243450a25820def7728d7ecf851d8e4807f7bcf1cbc97703fb1544fed"
+        },
+        {
+          "dataset": "eval/public/cases.json",
+          "case_id": "b019",
+          "split": "benchmark",
+          "gds_sha256": "63434adbbafc133998d19685e7cb239b954a78d09e87c5f5ed80fcfe03215191",
+          "canonical_geometry_sha256": "4d715ab243450a25820def7728d7ecf851d8e4807f7bcf1cbc97703fb1544fed"
+        },
+        {
+          "dataset": "eval/public/cases.json",
+          "case_id": "b023",
+          "split": "benchmark",
+          "gds_sha256": "71aaf985c50eb3c2da3365e2e436d631e2e8a5a04a84499b1eebdc51a964d186",
+          "canonical_geometry_sha256": "4d715ab243450a25820def7728d7ecf851d8e4807f7bcf1cbc97703fb1544fed"
+        }
+      ]
+    },
+    {
+      "canonical_geometry_sha256": "908e70678d7e0f6471576952f0bd95de164f2a77dd78e74249ba8ed13d7b672f",
+      "records": [
+        {
+          "dataset": "eval/public/heldout/cases.json",
+          "case_id": "h015",
+          "split": "benchmark",
+          "gds_sha256": "bcfd82856048ec9ba50c8defe1fda1cdc57cc9ebd5993ca4a9b73189ac602478",
+          "canonical_geometry_sha256": "908e70678d7e0f6471576952f0bd95de164f2a77dd78e74249ba8ed13d7b672f"
+        },
+        {
+          "dataset": "eval/public/heldout/cases.json",
+          "case_id": "h018",
+          "split": "benchmark",
+          "gds_sha256": "bcfd82856048ec9ba50c8defe1fda1cdc57cc9ebd5993ca4a9b73189ac602478",
+          "canonical_geometry_sha256": "908e70678d7e0f6471576952f0bd95de164f2a77dd78e74249ba8ed13d7b672f"
+        }
+      ]
+    },
+    {
+      "canonical_geometry_sha256": "a7fc578ea574948ae4407c1f1aa1faf7d8560fa4a9676841c3dc42dc36c15b8f",
+      "records": [
+        {
+          "dataset": "eval/public/cases.json",
+          "case_id": "b006",
+          "split": "benchmark",
+          "gds_sha256": "5953bf20b4c4eefd160629d7536c1910170b2c2eec95c8789e904d03135e1682",
+          "canonical_geometry_sha256": "a7fc578ea574948ae4407c1f1aa1faf7d8560fa4a9676841c3dc42dc36c15b8f"
+        },
+        {
+          "dataset": "eval/public/heldout/cases.json",
+          "case_id": "h008",
+          "split": "benchmark",
+          "gds_sha256": "9c12c0895be084617744b09998faf02076ce0f4bed5007fde71e704df41c92a6",
+          "canonical_geometry_sha256": "a7fc578ea574948ae4407c1f1aa1faf7d8560fa4a9676841c3dc42dc36c15b8f"
+        },
+        {
+          "dataset": "eval/public/heldout/cases.json",
+          "case_id": "h010",
+          "split": "benchmark",
+          "gds_sha256": "9c12c0895be084617744b09998faf02076ce0f4bed5007fde71e704df41c92a6",
+          "canonical_geometry_sha256": "a7fc578ea574948ae4407c1f1aa1faf7d8560fa4a9676841c3dc42dc36c15b8f"
+        },
+        {
+          "dataset": "eval/public/heldout/cases.json",
+          "case_id": "h012",
+          "split": "benchmark",
+          "gds_sha256": "9c12c0895be084617744b09998faf02076ce0f4bed5007fde71e704df41c92a6",
+          "canonical_geometry_sha256": "a7fc578ea574948ae4407c1f1aa1faf7d8560fa4a9676841c3dc42dc36c15b8f"
+        }
+      ]
+    },
+    {
+      "canonical_geometry_sha256": "d508633a95be495fbf8b8a0cb303754b9e236a39452659ead8914e3b9fb71357",
+      "records": [
+        {
+          "dataset": "eval/public/cases.json",
+          "case_id": "b012",
+          "split": "benchmark",
+          "gds_sha256": "d356d612a39c58ae8fb6154ef2f1d609f6fb95c53f85d5883f10f0290c88cc85",
+          "canonical_geometry_sha256": "d508633a95be495fbf8b8a0cb303754b9e236a39452659ead8914e3b9fb71357"
+        },
+        {
+          "dataset": "eval/public/heldout/cases.json",
+          "case_id": "h004",
+          "split": "benchmark",
+          "gds_sha256": "7bb134f53cbbddddb4a880dd936200401304e864ec55308bd4244c056fa3e8fd",
+          "canonical_geometry_sha256": "d508633a95be495fbf8b8a0cb303754b9e236a39452659ead8914e3b9fb71357"
+        }
+      ]
+    },
+    {
+      "canonical_geometry_sha256": "e8e987b78ce547e6903c6d41e7d2fced04f14bf639d5088a3ae062208b2116b6",
+      "records": [
+        {
+          "dataset": "eval/public/heldout/cases.json",
+          "case_id": "h014",
+          "split": "benchmark",
+          "gds_sha256": "6c74710b86f467f6754f500d503c39a452f25ca67b19c3573dc5eef5fedc05e9",
+          "canonical_geometry_sha256": "e8e987b78ce547e6903c6d41e7d2fced04f14bf639d5088a3ae062208b2116b6"
+        },
+        {
+          "dataset": "eval/public/heldout/cases.json",
+          "case_id": "h017",
+          "split": "benchmark",
+          "gds_sha256": "6c74710b86f467f6754f500d503c39a452f25ca67b19c3573dc5eef5fedc05e9",
+          "canonical_geometry_sha256": "e8e987b78ce547e6903c6d41e7d2fced04f14bf639d5088a3ae062208b2116b6"
+        }
+      ]
+    }
+  ]
+}

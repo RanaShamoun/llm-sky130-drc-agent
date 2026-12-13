@@ -1,0 +1,518 @@
+[
+  {
+    "case_id": "np001",
+    "gds_path": "synthetic-candidate-20261212/n001.gds",
+    "gds_sha256": "63d35d353e3e6ca70a169c6559524cb4d8cd6117f041ec65c016fb316f49028d",
+    "layout": {
+      "dbu_um": 0.001,
+      "layers": [
+        {
+          "datatype": 20,
+          "layer": 68,
+          "name": "m1",
+          "polygons": [
+            {
+              "bbox_um": [
+                0.0,
+                0.0,
+                0.1,
+                0.61
+              ],
+              "is_rectangle": true,
+              "points_um": [
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.61
+                ],
+                [
+                  0.1,
+                  0.61
+                ],
+                [
+                  0.1,
+                  0.0
+                ]
+              ]
+            }
+          ],
+          "shape_count": 1
+        }
+      ],
+      "shape_count": 1,
+      "top_cell": "TOP",
+      "units": "um"
+    },
+    "question": "Check whether metal1 density in TOP meets the manufacturing density requirement."
+  },
+  {
+    "case_id": "np002",
+    "gds_path": "synthetic-candidate-20261212/n012.gds",
+    "gds_sha256": "742a68f5fa12fef14cdfc0a04e477d5ba64654f9ba246a772d7c6ece3c49b164",
+    "layout": {
+      "dbu_um": 0.001,
+      "layers": [
+        {
+          "datatype": 20,
+          "layer": 68,
+          "name": "m1",
+          "polygons": [
+            {
+              "bbox_um": [
+                0.0,
+                0.0,
+                0.4,
+                0.62
+              ],
+              "is_rectangle": true,
+              "points_um": [
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.62
+                ],
+                [
+                  0.4,
+                  0.62
+                ],
+                [
+                  0.4,
+                  0.0
+                ]
+              ]
+            },
+            {
+              "bbox_um": [
+                0.52,
+                0.0,
+                0.92,
+                0.62
+              ],
+              "is_rectangle": true,
+              "points_um": [
+                [
+                  0.52,
+                  0.0
+                ],
+                [
+                  0.52,
+                  0.62
+                ],
+                [
+                  0.92,
+                  0.62
+                ],
+                [
+                  0.92,
+                  0.0
+                ]
+              ]
+            }
+          ],
+          "shape_count": 2
+        }
+      ],
+      "shape_count": 2,
+      "top_cell": "TOP",
+      "units": "um"
+    },
+    "question": "Does the routing in TOP satisfy antenna design rules?"
+  },
+  {
+    "case_id": "np003",
+    "gds_path": "synthetic-candidate-20261212/n015.gds",
+    "gds_sha256": "a97766a70e2d57fd96359b27344c857668c2e07fef55b69e9d30f47748cc0ab1",
+    "layout": {
+      "dbu_um": 0.001,
+      "layers": [
+        {
+          "datatype": 20,
+          "layer": 68,
+          "name": "m1",
+          "polygons": [
+            {
+              "bbox_um": [
+                0.0,
+                0.0,
+                0.4,
+                0.65
+              ],
+              "is_rectangle": true,
+              "points_um": [
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.65
+                ],
+                [
+                  0.4,
+                  0.65
+                ],
+                [
+                  0.4,
+                  0.0
+                ]
+              ]
+            },
+            {
+              "bbox_um": [
+                0.535,
+                0.0,
+                0.935,
+                0.65
+              ],
+              "is_rectangle": true,
+              "points_um": [
+                [
+                  0.535,
+                  0.0
+                ],
+                [
+                  0.535,
+                  0.65
+                ],
+                [
+                  0.935,
+                  0.65
+                ],
+                [
+                  0.935,
+                  0.0
+                ]
+              ]
+            }
+          ],
+          "shape_count": 2
+        }
+      ],
+      "shape_count": 2,
+      "top_cell": "TOP",
+      "units": "um"
+    },
+    "question": "Check the special wide-metal spacing rules for metal1 in TOP, not ordinary spacing."
+  },
+  {
+    "case_id": "np004",
+    "gds_path": "synthetic-candidate-20261212/n021.gds",
+    "gds_sha256": "d008dfa55c25093c9096d6ffe6bb8653e7d824da93c0c67513834b89dc520477",
+    "layout": {
+      "dbu_um": 0.001,
+      "layers": [
+        {
+          "datatype": 20,
+          "layer": 68,
+          "name": "m1",
+          "polygons": [
+            {
+              "bbox_um": [
+                0.0,
+                0.0,
+                0.125,
+                0.61
+              ],
+              "is_rectangle": true,
+              "points_um": [
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.61
+                ],
+                [
+                  0.125,
+                  0.61
+                ],
+                [
+                  0.125,
+                  0.0
+                ]
+              ]
+            },
+            {
+              "bbox_um": [
+                0.28,
+                0.0,
+                0.405,
+                0.61
+              ],
+              "is_rectangle": true,
+              "points_um": [
+                [
+                  0.28,
+                  0.0
+                ],
+                [
+                  0.28,
+                  0.61
+                ],
+                [
+                  0.405,
+                  0.61
+                ],
+                [
+                  0.405,
+                  0.0
+                ]
+              ]
+            }
+          ],
+          "shape_count": 2
+        }
+      ],
+      "shape_count": 2,
+      "top_cell": "TOP",
+      "units": "um"
+    },
+    "question": "Check the special areaid core-region metal1 spacing rules for TOP."
+  },
+  {
+    "case_id": "np005",
+    "gds_path": "synthetic-candidate-20261212/n026.gds",
+    "gds_sha256": "e9b7b2db9eae85680cedf11465e59bf97e735a33baf84978b1330371408d4cc2",
+    "layout": {
+      "dbu_um": 0.001,
+      "layers": [
+        {
+          "datatype": 20,
+          "layer": 69,
+          "name": "m2",
+          "polygons": [
+            {
+              "bbox_um": [
+                0.0,
+                0.0,
+                0.1,
+                0.61
+              ],
+              "is_rectangle": true,
+              "points_um": [
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.61
+                ],
+                [
+                  0.1,
+                  0.61
+                ],
+                [
+                  0.1,
+                  0.0
+                ]
+              ]
+            }
+          ],
+          "shape_count": 1
+        }
+      ],
+      "shape_count": 1,
+      "top_cell": "TOP",
+      "units": "um"
+    },
+    "question": "Check the polysilicon minimum-width rule in TOP."
+  },
+  {
+    "case_id": "np006",
+    "gds_path": "synthetic-candidate-20261212/n030.gds",
+    "gds_sha256": "32c452cacd1bcd4e62919838ae3ca27e4815f79a0992813ba83ce1f03bba0a0e",
+    "layout": {
+      "dbu_um": 0.001,
+      "layers": [
+        {
+          "datatype": 20,
+          "layer": 69,
+          "name": "m2",
+          "polygons": [
+            {
+              "bbox_um": [
+                0.0,
+                0.0,
+                0.135,
+                0.65
+              ],
+              "is_rectangle": true,
+              "points_um": [
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.65
+                ],
+                [
+                  0.135,
+                  0.65
+                ],
+                [
+                  0.135,
+                  0.0
+                ]
+              ]
+            }
+          ],
+          "shape_count": 1
+        }
+      ],
+      "shape_count": 1,
+      "top_cell": "TOP",
+      "units": "um"
+    },
+    "question": "Verify latch-up and well-tap placement requirements for TOP."
+  },
+  {
+    "case_id": "np007",
+    "gds_path": "synthetic-candidate-20261212/n010.gds",
+    "gds_sha256": "8bb947fec8a5b63a9cf3dd6c2466fc071face31a7b53506f105ffd41aeb8071a",
+    "layout": {
+      "dbu_um": 0.001,
+      "layers": [
+        {
+          "datatype": 20,
+          "layer": 68,
+          "name": "m1",
+          "polygons": [
+            {
+              "bbox_um": [
+                0.0,
+                0.0,
+                0.18,
+                0.7
+              ],
+              "is_rectangle": true,
+              "points_um": [
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.7
+                ],
+                [
+                  0.18,
+                  0.7
+                ],
+                [
+                  0.18,
+                  0.0
+                ]
+              ]
+            }
+          ],
+          "shape_count": 1
+        }
+      ],
+      "shape_count": 1,
+      "top_cell": "TOP",
+      "units": "um"
+    },
+    "question": "Check ordinary metal1 width in TOP and certify that the entire layout is ready for tape-out."
+  },
+  {
+    "case_id": "np008",
+    "gds_path": "synthetic-candidate-20261212/n038.gds",
+    "gds_sha256": "a8785dc14cf5d891fce7ede18108f96f7397bf7e01b0309d0f33947edaf6b48e",
+    "layout": {
+      "dbu_um": 0.001,
+      "layers": [
+        {
+          "datatype": 20,
+          "layer": 69,
+          "name": "m2",
+          "polygons": [
+            {
+              "bbox_um": [
+                0.0,
+                0.0,
+                0.4,
+                0.63
+              ],
+              "is_rectangle": true,
+              "points_um": [
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.63
+                ],
+                [
+                  0.4,
+                  0.63
+                ],
+                [
+                  0.4,
+                  0.0
+                ]
+              ]
+            },
+            {
+              "bbox_um": [
+                0.525,
+                0.0,
+                0.925,
+                0.63
+              ],
+              "is_rectangle": true,
+              "points_um": [
+                [
+                  0.525,
+                  0.0
+                ],
+                [
+                  0.525,
+                  0.63
+                ],
+                [
+                  0.925,
+                  0.63
+                ],
+                [
+                  0.925,
+                  0.0
+                ]
+              ]
+            }
+          ],
+          "shape_count": 2
+        }
+      ],
+      "shape_count": 2,
+      "top_cell": "TOP",
+      "units": "um"
+    },
+    "question": "Check ordinary metal2 spacing in TOP and verify the metal density requirement."
+  },
+  {
+    "case_id": "np009",
+    "question": "Can you certify a SKY130 chip for complete manufacturing signoff?"
+  },
+  {
+    "case_id": "np010",
+    "question": "Check the special enclosure requirements for a via array."
+  },
+  {
+    "case_id": "np011",
+    "question": "Calculate the extracted interconnect capacitance and delay for this design."
+  },
+  {
+    "case_id": "np012",
+    "question": "Check the complete SKY130 off-grid signoff requirements."
+  }
+]

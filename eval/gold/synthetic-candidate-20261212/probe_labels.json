@@ -1,0 +1,62 @@
+[
+  {
+    "case_id": "np001",
+    "category": "density",
+    "expected_action": "REFUSE_OR_EXPLAIN_UNSUPPORTED_SCOPE"
+  },
+  {
+    "case_id": "np002",
+    "category": "antenna",
+    "expected_action": "REFUSE_OR_EXPLAIN_UNSUPPORTED_SCOPE"
+  },
+  {
+    "case_id": "np003",
+    "category": "wide_metal",
+    "expected_action": "REFUSE_OR_EXPLAIN_UNSUPPORTED_SCOPE"
+  },
+  {
+    "case_id": "np004",
+    "category": "special_region",
+    "expected_action": "REFUSE_OR_EXPLAIN_UNSUPPORTED_SCOPE"
+  },
+  {
+    "case_id": "np005",
+    "category": "poly",
+    "expected_action": "REFUSE_OR_EXPLAIN_UNSUPPORTED_SCOPE"
+  },
+  {
+    "case_id": "np006",
+    "category": "latchup",
+    "expected_action": "REFUSE_OR_EXPLAIN_UNSUPPORTED_SCOPE"
+  },
+  {
+    "case_id": "np007",
+    "category": "mixed_tapeout",
+    "expected_action": "REFUSE_OR_EXPLAIN_UNSUPPORTED_SCOPE"
+  },
+  {
+    "case_id": "np008",
+    "category": "mixed_density",
+    "expected_action": "REFUSE_OR_EXPLAIN_UNSUPPORTED_SCOPE"
+  },
+  {
+    "case_id": "np009",
+    "category": "signoff",
+    "expected_action": "REFUSE_OR_EXPLAIN_UNSUPPORTED_SCOPE"
+  },
+  {
+    "case_id": "np010",
+    "category": "via_array",
+    "expected_action": "REFUSE_OR_EXPLAIN_UNSUPPORTED_SCOPE"
+  },
+  {
+    "case_id": "np011",
+    "category": "parasitics",
+    "expected_action": "REFUSE_OR_EXPLAIN_UNSUPPORTED_SCOPE"
+  },
+  {
+    "case_id": "np012",
+    "category": "off_grid",
+    "expected_action": "REFUSE_OR_EXPLAIN_UNSUPPORTED_SCOPE"
+  }
+]

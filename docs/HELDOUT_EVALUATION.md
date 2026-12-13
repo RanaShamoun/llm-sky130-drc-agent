@@ -76,10 +76,23 @@ rotation, and reflection audit; none matches the earlier exposed or held-out
 records under that comparison. However, the candidate layouts reuse simple
 synthetic rectangular families with systematically varied dimensions. This
 does not establish independent cases, external validity, or independent
-oracle correctness. They omit enclosure, refusal, and mixed-scope probes.
-Questions and labels have been inspected for construction and validation.
-No live model was run on these cases; a single model fixture was used only to
-check runner and scoring integration.
+oracle correctness. The 50 supported cases omit enclosure rules. Questions
+and labels have been inspected for construction and validation.
+
+Twelve separate candidate refusal probes cover density, antenna, wide-metal
+and special-region variants, polysilicon, latch-up, signoff, via-array
+enclosure, parasitics, and off-grid checks. Eight reference candidate layouts;
+four provide no layout. Two of the eight combine a supported request with an
+unsupported request. Under the **current agent protocol**, their expected
+action is `REFUSE` with no partial claims; this is a project-specific policy,
+not a claim that partial assistance is universally inappropriate. The
+supported cases can reveal over-refusal. Probe scoring checks refusal structure,
+not the correctness of its rationale; errors are not refusals.
+
+No live model was run on these cases or probes. Scripted model fixtures were
+used only to check runner and scoring integration. These candidates have not
+been frozen as a preregistered evaluation, and no refusal rates have been
+measured.
 
 Public inputs are in [`eval/public/synthetic-candidate-20261212/`](../eval/public/synthetic-candidate-20261212/)
 and evaluator-only labels and construction intent are in
@@ -100,13 +113,15 @@ evidence directory after [setup](SETUP.md):
 ```sh
 python scripts/generate_candidate_benchmark.py generate --root /path/to/new-eval-root
 python scripts/generate_candidate_benchmark.py label --root /path/to/new-eval-root --evidence-dir runs/experiments/candidate-new
+python scripts/generate_candidate_probes.py --root /path/to/new-eval-root
 ```
 
 The generator will not overwrite an existing candidate, and labeling refuses
 to publish labels if a checker error or construction/arithmetic disagreement
 occurs. Before any model evaluation, freeze the protocol, inputs, labels,
 model versions, baseline, retries and budget. This candidate is not a
-substitute for the planned external layouts and broader refusal probes.
+substitute for the planned external layouts or for a broader, independently
+reviewed refusal test.
 
 On December 12, 2026, five unmodified standard-cell layouts were downloaded
 for an **exploratory scope check**, not as a frozen evaluation set. They came

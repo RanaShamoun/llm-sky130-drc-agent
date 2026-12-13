@@ -4,20 +4,45 @@ This guide prepares a short demonstration of the DRC Explain workflow. The deter
 
 ## Before the presentation
 
-From PowerShell at the repository root, confirm that the pinned checker sources and standalone KLayout executable are available:
+Complete [Setup](SETUP.md), including the pinned checker sources and standalone
+KLayout executable. From the repository root, check the installation:
+
+On macOS or Linux:
+
+```sh
+source .venv/bin/activate
+python run.py doctor
+python run.py demo
+```
+
+On Windows PowerShell, set the executable path to match your installation:
 
 ```powershell
 $env:KLAYOUT_BIN = "$env:APPDATA\KLayout\klayout_app.exe"
 .\.venv\Scripts\python.exe run.py doctor
-```
-
-For a deterministic tool demonstration, run:
-
-```powershell
 .\.venv\Scripts\python.exe run.py demo
 ```
 
-This example retrieves metal1 rules, inspects `b004`, and requests width and spacing checks. It does not call an LLM. Confirm Ollama and its local `qwen3:8b` model are available only if demonstrating live inference; no paid-provider fallback is used.
+The demo retrieves rules, inspects `b004`, and explicitly requests metal1 width
+and spacing checks. Retrieval may also return other rules; the example script
+chooses the requested rule IDs itself. It does not call an LLM or demonstrate
+model rule selection or claim verification. Confirm Ollama and its local
+`qwen3:8b` model are available only if demonstrating live inference; no
+paid-provider fallback is used.
+
+On a successful run, the relevant output includes:
+
+```text
+m1.1: PASS (limit 0.14 um)
+m1.2: FAIL (limit 0.14 um)
+  Measured violation distances (um): [0.135]
+Overall: FAIL - requested rules only.
+```
+
+This is a known demonstration layout, not a fresh test case. Use the actual
+output from your own run in the video. If `doctor` or the demo fails, resolve
+the reported setup error before recording; do not present a failed run as a
+successful check. Review the generated tool trace for local paths before sharing it.
 
 ## Two-minute recording storyboard
 

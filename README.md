@@ -13,7 +13,7 @@ This repository is prepared for instructor review. It contains the implementatio
 - Optional Gemini 3.5 Flash-Lite and OpenAI GPT-4o provider adapters are implemented.
 - A/B/C experiment runner supports resumable grids and evaluator-only scoring.
 - On November 25, 2026, 117 automated tests passed and 1 platform-specific test was skipped.
-- The `recovered-experiments` branch contains complete 168-record frozen grids for Qwen3 8B, GPT-4o, and Gemini 3.5 Flash-Lite. All 504 records were re-scored and matched their saved metrics; public-input, prompt, and implementation hashes match across models.
+- Complete 168-record frozen grids for Qwen3 8B, GPT-4o, and Gemini 3.5 Flash-Lite are tracked on `main`, merged from `recovered-experiments`. All 504 records were re-scored and matched their saved metrics; public-input, prompt, and implementation hashes match across models.
 - The copied three-model held-out C runs each contain 81/81 records; their saved metrics were independently recomputed from the records. The copied project includes an environment file: do not stage or share the snapshot without reviewing it for credentials.
 - Three earlier Qwen3, GPT-4o and Llama 3.1 grids each contain all 168 records and were re-scored. Their Qwen prompt and implementation differ from GPT-4o/Llama, so they are not a controlled three-model ranking.
 
@@ -223,7 +223,7 @@ Historical code and data versions may be needed to reproduce historical scores.
 
 | Report result | Code and evidence |
 |---|---|
-| Exposed A/B/C model grids | [Experiment Results](docs/EXPERIMENT_RESULTS.md); complete `final-comparison-*` runs are on `recovered-experiments`. |
+| Exposed A/B/C model grids | [Experiment Results](docs/EXPERIMENT_RESULTS.md); complete `final-comparison-*` runs are tracked on `main`. |
 | Repeated held-out condition C | [Held-Out Evaluation](docs/HELDOUT_EVALUATION.md); 243 original records were re-scored locally. Public cases and evaluator labels are under `eval/public/heldout/` and `eval/gold/heldout/`. |
 | Deterministic retrieval baseline | `scripts/evaluate_retrieval_baseline.py`; replayed archived KLayout evidence, not a live-agent timing study. |
 | Arithmetic label cross-check | `scripts/audit_rectilinear_oracle.py`; limited aligned rectangular width/spacing only, with results and exclusions in [Held-Out Evaluation](docs/HELDOUT_EVALUATION.md). |
@@ -277,7 +277,7 @@ Important limitations:
 - The oracle and implementation use the same KLayout engine.
 - A/B outputs are unverified coordinate/retrieval predictions.
 - C outputs are constrained by deterministic verification but cover only selected rules.
-- One repetition was used, so run-to-run uncertainty is not estimated.
+- The exposed model grids have one repetition, so their run-to-run uncertainty is not estimated; the held-out C repetitions reuse the same records.
 - `ERROR` is separate from PASS/FAIL/REFUSE and remains visible in all accuracy denominators.
 
 See [Tool Contract](docs/TOOL_CONTRACT.md), [Enclosure Audit](docs/ENCLOSURE_AUDIT.md), and [Debug Case Disclosure](docs/DEBUG_CASE_DISCLOSURE.md).

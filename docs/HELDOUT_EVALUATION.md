@@ -115,6 +115,26 @@ an evaluation must also compare its manifest's public-input hash. Do not
 overwrite the snapshot to conceal changes; document changes and create a new
 snapshot and protocol instead.
 
+An exploratory deterministic lexical-retrieval baseline was subsequently
+replayed on the 50 supported candidate cases using their saved checker reports.
+It achieved **50/50 verdicts** and **50/50 exact rule selections**, with 60
+selected relevant rule instances, zero false positives, and zero false
+negatives. The candidate questions are templated and the cases were inspected;
+this is not a preregistered comparison. The baseline uses the same deck reports
+as the labels, does not test the 12 refusal probes, and has no live runtime
+measurement. These results reach the ceiling for verdict and exact-selection
+accuracy on this set, so those metrics cannot demonstrate an LLM advantage
+over this baseline. They do not measure other potential benefits, such as
+handling unfamiliar language or refusal behavior.
+
+The [per-case replay](../eval/gold/review/synthetic-candidate-retrieval-baseline-20261212.json)
+records hashes of the snapshot, labels, code, and saved reports. To reproduce
+it with the preserved checker reports in a new output file:
+
+```sh
+python scripts/evaluate_retrieval_baseline.py --dataset candidate --reports-dir runs/experiments/synthetic-candidate-final-20261212 --output runs/experiments/candidate-baseline-new.json
+```
+
 Public inputs are in [`eval/public/synthetic-candidate-20261212/`](../eval/public/synthetic-candidate-20261212/)
 and evaluator-only labels and construction intent are in
 [`eval/gold/synthetic-candidate-20261212/`](../eval/gold/synthetic-candidate-20261212/).

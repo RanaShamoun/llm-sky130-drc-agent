@@ -527,8 +527,10 @@ checks the submitted claims, and deterministic code renders the final explanatio
 Neither verification nor a correct overall verdict proves that the model selected
 every relevant rule. The retrospective lexical baseline provides a deterministic
 comparison, but it was designed after dataset inspection and has not been tested
-on external language or refusal probes. Human usefulness and productivity were
-not measured, so an operational benefit is not established.
+on external language or refusal probes. On 50 templated synthetic candidates,
+it achieved 50/50 verdicts and exact selections using saved checker reports.
+These metrics cannot show an LLM advantage over that baseline on this set.
+Human usefulness and productivity were not measured.
 
 The repeated held-out Qwen3 and GPT-4o results demonstrate stability on this
 small record set, but eight records share geometry with exposed benchmark cases.

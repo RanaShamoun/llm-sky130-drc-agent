@@ -39,6 +39,12 @@ records. It was designed after inspecting the datasets, uses the same KLayout
 oracle, and does not evaluate refusal probes or live runtime. It is not a
 deployed replacement for the agent.
 
+On the later 50 synthetic candidate cases, the same retrieval-and-report replay
+obtained 50/50 correct verdicts and exact selections. The questions are
+templated and the candidates were inspected, so this is an exploratory ceiling
+for those metrics, not evidence that an LLM adds value on this set. No candidate
+probe or live-model results are included. See [Held-Out Evaluation](docs/HELDOUT_EVALUATION.md).
+
 On the three copied condition-C held-out runs, each covering three repetitions
 of 24 records and three probes, Qwen3, GPT-4o and Gemini had respectively
 0/81, 0/81 and 23/81 errors. Mean latencies were 283.40, 7.33 and 16.53 seconds;

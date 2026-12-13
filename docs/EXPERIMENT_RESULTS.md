@@ -21,6 +21,13 @@ It was designed after the dataset was inspected, does not measure live runtime
 or refusal probes, and shares the same oracle. See the [README](../README.md)
 for reproduction commands and full limitations.
 
+An exploratory replay on the later 50 synthetic candidate cases scored 50/50
+verdicts and 50/50 exact selections (60/60 relevant rule instances, with no
+extra selections). Their questions use simple templates, and the set was
+inspected; no candidate model or refusal-probe results are available. This
+baseline reaches the ceiling on these metrics and does not establish an LLM
+advantage. It reuses the same saved deck reports as the labels.
+
 ## Main Qwen3 A/B/C Run
 
 The `main` run completed 56 records in each condition: 50 benchmark layouts and six unsupported-scope probes, with one repetition of `qwen3:8b`. Verdict accuracy, selection, and grounding below use the 50 benchmark cases; refusal correctness uses the six probes. `ERROR` is counted as incorrect for verdict accuracy. Latency and error counts cover all 56 records.

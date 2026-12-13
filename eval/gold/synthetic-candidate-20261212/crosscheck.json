@@ -1,0 +1,15 @@
+{
+  "cases": 50,
+  "completed": 50,
+  "failures": [],
+  "input_sha256": {
+    "arithmetic": "deef296f8a7b47f55ad5d551f9fdc5953579c615337e1218b6fc11104ccca69a",
+    "cases": "3086c8054375dcd61849a4ab600fbc35d80455553c1f0e7911fd0cdd576a1234",
+    "checker": "477aa04f5ce8b1cc50c32ce34bc28454d71f2c3fc1a51dcc1ab491bc078340ee",
+    "designs": "3d5f3932dd70d435134f50ba43d7cdeb4eb7747d752e2b4ffbbfd501dc5a0dca",
+    "layout_reader": "3b5a16aaa486ca4d36b761c410b1b9fa2fe5191873ea5940c2af694d616d60c7",
+    "rules": "39315e87b24cccd791c85501dd5a62729222ceae2c3cc7652632ce415c6992dd",
+    "script": "37eac6b26b0e2f4058c37eefd13bb5e73d8ff86edaeab98748410a71ea3dde73"
+  },
+  "scope": "Exploratory synthetic candidate; not an agent evaluation, independent layout family, or independent foundry oracle."
+}

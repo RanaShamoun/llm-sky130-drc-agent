@@ -61,6 +61,53 @@ When scoring selected probes, the runner now checks their explicit gold labels
 and rejects unsupported actions or mismatched IDs instead of assuming every
 public probe is a refusal case.
 
+### Synthetic candidate set
+
+An exploratory 50-record candidate set has been generated, but it is **not a
+preregistered or completed agent evaluation**. It contains 20 width-only, 20
+spacing-only, and 10 combined width/spacing questions, split evenly between
+metal1 and metal2. The configured deck gave 26 FAIL and 24 PASS case verdicts;
+all 60 selected rule statuses matched both construction intent and the narrow
+arithmetic check. Native KLayout RDB reading independently confirmed the
+selected rule statuses, but uses the same engine and reports.
+
+All 50 rectangle lists are distinct under the existing translation, right-angle
+rotation, and reflection audit; none matches the earlier exposed or held-out
+records under that comparison. However, the candidate layouts reuse simple
+synthetic rectangular families with systematically varied dimensions. This
+does not establish independent cases, external validity, or independent
+oracle correctness. They omit enclosure, refusal, and mixed-scope probes.
+Questions and labels have been inspected for construction and validation.
+No live model was run on these cases; a single model fixture was used only to
+check runner and scoring integration.
+
+Public inputs are in [`eval/public/synthetic-candidate-20261212/`](../eval/public/synthetic-candidate-20261212/)
+and evaluator-only labels and construction intent are in
+[`eval/gold/synthetic-candidate-20261212/`](../eval/gold/synthetic-candidate-20261212/).
+The [overlap audit](../eval/gold/review/synthetic-candidate-overlap-20261212.json)
+and [cross-check summary](../eval/gold/synthetic-candidate-20261212/crosscheck.json)
+record hashes and results. The successful raw checker reports are in the
+Git-ignored `runs/experiments/synthetic-candidate-final-20261212/`. An earlier
+successful retry is in `runs/experiments/synthetic-candidate-retry-20261212/`.
+The first attempt, retained separately in `runs/experiments/synthetic-candidate-20261212/`,
+failed all 50 launches because the local KLayout library path was mistyped;
+these were setup errors, not model or DRC outcomes. Preserve both directories
+separately and review their logs before sharing.
+
+To reproduce without overwriting the checked-in candidate, use a new root and
+evidence directory after [setup](SETUP.md):
+
+```sh
+python scripts/generate_candidate_benchmark.py generate --root /path/to/new-eval-root
+python scripts/generate_candidate_benchmark.py label --root /path/to/new-eval-root --evidence-dir runs/experiments/candidate-new
+```
+
+The generator will not overwrite an existing candidate, and labeling refuses
+to publish labels if a checker error or construction/arithmetic disagreement
+occurs. Before any model evaluation, freeze the protocol, inputs, labels,
+model versions, baseline, retries and budget. This candidate is not a
+substitute for the planned external layouts and broader refusal probes.
+
 On December 12, 2026, five unmodified standard-cell layouts were downloaded
 for an **exploratory scope check**, not as a frozen evaluation set. They came
 from [google/skywater-pdk-libs-sky130_fd_sc_hd](https://github.com/google/skywater-pdk-libs-sky130_fd_sc_hd)

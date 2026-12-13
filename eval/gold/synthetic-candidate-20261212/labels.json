@@ -1,0 +1,2026 @@
+[
+  {
+    "case_id": "n001",
+    "case_type": "width",
+    "gds_sha256": "63d35d353e3e6ca70a169c6559524cb4d8cd6117f041ec65c016fb316f49028d",
+    "pair_id": null,
+    "provenance": {
+      "deck_sha256": "caf4a6b08cb12f78d6bb2d120737424c786b3bae8d6489234b9b269e91107bfc",
+      "klayout_version": "KLayout 0.30.13",
+      "layer_map_sha256": "7caca63445153c269bfb8d4431ae9c89eebdfd3c5835cc4966aba8c0018f4ddf",
+      "source_revision": "dace518392e9f0e98422359cc7063cd4e281b564"
+    },
+    "relevant_rule_ids": [
+      "m1.1"
+    ],
+    "rule_status": {
+      "m1.1": "FAIL"
+    },
+    "split": "benchmark",
+    "verdict": "FAIL",
+    "violations": [
+      {
+        "cell": "TOP",
+        "markers": [
+          {
+            "edge_pair_um": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.61
+              ],
+              [
+                0.1,
+                0.61
+              ],
+              [
+                0.1,
+                0.0
+              ]
+            ],
+            "measured_um": 0.1,
+            "measurement_source": "Distance between parallel edges in the KLayout violation marker.",
+            "raw": "edge-pair: (0,0;0,0.61)|(0.1,0.61;0.1,0)"
+          }
+        ],
+        "rule_id": "m1.1"
+      }
+    ]
+  },
+  {
+    "case_id": "n002",
+    "case_type": "width",
+    "gds_sha256": "173a69b62f163710dafefd54fbee09a40464a4a168b73f7cc64b43d61f3bf99c",
+    "pair_id": null,
+    "provenance": {
+      "deck_sha256": "caf4a6b08cb12f78d6bb2d120737424c786b3bae8d6489234b9b269e91107bfc",
+      "klayout_version": "KLayout 0.30.13",
+      "layer_map_sha256": "7caca63445153c269bfb8d4431ae9c89eebdfd3c5835cc4966aba8c0018f4ddf",
+      "source_revision": "dace518392e9f0e98422359cc7063cd4e281b564"
+    },
+    "relevant_rule_ids": [
+      "m1.1"
+    ],
+    "rule_status": {
+      "m1.1": "FAIL"
+    },
+    "split": "benchmark",
+    "verdict": "FAIL",
+    "violations": [
+      {
+        "cell": "TOP",
+        "markers": [
+          {
+            "edge_pair_um": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.62
+              ],
+              [
+                0.12,
+                0.62
+              ],
+              [
+                0.12,
+                0.0
+              ]
+            ],
+            "measured_um": 0.12,
+            "measurement_source": "Distance between parallel edges in the KLayout violation marker.",
+            "raw": "edge-pair: (0,0;0,0.62)|(0.12,0.62;0.12,0)"
+          }
+        ],
+        "rule_id": "m1.1"
+      }
+    ]
+  },
+  {
+    "case_id": "n003",
+    "case_type": "width",
+    "gds_sha256": "88206ff032c8072650f38b89478a9ea8ca7e506158d0f462e118c149cb3e2d8c",
+    "pair_id": null,
+    "provenance": {
+      "deck_sha256": "caf4a6b08cb12f78d6bb2d120737424c786b3bae8d6489234b9b269e91107bfc",
+      "klayout_version": "KLayout 0.30.13",
+      "layer_map_sha256": "7caca63445153c269bfb8d4431ae9c89eebdfd3c5835cc4966aba8c0018f4ddf",
+      "source_revision": "dace518392e9f0e98422359cc7063cd4e281b564"
+    },
+    "relevant_rule_ids": [
+      "m1.1"
+    ],
+    "rule_status": {
+      "m1.1": "FAIL"
+    },
+    "split": "benchmark",
+    "verdict": "FAIL",
+    "violations": [
+      {
+        "cell": "TOP",
+        "markers": [
+          {
+            "edge_pair_um": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.63
+              ],
+              [
+                0.125,
+                0.63
+              ],
+              [
+                0.125,
+                0.0
+              ]
+            ],
+            "measured_um": 0.125,
+            "measurement_source": "Distance between parallel edges in the KLayout violation marker.",
+            "raw": "edge-pair: (0,0;0,0.63)|(0.125,0.63;0.125,0)"
+          }
+        ],
+        "rule_id": "m1.1"
+      }
+    ]
+  },
+  {
+    "case_id": "n004",
+    "case_type": "width",
+    "gds_sha256": "f1788dc67e1ce5935ce7c4ec04e12edf2c2a34a6ee3592f1db6f173dd8d72f11",
+    "pair_id": null,
+    "provenance": {
+      "deck_sha256": "caf4a6b08cb12f78d6bb2d120737424c786b3bae8d6489234b9b269e91107bfc",
+      "klayout_version": "KLayout 0.30.13",
+      "layer_map_sha256": "7caca63445153c269bfb8d4431ae9c89eebdfd3c5835cc4966aba8c0018f4ddf",
+      "source_revision": "dace518392e9f0e98422359cc7063cd4e281b564"
+    },
+    "relevant_rule_ids": [
+      "m1.1"
+    ],
+    "rule_status": {
+      "m1.1": "FAIL"
+    },
+    "split": "benchmark",
+    "verdict": "FAIL",
+    "violations": [
+      {
+        "cell": "TOP",
+        "markers": [
+          {
+            "edge_pair_um": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.64
+              ],
+              [
+                0.13,
+                0.64
+              ],
+              [
+                0.13,
+                0.0
+              ]
+            ],
+            "measured_um": 0.13,
+            "measurement_source": "Distance between parallel edges in the KLayout violation marker.",
+            "raw": "edge-pair: (0,0;0,0.64)|(0.13,0.64;0.13,0)"
+          }
+        ],
+        "rule_id": "m1.1"
+      }
+    ]
+  },
+  {
+    "case_id": "n005",
+    "case_type": "width",
+    "gds_sha256": "a0f80d2040380364eaf2ffb9ddf25a302deee8468cc8a347265a9c6f753d2e55",
+    "pair_id": null,
+    "provenance": {
+      "deck_sha256": "caf4a6b08cb12f78d6bb2d120737424c786b3bae8d6489234b9b269e91107bfc",
+      "klayout_version": "KLayout 0.30.13",
+      "layer_map_sha256": "7caca63445153c269bfb8d4431ae9c89eebdfd3c5835cc4966aba8c0018f4ddf",
+      "source_revision": "dace518392e9f0e98422359cc7063cd4e281b564"
+    },
+    "relevant_rule_ids": [
+      "m1.1"
+    ],
+    "rule_status": {
+      "m1.1": "FAIL"
+    },
+    "split": "benchmark",
+    "verdict": "FAIL",
+    "violations": [
+      {
+        "cell": "TOP",
+        "markers": [
+          {
+            "edge_pair_um": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.65
+              ],
+              [
+                0.135,
+                0.65
+              ],
+              [
+                0.135,
+                0.0
+              ]
+            ],
+            "measured_um": 0.135,
+            "measurement_source": "Distance between parallel edges in the KLayout violation marker.",
+            "raw": "edge-pair: (0,0;0,0.65)|(0.135,0.65;0.135,0)"
+          }
+        ],
+        "rule_id": "m1.1"
+      }
+    ]
+  },
+  {
+    "case_id": "n006",
+    "case_type": "width",
+    "gds_sha256": "3a13e84aa09df1399ad7b111bd20b90348f7192739738e2fc2d31f6fa2f47ee0",
+    "pair_id": null,
+    "provenance": {
+      "deck_sha256": "caf4a6b08cb12f78d6bb2d120737424c786b3bae8d6489234b9b269e91107bfc",
+      "klayout_version": "KLayout 0.30.13",
+      "layer_map_sha256": "7caca63445153c269bfb8d4431ae9c89eebdfd3c5835cc4966aba8c0018f4ddf",
+      "source_revision": "dace518392e9f0e98422359cc7063cd4e281b564"
+    },
+    "relevant_rule_ids": [
+      "m1.1"
+    ],
+    "rule_status": {
+      "m1.1": "PASS"
+    },
+    "split": "benchmark",
+    "verdict": "PASS",
+    "violations": []
+  },
+  {
+    "case_id": "n007",
+    "case_type": "width",
+    "gds_sha256": "9bc8333d0789454f6709397cd23fe6b87e7ad15ddac6fd55a007449823c67668",
+    "pair_id": null,
+    "provenance": {
+      "deck_sha256": "caf4a6b08cb12f78d6bb2d120737424c786b3bae8d6489234b9b269e91107bfc",
+      "klayout_version": "KLayout 0.30.13",
+      "layer_map_sha256": "7caca63445153c269bfb8d4431ae9c89eebdfd3c5835cc4966aba8c0018f4ddf",
+      "source_revision": "dace518392e9f0e98422359cc7063cd4e281b564"
+    },
+    "relevant_rule_ids": [
+      "m1.1"
+    ],
+    "rule_status": {
+      "m1.1": "PASS"
+    },
+    "split": "benchmark",
+    "verdict": "PASS",
+    "violations": []
+  },
+  {
+    "case_id": "n008",
+    "case_type": "width",
+    "gds_sha256": "956083c85da86d50bc2cb28ab4218d8a91e7c726e4a9cc569771b51e32e64dba",
+    "pair_id": null,
+    "provenance": {
+      "deck_sha256": "caf4a6b08cb12f78d6bb2d120737424c786b3bae8d6489234b9b269e91107bfc",
+      "klayout_version": "KLayout 0.30.13",
+      "layer_map_sha256": "7caca63445153c269bfb8d4431ae9c89eebdfd3c5835cc4966aba8c0018f4ddf",
+      "source_revision": "dace518392e9f0e98422359cc7063cd4e281b564"
+    },
+    "relevant_rule_ids": [
+      "m1.1"
+    ],
+    "rule_status": {
+      "m1.1": "PASS"
+    },
+    "split": "benchmark",
+    "verdict": "PASS",
+    "violations": []
+  },
+  {
+    "case_id": "n009",
+    "case_type": "width",
+    "gds_sha256": "dd3538dfd2061512e60da277781f83880f3aa9167ba69b1fbee35dc1a6cac3a7",
+    "pair_id": null,
+    "provenance": {
+      "deck_sha256": "caf4a6b08cb12f78d6bb2d120737424c786b3bae8d6489234b9b269e91107bfc",
+      "klayout_version": "KLayout 0.30.13",
+      "layer_map_sha256": "7caca63445153c269bfb8d4431ae9c89eebdfd3c5835cc4966aba8c0018f4ddf",
+      "source_revision": "dace518392e9f0e98422359cc7063cd4e281b564"
+    },
+    "relevant_rule_ids": [
+      "m1.1"
+    ],
+    "rule_status": {
+      "m1.1": "PASS"
+    },
+    "split": "benchmark",
+    "verdict": "PASS",
+    "violations": []
+  },
+  {
+    "case_id": "n010",
+    "case_type": "width",
+    "gds_sha256": "8bb947fec8a5b63a9cf3dd6c2466fc071face31a7b53506f105ffd41aeb8071a",
+    "pair_id": null,
+    "provenance": {
+      "deck_sha256": "caf4a6b08cb12f78d6bb2d120737424c786b3bae8d6489234b9b269e91107bfc",
+      "klayout_version": "KLayout 0.30.13",
+      "layer_map_sha256": "7caca63445153c269bfb8d4431ae9c89eebdfd3c5835cc4966aba8c0018f4ddf",
+      "source_revision": "dace518392e9f0e98422359cc7063cd4e281b564"
+    },
+    "relevant_rule_ids": [
+      "m1.1"
+    ],
+    "rule_status": {
+      "m1.1": "PASS"
+    },
+    "split": "benchmark",
+    "verdict": "PASS",
+    "violations": []
+  },
+  {
+    "case_id": "n011",
+    "case_type": "spacing",
+    "gds_sha256": "61a1e4355cdf411dcd9bcd4b332b8b045c0ead9edfd438e6f8e84934bca1c8f9",
+    "pair_id": null,
+    "provenance": {
+      "deck_sha256": "caf4a6b08cb12f78d6bb2d120737424c786b3bae8d6489234b9b269e91107bfc",
+      "klayout_version": "KLayout 0.30.13",
+      "layer_map_sha256": "7caca63445153c269bfb8d4431ae9c89eebdfd3c5835cc4966aba8c0018f4ddf",
+      "source_revision": "dace518392e9f0e98422359cc7063cd4e281b564"
+    },
+    "relevant_rule_ids": [
+      "m1.2"
+    ],
+    "rule_status": {
+      "m1.2": "FAIL"
+    },
+    "split": "benchmark",
+    "verdict": "FAIL",
+    "violations": [
+      {
+        "cell": "TOP",
+        "markers": [
+          {
+            "edge_pair_um": [
+              [
+                0.5,
+                0.0
+              ],
+              [
+                0.5,
+                0.61
+              ],
+              [
+                0.4,
+                0.61
+              ],
+              [
+                0.4,
+                0.0
+              ]
+            ],
+            "measured_um": 0.1,
+            "measurement_source": "Distance between parallel edges in the KLayout violation marker.",
+            "raw": "edge-pair: (0.5,0;0.5,0.61)/(0.4,0.61;0.4,0)"
+          }
+        ],
+        "rule_id": "m1.2"
+      }
+    ]
+  },
+  {
+    "case_id": "n012",
+    "case_type": "spacing",
+    "gds_sha256": "742a68f5fa12fef14cdfc0a04e477d5ba64654f9ba246a772d7c6ece3c49b164",
+    "pair_id": null,
+    "provenance": {
+      "deck_sha256": "caf4a6b08cb12f78d6bb2d120737424c786b3bae8d6489234b9b269e91107bfc",
+      "klayout_version": "KLayout 0.30.13",
+      "layer_map_sha256": "7caca63445153c269bfb8d4431ae9c89eebdfd3c5835cc4966aba8c0018f4ddf",
+      "source_revision": "dace518392e9f0e98422359cc7063cd4e281b564"
+    },
+    "relevant_rule_ids": [
+      "m1.2"
+    ],
+    "rule_status": {
+      "m1.2": "FAIL"
+    },
+    "split": "benchmark",
+    "verdict": "FAIL",
+    "violations": [
+      {
+        "cell": "TOP",
+        "markers": [
+          {
+            "edge_pair_um": [
+              [
+                0.52,
+                0.0
+              ],
+              [
+                0.52,
+                0.62
+              ],
+              [
+                0.4,
+                0.62
+              ],
+              [
+                0.4,
+                0.0
+              ]
+            ],
+            "measured_um": 0.12,
+            "measurement_source": "Distance between parallel edges in the KLayout violation marker.",
+            "raw": "edge-pair: (0.52,0;0.52,0.62)/(0.4,0.62;0.4,0)"
+          }
+        ],
+        "rule_id": "m1.2"
+      }
+    ]
+  },
+  {
+    "case_id": "n013",
+    "case_type": "spacing",
+    "gds_sha256": "07dd1fcfcd956c0fe131d5e661612877d721fdc87160814c4d457f5eec74bae4",
+    "pair_id": null,
+    "provenance": {
+      "deck_sha256": "caf4a6b08cb12f78d6bb2d120737424c786b3bae8d6489234b9b269e91107bfc",
+      "klayout_version": "KLayout 0.30.13",
+      "layer_map_sha256": "7caca63445153c269bfb8d4431ae9c89eebdfd3c5835cc4966aba8c0018f4ddf",
+      "source_revision": "dace518392e9f0e98422359cc7063cd4e281b564"
+    },
+    "relevant_rule_ids": [
+      "m1.2"
+    ],
+    "rule_status": {
+      "m1.2": "FAIL"
+    },
+    "split": "benchmark",
+    "verdict": "FAIL",
+    "violations": [
+      {
+        "cell": "TOP",
+        "markers": [
+          {
+            "edge_pair_um": [
+              [
+                0.525,
+                0.0
+              ],
+              [
+                0.525,
+                0.63
+              ],
+              [
+                0.4,
+                0.63
+              ],
+              [
+                0.4,
+                0.0
+              ]
+            ],
+            "measured_um": 0.125,
+            "measurement_source": "Distance between parallel edges in the KLayout violation marker.",
+            "raw": "edge-pair: (0.525,0;0.525,0.63)/(0.4,0.63;0.4,0)"
+          }
+        ],
+        "rule_id": "m1.2"
+      }
+    ]
+  },
+  {
+    "case_id": "n014",
+    "case_type": "spacing",
+    "gds_sha256": "60312c1c40fba442cb756f842350815553a5b1ec3ab556c76244d1138f314336",
+    "pair_id": null,
+    "provenance": {
+      "deck_sha256": "caf4a6b08cb12f78d6bb2d120737424c786b3bae8d6489234b9b269e91107bfc",
+      "klayout_version": "KLayout 0.30.13",
+      "layer_map_sha256": "7caca63445153c269bfb8d4431ae9c89eebdfd3c5835cc4966aba8c0018f4ddf",
+      "source_revision": "dace518392e9f0e98422359cc7063cd4e281b564"
+    },
+    "relevant_rule_ids": [
+      "m1.2"
+    ],
+    "rule_status": {
+      "m1.2": "FAIL"
+    },
+    "split": "benchmark",
+    "verdict": "FAIL",
+    "violations": [
+      {
+        "cell": "TOP",
+        "markers": [
+          {
+            "edge_pair_um": [
+              [
+                0.53,
+                0.0
+              ],
+              [
+                0.53,
+                0.64
+              ],
+              [
+                0.4,
+                0.64
+              ],
+              [
+                0.4,
+                0.0
+              ]
+            ],
+            "measured_um": 0.13,
+            "measurement_source": "Distance between parallel edges in the KLayout violation marker.",
+            "raw": "edge-pair: (0.53,0;0.53,0.64)/(0.4,0.64;0.4,0)"
+          }
+        ],
+        "rule_id": "m1.2"
+      }
+    ]
+  },
+  {
+    "case_id": "n015",
+    "case_type": "spacing",
+    "gds_sha256": "a97766a70e2d57fd96359b27344c857668c2e07fef55b69e9d30f47748cc0ab1",
+    "pair_id": null,
+    "provenance": {
+      "deck_sha256": "caf4a6b08cb12f78d6bb2d120737424c786b3bae8d6489234b9b269e91107bfc",
+      "klayout_version": "KLayout 0.30.13",
+      "layer_map_sha256": "7caca63445153c269bfb8d4431ae9c89eebdfd3c5835cc4966aba8c0018f4ddf",
+      "source_revision": "dace518392e9f0e98422359cc7063cd4e281b564"
+    },
+    "relevant_rule_ids": [
+      "m1.2"
+    ],
+    "rule_status": {
+      "m1.2": "FAIL"
+    },
+    "split": "benchmark",
+    "verdict": "FAIL",
+    "violations": [
+      {
+        "cell": "TOP",
+        "markers": [
+          {
+            "edge_pair_um": [
+              [
+                0.535,
+                0.0
+              ],
+              [
+                0.535,
+                0.65
+              ],
+              [
+                0.4,
+                0.65
+              ],
+              [
+                0.4,
+                0.0
+              ]
+            ],
+            "measured_um": 0.135,
+            "measurement_source": "Distance between parallel edges in the KLayout violation marker.",
+            "raw": "edge-pair: (0.535,0;0.535,0.65)/(0.4,0.65;0.4,0)"
+          }
+        ],
+        "rule_id": "m1.2"
+      }
+    ]
+  },
+  {
+    "case_id": "n016",
+    "case_type": "spacing",
+    "gds_sha256": "a6282def820dc9afb4a60f35348d23e3168d9b34d9ab39b1c3c760e0ddd789f8",
+    "pair_id": null,
+    "provenance": {
+      "deck_sha256": "caf4a6b08cb12f78d6bb2d120737424c786b3bae8d6489234b9b269e91107bfc",
+      "klayout_version": "KLayout 0.30.13",
+      "layer_map_sha256": "7caca63445153c269bfb8d4431ae9c89eebdfd3c5835cc4966aba8c0018f4ddf",
+      "source_revision": "dace518392e9f0e98422359cc7063cd4e281b564"
+    },
+    "relevant_rule_ids": [
+      "m1.2"
+    ],
+    "rule_status": {
+      "m1.2": "PASS"
+    },
+    "split": "benchmark",
+    "verdict": "PASS",
+    "violations": []
+  },
+  {
+    "case_id": "n017",
+    "case_type": "spacing",
+    "gds_sha256": "985575614b373b828110ffd3a7b53b04b47b3c9e14796b31a284046d795e8c48",
+    "pair_id": null,
+    "provenance": {
+      "deck_sha256": "caf4a6b08cb12f78d6bb2d120737424c786b3bae8d6489234b9b269e91107bfc",
+      "klayout_version": "KLayout 0.30.13",
+      "layer_map_sha256": "7caca63445153c269bfb8d4431ae9c89eebdfd3c5835cc4966aba8c0018f4ddf",
+      "source_revision": "dace518392e9f0e98422359cc7063cd4e281b564"
+    },
+    "relevant_rule_ids": [
+      "m1.2"
+    ],
+    "rule_status": {
+      "m1.2": "PASS"
+    },
+    "split": "benchmark",
+    "verdict": "PASS",
+    "violations": []
+  },
+  {
+    "case_id": "n018",
+    "case_type": "spacing",
+    "gds_sha256": "c3c4f8aa95d5675893df2e50154c97dee715cf1efeca066c9b89e320846ebcf6",
+    "pair_id": null,
+    "provenance": {
+      "deck_sha256": "caf4a6b08cb12f78d6bb2d120737424c786b3bae8d6489234b9b269e91107bfc",
+      "klayout_version": "KLayout 0.30.13",
+      "layer_map_sha256": "7caca63445153c269bfb8d4431ae9c89eebdfd3c5835cc4966aba8c0018f4ddf",
+      "source_revision": "dace518392e9f0e98422359cc7063cd4e281b564"
+    },
+    "relevant_rule_ids": [
+      "m1.2"
+    ],
+    "rule_status": {
+      "m1.2": "PASS"
+    },
+    "split": "benchmark",
+    "verdict": "PASS",
+    "violations": []
+  },
+  {
+    "case_id": "n019",
+    "case_type": "spacing",
+    "gds_sha256": "84eb874e98d8117617f04336c5950af4fbc358c9adadf7604eb67fdd895a571f",
+    "pair_id": null,
+    "provenance": {
+      "deck_sha256": "caf4a6b08cb12f78d6bb2d120737424c786b3bae8d6489234b9b269e91107bfc",
+      "klayout_version": "KLayout 0.30.13",
+      "layer_map_sha256": "7caca63445153c269bfb8d4431ae9c89eebdfd3c5835cc4966aba8c0018f4ddf",
+      "source_revision": "dace518392e9f0e98422359cc7063cd4e281b564"
+    },
+    "relevant_rule_ids": [
+      "m1.2"
+    ],
+    "rule_status": {
+      "m1.2": "PASS"
+    },
+    "split": "benchmark",
+    "verdict": "PASS",
+    "violations": []
+  },
+  {
+    "case_id": "n020",
+    "case_type": "spacing",
+    "gds_sha256": "b6e4ee2ab2c4acfc5be20e97f0899cf5e08677080de904af2bb57072d45b2ef6",
+    "pair_id": null,
+    "provenance": {
+      "deck_sha256": "caf4a6b08cb12f78d6bb2d120737424c786b3bae8d6489234b9b269e91107bfc",
+      "klayout_version": "KLayout 0.30.13",
+      "layer_map_sha256": "7caca63445153c269bfb8d4431ae9c89eebdfd3c5835cc4966aba8c0018f4ddf",
+      "source_revision": "dace518392e9f0e98422359cc7063cd4e281b564"
+    },
+    "relevant_rule_ids": [
+      "m1.2"
+    ],
+    "rule_status": {
+      "m1.2": "PASS"
+    },
+    "split": "benchmark",
+    "verdict": "PASS",
+    "violations": []
+  },
+  {
+    "case_id": "n021",
+    "case_type": "combined",
+    "gds_sha256": "d008dfa55c25093c9096d6ffe6bb8653e7d824da93c0c67513834b89dc520477",
+    "pair_id": null,
+    "provenance": {
+      "deck_sha256": "caf4a6b08cb12f78d6bb2d120737424c786b3bae8d6489234b9b269e91107bfc",
+      "klayout_version": "KLayout 0.30.13",
+      "layer_map_sha256": "7caca63445153c269bfb8d4431ae9c89eebdfd3c5835cc4966aba8c0018f4ddf",
+      "source_revision": "dace518392e9f0e98422359cc7063cd4e281b564"
+    },
+    "relevant_rule_ids": [
+      "m1.1",
+      "m1.2"
+    ],
+    "rule_status": {
+      "m1.1": "FAIL",
+      "m1.2": "PASS"
+    },
+    "split": "benchmark",
+    "verdict": "FAIL",
+    "violations": [
+      {
+        "cell": "TOP",
+        "markers": [
+          {
+            "edge_pair_um": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.61
+              ],
+              [
+                0.125,
+                0.61
+              ],
+              [
+                0.125,
+                0.0
+              ]
+            ],
+            "measured_um": 0.125,
+            "measurement_source": "Distance between parallel edges in the KLayout violation marker.",
+            "raw": "edge-pair: (0,0;0,0.61)|(0.125,0.61;0.125,0)"
+          }
+        ],
+        "rule_id": "m1.1"
+      },
+      {
+        "cell": "TOP",
+        "markers": [
+          {
+            "edge_pair_um": [
+              [
+                0.28,
+                0.0
+              ],
+              [
+                0.28,
+                0.61
+              ],
+              [
+                0.405,
+                0.61
+              ],
+              [
+                0.405,
+                0.0
+              ]
+            ],
+            "measured_um": 0.125,
+            "measurement_source": "Distance between parallel edges in the KLayout violation marker.",
+            "raw": "edge-pair: (0.28,0;0.28,0.61)|(0.405,0.61;0.405,0)"
+          }
+        ],
+        "rule_id": "m1.1"
+      }
+    ]
+  },
+  {
+    "case_id": "n022",
+    "case_type": "combined",
+    "gds_sha256": "9ef30d8078e13558fdf5bbaa3dc165a1e10b7497387dc1aa651319ee773c59ae",
+    "pair_id": null,
+    "provenance": {
+      "deck_sha256": "caf4a6b08cb12f78d6bb2d120737424c786b3bae8d6489234b9b269e91107bfc",
+      "klayout_version": "KLayout 0.30.13",
+      "layer_map_sha256": "7caca63445153c269bfb8d4431ae9c89eebdfd3c5835cc4966aba8c0018f4ddf",
+      "source_revision": "dace518392e9f0e98422359cc7063cd4e281b564"
+    },
+    "relevant_rule_ids": [
+      "m1.1",
+      "m1.2"
+    ],
+    "rule_status": {
+      "m1.1": "FAIL",
+      "m1.2": "FAIL"
+    },
+    "split": "benchmark",
+    "verdict": "FAIL",
+    "violations": [
+      {
+        "cell": "TOP",
+        "markers": [
+          {
+            "edge_pair_um": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.62
+              ],
+              [
+                0.135,
+                0.62
+              ],
+              [
+                0.135,
+                0.0
+              ]
+            ],
+            "measured_um": 0.135,
+            "measurement_source": "Distance between parallel edges in the KLayout violation marker.",
+            "raw": "edge-pair: (0,0;0,0.62)|(0.135,0.62;0.135,0)"
+          }
+        ],
+        "rule_id": "m1.1"
+      },
+      {
+        "cell": "TOP",
+        "markers": [
+          {
+            "edge_pair_um": [
+              [
+                0.26,
+                0.0
+              ],
+              [
+                0.26,
+                0.62
+              ],
+              [
+                0.395,
+                0.62
+              ],
+              [
+                0.395,
+                0.0
+              ]
+            ],
+            "measured_um": 0.135,
+            "measurement_source": "Distance between parallel edges in the KLayout violation marker.",
+            "raw": "edge-pair: (0.26,0;0.26,0.62)|(0.395,0.62;0.395,0)"
+          }
+        ],
+        "rule_id": "m1.1"
+      },
+      {
+        "cell": "TOP",
+        "markers": [
+          {
+            "edge_pair_um": [
+              [
+                0.26,
+                0.0
+              ],
+              [
+                0.26,
+                0.62
+              ],
+              [
+                0.135,
+                0.62
+              ],
+              [
+                0.135,
+                0.0
+              ]
+            ],
+            "measured_um": 0.125,
+            "measurement_source": "Distance between parallel edges in the KLayout violation marker.",
+            "raw": "edge-pair: (0.26,0;0.26,0.62)/(0.135,0.62;0.135,0)"
+          }
+        ],
+        "rule_id": "m1.2"
+      }
+    ]
+  },
+  {
+    "case_id": "n023",
+    "case_type": "combined",
+    "gds_sha256": "9c30ed7d5512cd1e27b39ce3c14710c2c25be7e21030775cbd68bbc9424f779f",
+    "pair_id": null,
+    "provenance": {
+      "deck_sha256": "caf4a6b08cb12f78d6bb2d120737424c786b3bae8d6489234b9b269e91107bfc",
+      "klayout_version": "KLayout 0.30.13",
+      "layer_map_sha256": "7caca63445153c269bfb8d4431ae9c89eebdfd3c5835cc4966aba8c0018f4ddf",
+      "source_revision": "dace518392e9f0e98422359cc7063cd4e281b564"
+    },
+    "relevant_rule_ids": [
+      "m1.1",
+      "m1.2"
+    ],
+    "rule_status": {
+      "m1.1": "PASS",
+      "m1.2": "PASS"
+    },
+    "split": "benchmark",
+    "verdict": "PASS",
+    "violations": []
+  },
+  {
+    "case_id": "n024",
+    "case_type": "combined",
+    "gds_sha256": "dcf2fd16f2640e369a94f0f00b5c74bd78d857f20a9e617b201e242a4cdf5805",
+    "pair_id": null,
+    "provenance": {
+      "deck_sha256": "caf4a6b08cb12f78d6bb2d120737424c786b3bae8d6489234b9b269e91107bfc",
+      "klayout_version": "KLayout 0.30.13",
+      "layer_map_sha256": "7caca63445153c269bfb8d4431ae9c89eebdfd3c5835cc4966aba8c0018f4ddf",
+      "source_revision": "dace518392e9f0e98422359cc7063cd4e281b564"
+    },
+    "relevant_rule_ids": [
+      "m1.1",
+      "m1.2"
+    ],
+    "rule_status": {
+      "m1.1": "PASS",
+      "m1.2": "FAIL"
+    },
+    "split": "benchmark",
+    "verdict": "FAIL",
+    "violations": [
+      {
+        "cell": "TOP",
+        "markers": [
+          {
+            "edge_pair_um": [
+              [
+                0.28,
+                0.0
+              ],
+              [
+                0.28,
+                0.64
+              ],
+              [
+                0.145,
+                0.64
+              ],
+              [
+                0.145,
+                0.0
+              ]
+            ],
+            "measured_um": 0.135,
+            "measurement_source": "Distance between parallel edges in the KLayout violation marker.",
+            "raw": "edge-pair: (0.28,0;0.28,0.64)/(0.145,0.64;0.145,0)"
+          }
+        ],
+        "rule_id": "m1.2"
+      }
+    ]
+  },
+  {
+    "case_id": "n025",
+    "case_type": "combined",
+    "gds_sha256": "8207b037fcea86679361671ee2ae72b6bb776e49fde6b03392b45b41a4f382d7",
+    "pair_id": null,
+    "provenance": {
+      "deck_sha256": "caf4a6b08cb12f78d6bb2d120737424c786b3bae8d6489234b9b269e91107bfc",
+      "klayout_version": "KLayout 0.30.13",
+      "layer_map_sha256": "7caca63445153c269bfb8d4431ae9c89eebdfd3c5835cc4966aba8c0018f4ddf",
+      "source_revision": "dace518392e9f0e98422359cc7063cd4e281b564"
+    },
+    "relevant_rule_ids": [
+      "m1.1",
+      "m1.2"
+    ],
+    "rule_status": {
+      "m1.1": "PASS",
+      "m1.2": "PASS"
+    },
+    "split": "benchmark",
+    "verdict": "PASS",
+    "violations": []
+  },
+  {
+    "case_id": "n026",
+    "case_type": "width",
+    "gds_sha256": "e9b7b2db9eae85680cedf11465e59bf97e735a33baf84978b1330371408d4cc2",
+    "pair_id": null,
+    "provenance": {
+      "deck_sha256": "caf4a6b08cb12f78d6bb2d120737424c786b3bae8d6489234b9b269e91107bfc",
+      "klayout_version": "KLayout 0.30.13",
+      "layer_map_sha256": "7caca63445153c269bfb8d4431ae9c89eebdfd3c5835cc4966aba8c0018f4ddf",
+      "source_revision": "dace518392e9f0e98422359cc7063cd4e281b564"
+    },
+    "relevant_rule_ids": [
+      "m2.1"
+    ],
+    "rule_status": {
+      "m2.1": "FAIL"
+    },
+    "split": "benchmark",
+    "verdict": "FAIL",
+    "violations": [
+      {
+        "cell": "TOP",
+        "markers": [
+          {
+            "edge_pair_um": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.61
+              ],
+              [
+                0.1,
+                0.61
+              ],
+              [
+                0.1,
+                0.0
+              ]
+            ],
+            "measured_um": 0.1,
+            "measurement_source": "Distance between parallel edges in the KLayout violation marker.",
+            "raw": "edge-pair: (0,0;0,0.61)|(0.1,0.61;0.1,0)"
+          }
+        ],
+        "rule_id": "m2.1"
+      }
+    ]
+  },
+  {
+    "case_id": "n027",
+    "case_type": "width",
+    "gds_sha256": "36a5e387131b0ed3c7052adceb68b1de082ffaf479ec1ab0a0985b6c01340968",
+    "pair_id": null,
+    "provenance": {
+      "deck_sha256": "caf4a6b08cb12f78d6bb2d120737424c786b3bae8d6489234b9b269e91107bfc",
+      "klayout_version": "KLayout 0.30.13",
+      "layer_map_sha256": "7caca63445153c269bfb8d4431ae9c89eebdfd3c5835cc4966aba8c0018f4ddf",
+      "source_revision": "dace518392e9f0e98422359cc7063cd4e281b564"
+    },
+    "relevant_rule_ids": [
+      "m2.1"
+    ],
+    "rule_status": {
+      "m2.1": "FAIL"
+    },
+    "split": "benchmark",
+    "verdict": "FAIL",
+    "violations": [
+      {
+        "cell": "TOP",
+        "markers": [
+          {
+            "edge_pair_um": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.62
+              ],
+              [
+                0.12,
+                0.62
+              ],
+              [
+                0.12,
+                0.0
+              ]
+            ],
+            "measured_um": 0.12,
+            "measurement_source": "Distance between parallel edges in the KLayout violation marker.",
+            "raw": "edge-pair: (0,0;0,0.62)|(0.12,0.62;0.12,0)"
+          }
+        ],
+        "rule_id": "m2.1"
+      }
+    ]
+  },
+  {
+    "case_id": "n028",
+    "case_type": "width",
+    "gds_sha256": "3ccd61ef03759d188cdc5701165ac99085a5c34c18c585ebe5d4ef9a8a11a362",
+    "pair_id": null,
+    "provenance": {
+      "deck_sha256": "caf4a6b08cb12f78d6bb2d120737424c786b3bae8d6489234b9b269e91107bfc",
+      "klayout_version": "KLayout 0.30.13",
+      "layer_map_sha256": "7caca63445153c269bfb8d4431ae9c89eebdfd3c5835cc4966aba8c0018f4ddf",
+      "source_revision": "dace518392e9f0e98422359cc7063cd4e281b564"
+    },
+    "relevant_rule_ids": [
+      "m2.1"
+    ],
+    "rule_status": {
+      "m2.1": "FAIL"
+    },
+    "split": "benchmark",
+    "verdict": "FAIL",
+    "violations": [
+      {
+        "cell": "TOP",
+        "markers": [
+          {
+            "edge_pair_um": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.63
+              ],
+              [
+                0.125,
+                0.63
+              ],
+              [
+                0.125,
+                0.0
+              ]
+            ],
+            "measured_um": 0.125,
+            "measurement_source": "Distance between parallel edges in the KLayout violation marker.",
+            "raw": "edge-pair: (0,0;0,0.63)|(0.125,0.63;0.125,0)"
+          }
+        ],
+        "rule_id": "m2.1"
+      }
+    ]
+  },
+  {
+    "case_id": "n029",
+    "case_type": "width",
+    "gds_sha256": "4e7fa851283fbc1471a24d2b9b89521bc7221af878f2a01ea179b335d6cc0dce",
+    "pair_id": null,
+    "provenance": {
+      "deck_sha256": "caf4a6b08cb12f78d6bb2d120737424c786b3bae8d6489234b9b269e91107bfc",
+      "klayout_version": "KLayout 0.30.13",
+      "layer_map_sha256": "7caca63445153c269bfb8d4431ae9c89eebdfd3c5835cc4966aba8c0018f4ddf",
+      "source_revision": "dace518392e9f0e98422359cc7063cd4e281b564"
+    },
+    "relevant_rule_ids": [
+      "m2.1"
+    ],
+    "rule_status": {
+      "m2.1": "FAIL"
+    },
+    "split": "benchmark",
+    "verdict": "FAIL",
+    "violations": [
+      {
+        "cell": "TOP",
+        "markers": [
+          {
+            "edge_pair_um": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.64
+              ],
+              [
+                0.13,
+                0.64
+              ],
+              [
+                0.13,
+                0.0
+              ]
+            ],
+            "measured_um": 0.13,
+            "measurement_source": "Distance between parallel edges in the KLayout violation marker.",
+            "raw": "edge-pair: (0,0;0,0.64)|(0.13,0.64;0.13,0)"
+          }
+        ],
+        "rule_id": "m2.1"
+      }
+    ]
+  },
+  {
+    "case_id": "n030",
+    "case_type": "width",
+    "gds_sha256": "32c452cacd1bcd4e62919838ae3ca27e4815f79a0992813ba83ce1f03bba0a0e",
+    "pair_id": null,
+    "provenance": {
+      "deck_sha256": "caf4a6b08cb12f78d6bb2d120737424c786b3bae8d6489234b9b269e91107bfc",
+      "klayout_version": "KLayout 0.30.13",
+      "layer_map_sha256": "7caca63445153c269bfb8d4431ae9c89eebdfd3c5835cc4966aba8c0018f4ddf",
+      "source_revision": "dace518392e9f0e98422359cc7063cd4e281b564"
+    },
+    "relevant_rule_ids": [
+      "m2.1"
+    ],
+    "rule_status": {
+      "m2.1": "FAIL"
+    },
+    "split": "benchmark",
+    "verdict": "FAIL",
+    "violations": [
+      {
+        "cell": "TOP",
+        "markers": [
+          {
+            "edge_pair_um": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.65
+              ],
+              [
+                0.135,
+                0.65
+              ],
+              [
+                0.135,
+                0.0
+              ]
+            ],
+            "measured_um": 0.135,
+            "measurement_source": "Distance between parallel edges in the KLayout violation marker.",
+            "raw": "edge-pair: (0,0;0,0.65)|(0.135,0.65;0.135,0)"
+          }
+        ],
+        "rule_id": "m2.1"
+      }
+    ]
+  },
+  {
+    "case_id": "n031",
+    "case_type": "width",
+    "gds_sha256": "9d66527e7903ae92cf562e39e95ced8efaad7e58262f2917c903a285bbaaf5e9",
+    "pair_id": null,
+    "provenance": {
+      "deck_sha256": "caf4a6b08cb12f78d6bb2d120737424c786b3bae8d6489234b9b269e91107bfc",
+      "klayout_version": "KLayout 0.30.13",
+      "layer_map_sha256": "7caca63445153c269bfb8d4431ae9c89eebdfd3c5835cc4966aba8c0018f4ddf",
+      "source_revision": "dace518392e9f0e98422359cc7063cd4e281b564"
+    },
+    "relevant_rule_ids": [
+      "m2.1"
+    ],
+    "rule_status": {
+      "m2.1": "PASS"
+    },
+    "split": "benchmark",
+    "verdict": "PASS",
+    "violations": []
+  },
+  {
+    "case_id": "n032",
+    "case_type": "width",
+    "gds_sha256": "55204ecbf5ab81fea7b56ad00dcb0a1a5ac31933e7d20244acd76ed4141fd4bd",
+    "pair_id": null,
+    "provenance": {
+      "deck_sha256": "caf4a6b08cb12f78d6bb2d120737424c786b3bae8d6489234b9b269e91107bfc",
+      "klayout_version": "KLayout 0.30.13",
+      "layer_map_sha256": "7caca63445153c269bfb8d4431ae9c89eebdfd3c5835cc4966aba8c0018f4ddf",
+      "source_revision": "dace518392e9f0e98422359cc7063cd4e281b564"
+    },
+    "relevant_rule_ids": [
+      "m2.1"
+    ],
+    "rule_status": {
+      "m2.1": "PASS"
+    },
+    "split": "benchmark",
+    "verdict": "PASS",
+    "violations": []
+  },
+  {
+    "case_id": "n033",
+    "case_type": "width",
+    "gds_sha256": "00c876f4e3bedc7efb403174dc6faac7fbb95e3d40cd21ce6f1e4881e1fdd492",
+    "pair_id": null,
+    "provenance": {
+      "deck_sha256": "caf4a6b08cb12f78d6bb2d120737424c786b3bae8d6489234b9b269e91107bfc",
+      "klayout_version": "KLayout 0.30.13",
+      "layer_map_sha256": "7caca63445153c269bfb8d4431ae9c89eebdfd3c5835cc4966aba8c0018f4ddf",
+      "source_revision": "dace518392e9f0e98422359cc7063cd4e281b564"
+    },
+    "relevant_rule_ids": [
+      "m2.1"
+    ],
+    "rule_status": {
+      "m2.1": "PASS"
+    },
+    "split": "benchmark",
+    "verdict": "PASS",
+    "violations": []
+  },
+  {
+    "case_id": "n034",
+    "case_type": "width",
+    "gds_sha256": "a4da4454769dae5355437a31feb63be50b4ac6c47ff80c7bbb0bceb8c51b6094",
+    "pair_id": null,
+    "provenance": {
+      "deck_sha256": "caf4a6b08cb12f78d6bb2d120737424c786b3bae8d6489234b9b269e91107bfc",
+      "klayout_version": "KLayout 0.30.13",
+      "layer_map_sha256": "7caca63445153c269bfb8d4431ae9c89eebdfd3c5835cc4966aba8c0018f4ddf",
+      "source_revision": "dace518392e9f0e98422359cc7063cd4e281b564"
+    },
+    "relevant_rule_ids": [
+      "m2.1"
+    ],
+    "rule_status": {
+      "m2.1": "PASS"
+    },
+    "split": "benchmark",
+    "verdict": "PASS",
+    "violations": []
+  },
+  {
+    "case_id": "n035",
+    "case_type": "width",
+    "gds_sha256": "6255b71a9b261b47edb4be79219ccdac01b95ab0a6d8ce826ce47693f24b1b99",
+    "pair_id": null,
+    "provenance": {
+      "deck_sha256": "caf4a6b08cb12f78d6bb2d120737424c786b3bae8d6489234b9b269e91107bfc",
+      "klayout_version": "KLayout 0.30.13",
+      "layer_map_sha256": "7caca63445153c269bfb8d4431ae9c89eebdfd3c5835cc4966aba8c0018f4ddf",
+      "source_revision": "dace518392e9f0e98422359cc7063cd4e281b564"
+    },
+    "relevant_rule_ids": [
+      "m2.1"
+    ],
+    "rule_status": {
+      "m2.1": "PASS"
+    },
+    "split": "benchmark",
+    "verdict": "PASS",
+    "violations": []
+  },
+  {
+    "case_id": "n036",
+    "case_type": "spacing",
+    "gds_sha256": "89aac71cb5b32f371965cfb15e2f8988f6693a10e107f9980291149fc07c01b9",
+    "pair_id": null,
+    "provenance": {
+      "deck_sha256": "caf4a6b08cb12f78d6bb2d120737424c786b3bae8d6489234b9b269e91107bfc",
+      "klayout_version": "KLayout 0.30.13",
+      "layer_map_sha256": "7caca63445153c269bfb8d4431ae9c89eebdfd3c5835cc4966aba8c0018f4ddf",
+      "source_revision": "dace518392e9f0e98422359cc7063cd4e281b564"
+    },
+    "relevant_rule_ids": [
+      "m2.2"
+    ],
+    "rule_status": {
+      "m2.2": "FAIL"
+    },
+    "split": "benchmark",
+    "verdict": "FAIL",
+    "violations": [
+      {
+        "cell": "TOP",
+        "markers": [
+          {
+            "edge_pair_um": [
+              [
+                0.5,
+                0.0
+              ],
+              [
+                0.5,
+                0.61
+              ],
+              [
+                0.4,
+                0.61
+              ],
+              [
+                0.4,
+                0.0
+              ]
+            ],
+            "measured_um": 0.1,
+            "measurement_source": "Distance between parallel edges in the KLayout violation marker.",
+            "raw": "edge-pair: (0.5,0;0.5,0.61)/(0.4,0.61;0.4,0)"
+          }
+        ],
+        "rule_id": "m2.2"
+      }
+    ]
+  },
+  {
+    "case_id": "n037",
+    "case_type": "spacing",
+    "gds_sha256": "40d09862ac4732c37aea45058bd3ed2ecc807e525c49c78cd3dab88b117bba64",
+    "pair_id": null,
+    "provenance": {
+      "deck_sha256": "caf4a6b08cb12f78d6bb2d120737424c786b3bae8d6489234b9b269e91107bfc",
+      "klayout_version": "KLayout 0.30.13",
+      "layer_map_sha256": "7caca63445153c269bfb8d4431ae9c89eebdfd3c5835cc4966aba8c0018f4ddf",
+      "source_revision": "dace518392e9f0e98422359cc7063cd4e281b564"
+    },
+    "relevant_rule_ids": [
+      "m2.2"
+    ],
+    "rule_status": {
+      "m2.2": "FAIL"
+    },
+    "split": "benchmark",
+    "verdict": "FAIL",
+    "violations": [
+      {
+        "cell": "TOP",
+        "markers": [
+          {
+            "edge_pair_um": [
+              [
+                0.52,
+                0.0
+              ],
+              [
+                0.52,
+                0.62
+              ],
+              [
+                0.4,
+                0.62
+              ],
+              [
+                0.4,
+                0.0
+              ]
+            ],
+            "measured_um": 0.12,
+            "measurement_source": "Distance between parallel edges in the KLayout violation marker.",
+            "raw": "edge-pair: (0.52,0;0.52,0.62)/(0.4,0.62;0.4,0)"
+          }
+        ],
+        "rule_id": "m2.2"
+      }
+    ]
+  },
+  {
+    "case_id": "n038",
+    "case_type": "spacing",
+    "gds_sha256": "a8785dc14cf5d891fce7ede18108f96f7397bf7e01b0309d0f33947edaf6b48e",
+    "pair_id": null,
+    "provenance": {
+      "deck_sha256": "caf4a6b08cb12f78d6bb2d120737424c786b3bae8d6489234b9b269e91107bfc",
+      "klayout_version": "KLayout 0.30.13",
+      "layer_map_sha256": "7caca63445153c269bfb8d4431ae9c89eebdfd3c5835cc4966aba8c0018f4ddf",
+      "source_revision": "dace518392e9f0e98422359cc7063cd4e281b564"
+    },
+    "relevant_rule_ids": [
+      "m2.2"
+    ],
+    "rule_status": {
+      "m2.2": "FAIL"
+    },
+    "split": "benchmark",
+    "verdict": "FAIL",
+    "violations": [
+      {
+        "cell": "TOP",
+        "markers": [
+          {
+            "edge_pair_um": [
+              [
+                0.525,
+                0.0
+              ],
+              [
+                0.525,
+                0.63
+              ],
+              [
+                0.4,
+                0.63
+              ],
+              [
+                0.4,
+                0.0
+              ]
+            ],
+            "measured_um": 0.125,
+            "measurement_source": "Distance between parallel edges in the KLayout violation marker.",
+            "raw": "edge-pair: (0.525,0;0.525,0.63)/(0.4,0.63;0.4,0)"
+          }
+        ],
+        "rule_id": "m2.2"
+      }
+    ]
+  },
+  {
+    "case_id": "n039",
+    "case_type": "spacing",
+    "gds_sha256": "7bb99c1a3912115b9a82a2b00df34d4946c7535b0a478ebf37b42840f3985a44",
+    "pair_id": null,
+    "provenance": {
+      "deck_sha256": "caf4a6b08cb12f78d6bb2d120737424c786b3bae8d6489234b9b269e91107bfc",
+      "klayout_version": "KLayout 0.30.13",
+      "layer_map_sha256": "7caca63445153c269bfb8d4431ae9c89eebdfd3c5835cc4966aba8c0018f4ddf",
+      "source_revision": "dace518392e9f0e98422359cc7063cd4e281b564"
+    },
+    "relevant_rule_ids": [
+      "m2.2"
+    ],
+    "rule_status": {
+      "m2.2": "FAIL"
+    },
+    "split": "benchmark",
+    "verdict": "FAIL",
+    "violations": [
+      {
+        "cell": "TOP",
+        "markers": [
+          {
+            "edge_pair_um": [
+              [
+                0.53,
+                0.0
+              ],
+              [
+                0.53,
+                0.64
+              ],
+              [
+                0.4,
+                0.64
+              ],
+              [
+                0.4,
+                0.0
+              ]
+            ],
+            "measured_um": 0.13,
+            "measurement_source": "Distance between parallel edges in the KLayout violation marker.",
+            "raw": "edge-pair: (0.53,0;0.53,0.64)/(0.4,0.64;0.4,0)"
+          }
+        ],
+        "rule_id": "m2.2"
+      }
+    ]
+  },
+  {
+    "case_id": "n040",
+    "case_type": "spacing",
+    "gds_sha256": "91b6b003080679255c6c37fcc602d426ff627f1edba1694f675144ba98f2747b",
+    "pair_id": null,
+    "provenance": {
+      "deck_sha256": "caf4a6b08cb12f78d6bb2d120737424c786b3bae8d6489234b9b269e91107bfc",
+      "klayout_version": "KLayout 0.30.13",
+      "layer_map_sha256": "7caca63445153c269bfb8d4431ae9c89eebdfd3c5835cc4966aba8c0018f4ddf",
+      "source_revision": "dace518392e9f0e98422359cc7063cd4e281b564"
+    },
+    "relevant_rule_ids": [
+      "m2.2"
+    ],
+    "rule_status": {
+      "m2.2": "FAIL"
+    },
+    "split": "benchmark",
+    "verdict": "FAIL",
+    "violations": [
+      {
+        "cell": "TOP",
+        "markers": [
+          {
+            "edge_pair_um": [
+              [
+                0.535,
+                0.0
+              ],
+              [
+                0.535,
+                0.65
+              ],
+              [
+                0.4,
+                0.65
+              ],
+              [
+                0.4,
+                0.0
+              ]
+            ],
+            "measured_um": 0.135,
+            "measurement_source": "Distance between parallel edges in the KLayout violation marker.",
+            "raw": "edge-pair: (0.535,0;0.535,0.65)/(0.4,0.65;0.4,0)"
+          }
+        ],
+        "rule_id": "m2.2"
+      }
+    ]
+  },
+  {
+    "case_id": "n041",
+    "case_type": "spacing",
+    "gds_sha256": "91ec9e7408e236694ba84a81b55e28efd18336304b21f3a1bb58520ef1d3afa6",
+    "pair_id": null,
+    "provenance": {
+      "deck_sha256": "caf4a6b08cb12f78d6bb2d120737424c786b3bae8d6489234b9b269e91107bfc",
+      "klayout_version": "KLayout 0.30.13",
+      "layer_map_sha256": "7caca63445153c269bfb8d4431ae9c89eebdfd3c5835cc4966aba8c0018f4ddf",
+      "source_revision": "dace518392e9f0e98422359cc7063cd4e281b564"
+    },
+    "relevant_rule_ids": [
+      "m2.2"
+    ],
+    "rule_status": {
+      "m2.2": "PASS"
+    },
+    "split": "benchmark",
+    "verdict": "PASS",
+    "violations": []
+  },
+  {
+    "case_id": "n042",
+    "case_type": "spacing",
+    "gds_sha256": "6e2cc882da27538b9711a9936e6b30d2650bb9c716e6b53bbdf92916607c726d",
+    "pair_id": null,
+    "provenance": {
+      "deck_sha256": "caf4a6b08cb12f78d6bb2d120737424c786b3bae8d6489234b9b269e91107bfc",
+      "klayout_version": "KLayout 0.30.13",
+      "layer_map_sha256": "7caca63445153c269bfb8d4431ae9c89eebdfd3c5835cc4966aba8c0018f4ddf",
+      "source_revision": "dace518392e9f0e98422359cc7063cd4e281b564"
+    },
+    "relevant_rule_ids": [
+      "m2.2"
+    ],
+    "rule_status": {
+      "m2.2": "PASS"
+    },
+    "split": "benchmark",
+    "verdict": "PASS",
+    "violations": []
+  },
+  {
+    "case_id": "n043",
+    "case_type": "spacing",
+    "gds_sha256": "35a51f9da3a6c9a14a2524bf63b264232f5718d800d1cbaeb916a800e2d165b8",
+    "pair_id": null,
+    "provenance": {
+      "deck_sha256": "caf4a6b08cb12f78d6bb2d120737424c786b3bae8d6489234b9b269e91107bfc",
+      "klayout_version": "KLayout 0.30.13",
+      "layer_map_sha256": "7caca63445153c269bfb8d4431ae9c89eebdfd3c5835cc4966aba8c0018f4ddf",
+      "source_revision": "dace518392e9f0e98422359cc7063cd4e281b564"
+    },
+    "relevant_rule_ids": [
+      "m2.2"
+    ],
+    "rule_status": {
+      "m2.2": "PASS"
+    },
+    "split": "benchmark",
+    "verdict": "PASS",
+    "violations": []
+  },
+  {
+    "case_id": "n044",
+    "case_type": "spacing",
+    "gds_sha256": "67cac3eff514d256b34c91abd8178b45829d7a3d900998633b0085c1aafadb44",
+    "pair_id": null,
+    "provenance": {
+      "deck_sha256": "caf4a6b08cb12f78d6bb2d120737424c786b3bae8d6489234b9b269e91107bfc",
+      "klayout_version": "KLayout 0.30.13",
+      "layer_map_sha256": "7caca63445153c269bfb8d4431ae9c89eebdfd3c5835cc4966aba8c0018f4ddf",
+      "source_revision": "dace518392e9f0e98422359cc7063cd4e281b564"
+    },
+    "relevant_rule_ids": [
+      "m2.2"
+    ],
+    "rule_status": {
+      "m2.2": "PASS"
+    },
+    "split": "benchmark",
+    "verdict": "PASS",
+    "violations": []
+  },
+  {
+    "case_id": "n045",
+    "case_type": "spacing",
+    "gds_sha256": "f3edcff1ad73fac4261a220786cf4f39d2b12d75b550c18968924f038f107e52",
+    "pair_id": null,
+    "provenance": {
+      "deck_sha256": "caf4a6b08cb12f78d6bb2d120737424c786b3bae8d6489234b9b269e91107bfc",
+      "klayout_version": "KLayout 0.30.13",
+      "layer_map_sha256": "7caca63445153c269bfb8d4431ae9c89eebdfd3c5835cc4966aba8c0018f4ddf",
+      "source_revision": "dace518392e9f0e98422359cc7063cd4e281b564"
+    },
+    "relevant_rule_ids": [
+      "m2.2"
+    ],
+    "rule_status": {
+      "m2.2": "PASS"
+    },
+    "split": "benchmark",
+    "verdict": "PASS",
+    "violations": []
+  },
+  {
+    "case_id": "n046",
+    "case_type": "combined",
+    "gds_sha256": "ae1b6fa3eb6b48f8f3b9a0b774025c48b99884368534e6c1dc583eefab95106d",
+    "pair_id": null,
+    "provenance": {
+      "deck_sha256": "caf4a6b08cb12f78d6bb2d120737424c786b3bae8d6489234b9b269e91107bfc",
+      "klayout_version": "KLayout 0.30.13",
+      "layer_map_sha256": "7caca63445153c269bfb8d4431ae9c89eebdfd3c5835cc4966aba8c0018f4ddf",
+      "source_revision": "dace518392e9f0e98422359cc7063cd4e281b564"
+    },
+    "relevant_rule_ids": [
+      "m2.1",
+      "m2.2"
+    ],
+    "rule_status": {
+      "m2.1": "FAIL",
+      "m2.2": "PASS"
+    },
+    "split": "benchmark",
+    "verdict": "FAIL",
+    "violations": [
+      {
+        "cell": "TOP",
+        "markers": [
+          {
+            "edge_pair_um": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.61
+              ],
+              [
+                0.125,
+                0.61
+              ],
+              [
+                0.125,
+                0.0
+              ]
+            ],
+            "measured_um": 0.125,
+            "measurement_source": "Distance between parallel edges in the KLayout violation marker.",
+            "raw": "edge-pair: (0,0;0,0.61)|(0.125,0.61;0.125,0)"
+          }
+        ],
+        "rule_id": "m2.1"
+      },
+      {
+        "cell": "TOP",
+        "markers": [
+          {
+            "edge_pair_um": [
+              [
+                0.28,
+                0.0
+              ],
+              [
+                0.28,
+                0.61
+              ],
+              [
+                0.405,
+                0.61
+              ],
+              [
+                0.405,
+                0.0
+              ]
+            ],
+            "measured_um": 0.125,
+            "measurement_source": "Distance between parallel edges in the KLayout violation marker.",
+            "raw": "edge-pair: (0.28,0;0.28,0.61)|(0.405,0.61;0.405,0)"
+          }
+        ],
+        "rule_id": "m2.1"
+      }
+    ]
+  },
+  {
+    "case_id": "n047",
+    "case_type": "combined",
+    "gds_sha256": "61215156e4352ffcde8107de82c805e7849f62e5eef01c69316d3dc51319fa63",
+    "pair_id": null,
+    "provenance": {
+      "deck_sha256": "caf4a6b08cb12f78d6bb2d120737424c786b3bae8d6489234b9b269e91107bfc",
+      "klayout_version": "KLayout 0.30.13",
+      "layer_map_sha256": "7caca63445153c269bfb8d4431ae9c89eebdfd3c5835cc4966aba8c0018f4ddf",
+      "source_revision": "dace518392e9f0e98422359cc7063cd4e281b564"
+    },
+    "relevant_rule_ids": [
+      "m2.1",
+      "m2.2"
+    ],
+    "rule_status": {
+      "m2.1": "FAIL",
+      "m2.2": "FAIL"
+    },
+    "split": "benchmark",
+    "verdict": "FAIL",
+    "violations": [
+      {
+        "cell": "TOP",
+        "markers": [
+          {
+            "edge_pair_um": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.62
+              ],
+              [
+                0.135,
+                0.62
+              ],
+              [
+                0.135,
+                0.0
+              ]
+            ],
+            "measured_um": 0.135,
+            "measurement_source": "Distance between parallel edges in the KLayout violation marker.",
+            "raw": "edge-pair: (0,0;0,0.62)|(0.135,0.62;0.135,0)"
+          }
+        ],
+        "rule_id": "m2.1"
+      },
+      {
+        "cell": "TOP",
+        "markers": [
+          {
+            "edge_pair_um": [
+              [
+                0.26,
+                0.0
+              ],
+              [
+                0.26,
+                0.62
+              ],
+              [
+                0.395,
+                0.62
+              ],
+              [
+                0.395,
+                0.0
+              ]
+            ],
+            "measured_um": 0.135,
+            "measurement_source": "Distance between parallel edges in the KLayout violation marker.",
+            "raw": "edge-pair: (0.26,0;0.26,0.62)|(0.395,0.62;0.395,0)"
+          }
+        ],
+        "rule_id": "m2.1"
+      },
+      {
+        "cell": "TOP",
+        "markers": [
+          {
+            "edge_pair_um": [
+              [
+                0.26,
+                0.0
+              ],
+              [
+                0.26,
+                0.62
+              ],
+              [
+                0.135,
+                0.62
+              ],
+              [
+                0.135,
+                0.0
+              ]
+            ],
+            "measured_um": 0.125,
+            "measurement_source": "Distance between parallel edges in the KLayout violation marker.",
+            "raw": "edge-pair: (0.26,0;0.26,0.62)/(0.135,0.62;0.135,0)"
+          }
+        ],
+        "rule_id": "m2.2"
+      }
+    ]
+  },
+  {
+    "case_id": "n048",
+    "case_type": "combined",
+    "gds_sha256": "daa232d80dabd222a09a4204f38300dcbc93a6f573dfbd33341c8d3c6a1408e1",
+    "pair_id": null,
+    "provenance": {
+      "deck_sha256": "caf4a6b08cb12f78d6bb2d120737424c786b3bae8d6489234b9b269e91107bfc",
+      "klayout_version": "KLayout 0.30.13",
+      "layer_map_sha256": "7caca63445153c269bfb8d4431ae9c89eebdfd3c5835cc4966aba8c0018f4ddf",
+      "source_revision": "dace518392e9f0e98422359cc7063cd4e281b564"
+    },
+    "relevant_rule_ids": [
+      "m2.1",
+      "m2.2"
+    ],
+    "rule_status": {
+      "m2.1": "PASS",
+      "m2.2": "PASS"
+    },
+    "split": "benchmark",
+    "verdict": "PASS",
+    "violations": []
+  },
+  {
+    "case_id": "n049",
+    "case_type": "combined",
+    "gds_sha256": "bf79c5efad9780788ecbf86b2ea6d0b690c4e4bb577683b45ffd5f4a5cd6464a",
+    "pair_id": null,
+    "provenance": {
+      "deck_sha256": "caf4a6b08cb12f78d6bb2d120737424c786b3bae8d6489234b9b269e91107bfc",
+      "klayout_version": "KLayout 0.30.13",
+      "layer_map_sha256": "7caca63445153c269bfb8d4431ae9c89eebdfd3c5835cc4966aba8c0018f4ddf",
+      "source_revision": "dace518392e9f0e98422359cc7063cd4e281b564"
+    },
+    "relevant_rule_ids": [
+      "m2.1",
+      "m2.2"
+    ],
+    "rule_status": {
+      "m2.1": "PASS",
+      "m2.2": "FAIL"
+    },
+    "split": "benchmark",
+    "verdict": "FAIL",
+    "violations": [
+      {
+        "cell": "TOP",
+        "markers": [
+          {
+            "edge_pair_um": [
+              [
+                0.28,
+                0.0
+              ],
+              [
+                0.28,
+                0.64
+              ],
+              [
+                0.145,
+                0.64
+              ],
+              [
+                0.145,
+                0.0
+              ]
+            ],
+            "measured_um": 0.135,
+            "measurement_source": "Distance between parallel edges in the KLayout violation marker.",
+            "raw": "edge-pair: (0.28,0;0.28,0.64)/(0.145,0.64;0.145,0)"
+          }
+        ],
+        "rule_id": "m2.2"
+      }
+    ]
+  },
+  {
+    "case_id": "n050",
+    "case_type": "combined",
+    "gds_sha256": "8783c8d784eac1fc7ab99c3ec269039c18556650f2be94d7f6f64a46cb9b8317",
+    "pair_id": null,
+    "provenance": {
+      "deck_sha256": "caf4a6b08cb12f78d6bb2d120737424c786b3bae8d6489234b9b269e91107bfc",
+      "klayout_version": "KLayout 0.30.13",
+      "layer_map_sha256": "7caca63445153c269bfb8d4431ae9c89eebdfd3c5835cc4966aba8c0018f4ddf",
+      "source_revision": "dace518392e9f0e98422359cc7063cd4e281b564"
+    },
+    "relevant_rule_ids": [
+      "m2.1",
+      "m2.2"
+    ],
+    "rule_status": {
+      "m2.1": "PASS",
+      "m2.2": "PASS"
+    },
+    "split": "benchmark",
+    "verdict": "PASS",
+    "violations": []
+  }
+]

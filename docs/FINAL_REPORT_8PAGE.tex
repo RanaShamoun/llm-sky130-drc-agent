@@ -199,6 +199,9 @@ with 60 width/spacing rule labels across 36 exposed records and 24 labels across
 18 held-out records (12 distinct GDS hashes). It excluded 40 enclosure instances
 and checks only disjoint, aligned rectangular geometry. It shares the 0.140~\textmu m
 rule limit and uses KLayout to read GDS, so it is not an independent foundry oracle.
+In 12 additional checker-only width/spacing boundary tests, both methods agreed:
+135~nm failed, while 140 and 145~nm passed. Six spacing geometries matched the
+exposed benchmark; this is not an agent evaluation.
 
 An exploratory checker-only screen used five external SkyWater standard cells.
 The configured deck reported no violation markers on them; a copied cell with a

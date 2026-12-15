@@ -76,6 +76,7 @@ def test_gemini_request_and_function_call(monkeypatch):
     assert "test-secret" not in json.dumps(captured["payload"])
     assert captured["payload"]["tools"][0]["functionDeclarations"]
     assert captured["payload"]["generationConfig"]["maxOutputTokens"] == 4096
+    assert captured["payload"]["generationConfig"]["temperature"] == 0.0
     assert response["status"] == "completed"
     assert response["model_version"] == "gemini-3.5-flash-lite"
     assert response["usage"]["input_tokens"] == 31
@@ -502,3 +503,163 @@ def test_gemini_request_pacing_is_shared_across_clients(monkeypatch):
     assert first._wait_for_request_slot() == 0
     assert second._wait_for_request_slot() == pytest.approx(6.1)
     assert sleeps == [pytest.approx(6.1)]
+
+
+def test_gemini_retries_transient_network_failure(monkeypatch):
+    attempts = []
+    sleeps = []
+
+    def open_request(request, timeout, context):
+        attempts.append(request)
+        if len(attempts) == 1:
+            raise TimeoutError("temporary timeout")
+        return BytesIO(json.dumps({
+            "responseId": "network-retry-response",
+            "candidates": [{
+                "content": {
+                    "parts": [{
+                        "functionCall": {
+                            "name": "finalize_answer",
+                            "args": {"verdict": "REFUSE"},
+                        }
+                    }]
+                }
+            }],
+            "usageMetadata": {
+                "promptTokenCount": 10,
+                "candidatesTokenCount": 5,
+            },
+        }).encode())
+
+    monkeypatch.setattr("drc_explain.gemini_provider.urlopen", open_request)
+    monkeypatch.setattr("drc_explain.gemini_provider.time.sleep", sleeps.append)
+    client = GeminiClient(model="gemini-3.5-flash-lite", api_key="test-secret")
+
+    response = client.respond([], model_tools(), "Instructions")
+
+    assert response["status"] == "completed"
+    assert len(attempts) == 2
+    assert client.api_cost_usd is None
+    assert client.metadata["service_unavailable_retry_count"] == 1
+    assert sleeps == [5]
+
+
+def test_gemini_network_retry_preserves_uncertain_budget(monkeypatch, tmp_path):
+    attempts = []
+
+    def open_request(request, timeout, context):
+        attempts.append(request)
+        if len(attempts) == 1:
+            raise TimeoutError("temporary timeout")
+        return BytesIO(json.dumps({
+            "candidates": [{"content": {"parts": [{
+                "functionCall": {"name": "finalize_answer", "args": {}}
+            }]}}],
+            "usageMetadata": {"promptTokenCount": 10, "candidatesTokenCount": 5},
+        }).encode())
+
+    monkeypatch.setattr("drc_explain.gemini_provider.urlopen", open_request)
+    monkeypatch.setattr("drc_explain.gemini_provider.time.sleep", lambda _: None)
+    budget = GeminiBudget(0.10, tmp_path / "budget.json")
+    client = GeminiClient(api_key="test-secret", budget=budget)
+
+    client.respond([], model_tools(), "Instructions")
+
+    assert len(attempts) == 2
+    assert budget.spent_usd > 0
+    assert budget.pending_usd > 0
+    assert len(budget.reservations) == 1
+    assert client.api_cost_usd is None
+
+
+def test_gemini_exhausted_network_retry_keeps_reservations(monkeypatch, tmp_path):
+    def fail(*args, **kwargs):
+        raise TimeoutError("temporary timeout")
+
+    monkeypatch.setattr("drc_explain.gemini_provider.urlopen", fail)
+    monkeypatch.setattr("drc_explain.gemini_provider.time.sleep", lambda _: None)
+    budget = GeminiBudget(0.10, tmp_path / "budget.json")
+    client = GeminiClient(api_key="test-secret", budget=budget, max_service_retries=1)
+
+    with pytest.raises(ProviderError, match="may have incurred a charge"):
+        client.respond([], model_tools(), "Instructions")
+
+    assert len(budget.reservations) == 2
+    assert budget.pending_usd > 0
+    assert client.api_cost_usd is None
+
+
+def test_gemini_network_retry_stops_when_budget_cannot_cover_next_attempt(
+    monkeypatch, tmp_path
+):
+    attempts = []
+
+    def fail(request, timeout, context):
+        attempts.append(request)
+        raise TimeoutError("temporary timeout")
+
+    monkeypatch.setattr("drc_explain.gemini_provider.urlopen", fail)
+    monkeypatch.setattr("drc_explain.gemini_provider.time.sleep", lambda _: None)
+    budget = GeminiBudget(0.02, tmp_path / "budget.json")
+    client = GeminiClient(api_key="test-secret", budget=budget)
+
+    with pytest.raises(ProviderError, match="blocked before sending"):
+        client.respond([], model_tools(), "Instructions")
+
+    assert len(attempts) == 1
+    assert len(budget.reservations) == 1
+    assert budget.pending_usd > 0
+
+
+def test_gemini_service_retry_limit_is_per_request(monkeypatch):
+    attempts = []
+
+    def open_request(request, timeout, context):
+        attempts.append(request)
+        if len(attempts) % 2:
+            raise TimeoutError("temporary timeout")
+        return BytesIO(json.dumps({
+            "candidates": [{"content": {"parts": [{
+                "functionCall": {"name": "finalize_answer", "args": {}}
+            }]}}],
+            "usageMetadata": {"promptTokenCount": 10, "candidatesTokenCount": 5},
+        }).encode())
+
+    monkeypatch.setattr("drc_explain.gemini_provider.urlopen", open_request)
+    monkeypatch.setattr("drc_explain.gemini_provider.time.sleep", lambda _: None)
+    client = GeminiClient(api_key="test-secret", max_service_retries=1)
+
+    assert client.respond([], model_tools(), "Instructions")["status"] == "completed"
+    assert client.respond([], model_tools(), "Instructions")["status"] == "completed"
+    assert len(attempts) == 4
+    assert client.metadata["service_unavailable_retry_count"] == 2
+
+
+def test_gemini_groups_multiple_call_feedback():
+    calls = [
+        {
+            "type": "function_call",
+            "call_id": call_id,
+            "name": name,
+            "arguments": "{}",
+        }
+        for call_id, name in (("one", "retrieve_rules"), ("two", "run_drc"))
+    ]
+    feedback = [
+        {
+            "type": "function_call_output",
+            "call_id": call["call_id"],
+            "output": '{"ok": false}',
+        }
+        for call in calls
+    ]
+
+    contents = GeminiClient._contents(calls + feedback)
+
+    assert len(contents) == 2
+    assert [part["functionCall"]["name"] for part in contents[0]["parts"]] == [
+        "retrieve_rules", "run_drc"
+    ]
+    assert [part["functionResponse"]["name"] for part in contents[1]["parts"]] == [
+        "retrieve_rules", "run_drc"
+    ]

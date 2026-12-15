@@ -22,6 +22,7 @@ from .provider import ProviderError, TokenBudget, load_local_config
 DEFAULT_MODEL = "gemini-3.5-flash-lite"
 DEFAULT_TIMEOUT_S = 60
 DEFAULT_MAX_OUTPUT_TOKENS = 4096
+DEFAULT_TEMPERATURE = 0.0
 DEFAULT_MIN_REQUEST_INTERVAL_S = 6.1
 DEFAULT_MAX_429_RETRIES = 5
 DEFAULT_MAX_SERVICE_RETRIES = 8
@@ -164,6 +165,7 @@ class GeminiClient:
         api_key=None,
         timeout_s=DEFAULT_TIMEOUT_S,
         max_output_tokens=DEFAULT_MAX_OUTPUT_TOKENS,
+        temperature=DEFAULT_TEMPERATURE,
         budget=None,
         min_request_interval_s=None,
         max_429_retries=None,
@@ -174,6 +176,7 @@ class GeminiClient:
         self._api_key = api_key or os.environ.get("GEMINI_API_KEY", "")
         self.timeout_s = timeout_s
         self.max_output_tokens = max_output_tokens
+        self.temperature = temperature
         self.budget = budget
         self.min_request_interval_s = (
             DEFAULT_MIN_REQUEST_INTERVAL_S
@@ -196,6 +199,14 @@ class GeminiClient:
             raise ProviderError("Set a valid Gemini model ID in GEMINI_MODEL.")
         if type(self.max_output_tokens) is not int or self.max_output_tokens < 1:
             raise ValueError("max_output_tokens must be a positive integer.")
+        if (
+            isinstance(self.temperature, bool)
+            or not isinstance(self.temperature, (int, float))
+            or not math.isfinite(self.temperature)
+            or self.temperature < 0
+            or self.temperature > 2
+        ):
+            raise ValueError("temperature must be a finite number between 0 and 2.")
         if (
             isinstance(self.min_request_interval_s, bool)
             or not isinstance(self.min_request_interval_s, (int, float))
@@ -247,17 +258,26 @@ class GeminiClient:
                             "Gemini thought signature must be a string."
                         )
                     part["thoughtSignature"] = thought_signature
-                contents.append({"role": "model", "parts": [part]})
+                if contents and contents[-1].get("role") == "model":
+                    contents[-1]["parts"].append(part)
+                else:
+                    contents.append({"role": "model", "parts": [part]})
             elif kind == "function_call_output":
-                contents.append({
-                    "role": "user",
-                    "parts": [{
-                        "functionResponse": {
-                            "name": names.get(item["call_id"], "tool"),
-                            "response": json.loads(item["output"]),
-                        }
-                    }],
-                })
+                part = {
+                    "functionResponse": {
+                        "name": names.get(item["call_id"], "tool"),
+                        "response": json.loads(item["output"]),
+                    }
+                }
+                if (
+                    contents
+                    and contents[-1].get("role") == "user"
+                    and contents[-1].get("parts")
+                    and "functionResponse" in contents[-1]["parts"][0]
+                ):
+                    contents[-1]["parts"].append(part)
+                else:
+                    contents.append({"role": "user", "parts": [part]})
             elif item.get("role") == "user":
                 contents.append({"role": "user", "parts": [{"text": item["content"]}]})
         return contents
@@ -275,6 +295,7 @@ class GeminiClient:
                 "endpoint": "https://generativelanguage.googleapis.com",
                 "request_timeout_s": self.timeout_s,
                 "max_output_tokens": self.max_output_tokens,
+                "temperature": self.temperature,
                 "pricing_source": model_pricing["source"] if model_pricing else None,
                 "pricing_as_of": GEMINI_PRICING_AS_OF if model_pricing else None,
                 "pricing_tier": "standard_paid" if model_pricing else None,
@@ -306,7 +327,10 @@ class GeminiClient:
             "contents": self._contents(inputs, "Follow the system instructions. Return one function call per turn."),
             "tools": [{"functionDeclarations": declarations}],
             "toolConfig": {"functionCallingConfig": {"mode": "ANY"}},
-            "generationConfig": {"maxOutputTokens": self.max_output_tokens},
+            "generationConfig": {
+                "maxOutputTokens": self.max_output_tokens,
+                "temperature": self.temperature,
+            },
         }
         request_body = json.dumps(payload, allow_nan=False).encode()
         url = (
@@ -328,6 +352,7 @@ class GeminiClient:
                 self.model, request_body, self.max_output_tokens
             )
         retries = 0
+        service_retries = 0
         request_attempts = 0
         while True:
             pacing_wait_s = self._wait_for_request_slot()
@@ -388,7 +413,6 @@ class GeminiClient:
                 if exc.code == 503:
                     detail = _http_error_detail(exc, self._api_key)
                     suffix = f" Provider detail: {detail}" if detail else ""
-                    service_retries = self.metadata["service_unavailable_retry_count"]
                     if service_retries >= self.max_service_retries:
                         if self.budget and reservation_id:
                             self.budget.release(reservation_id)
@@ -415,6 +439,7 @@ class GeminiClient:
                             "Gemini HTTP 503; server Retry-After exceeds the "
                             f"{MAX_RETRY_AFTER_S:g}-second retry limit.{suffix}"
                         ) from None
+                    service_retries += 1
                     self.metadata["service_unavailable_retry_count"] += 1
                     self.metadata["service_unavailable_retry_wait_s"] = round(
                         self.metadata["service_unavailable_retry_wait_s"] + delay_s,
@@ -424,7 +449,32 @@ class GeminiClient:
                     continue
                 raise ProviderError(f"Gemini HTTP {exc.code}. Check model access and request parameters.") from None
             except (URLError, TimeoutError):
-                raise ProviderError("Gemini request could not complete. Check network access or retry later.") from None
+                self.api_cost_usd = None
+                if service_retries >= self.max_service_retries:
+                    raise ProviderError(
+                        "Gemini request failed after "
+                        f"{request_attempts} attempts; service retry limit "
+                        f"({self.max_service_retries}) reached. "
+                        "The failed request may have incurred a charge."
+                    ) from None
+                delay_s = min(
+                    MAX_429_BACKOFF_S,
+                    DEFAULT_429_BACKOFF_S * (2**service_retries),
+                )
+                if self.budget:
+                    # The failed request may have been processed; retain its
+                    # reservation and reserve separately for the next attempt.
+                    reservation_id, _ = self.budget.reserve(
+                        self.model, request_body, self.max_output_tokens
+                    )
+                service_retries += 1
+                self.metadata["service_unavailable_retry_count"] += 1
+                self.metadata["service_unavailable_retry_wait_s"] = round(
+                    self.metadata["service_unavailable_retry_wait_s"] + delay_s,
+                    3,
+                )
+                time.sleep(delay_s)
+                continue
 
         if len(body) > 8 * 1024 * 1024:
             raise ProviderError("Gemini response exceeded the size limit.")

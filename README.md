@@ -13,6 +13,8 @@ This repository is prepared for instructor review. It contains the implementatio
 - Optional Gemini 3.5 Flash-Lite and OpenAI GPT-4o provider adapters are implemented.
 - A/B/C experiment runner supports resumable grids and evaluator-only scoring.
 - On November 25, 2026, 117 automated tests passed and 1 platform-specific test was skipped.
+- On December 14, 2026, 183 tests passed in a clean LF checkout; 1 symlink test
+  was skipped because Windows did not grant the required privilege.
 - Complete 168-record frozen grids for Qwen3 8B, GPT-4o, and Gemini 3.5 Flash-Lite are tracked on `main`, merged from `recovered-experiments`. All 504 records were re-scored and matched their saved metrics; public-input, prompt, and implementation hashes match across models.
 - The copied three-model held-out C runs each contain 81/81 records; their saved metrics were independently recomputed from the records. The copied project includes an environment file: do not stage or share the snapshot without reviewing it for credentials.
 - Three earlier Qwen3, GPT-4o and Llama 3.1 grids each contain all 168 records and were re-scored. Their Qwen prompt and implementation differ from GPT-4o/Llama, so they are not a controlled three-model ranking.
@@ -27,7 +29,17 @@ The frozen-grid outcomes are summarized below. Accuracy uses the fixed 50-layout
 
 The comparison has one repetition and uses a small, previously exposed benchmark. It is not a foundry-signoff study or a substitute for independent held-out layouts. Gemini's 9 errors included HTTP 503, turn-budget, and protocol failures; its 429 retry count was zero. GPT-4o and Gemini API cost values are estimates or held usage ledgers, not proof of final provider billing.
 
-See the [final report](docs/FINAL_REPORT_8PAGE.pdf), [Experiment Results](docs/EXPERIMENT_RESULTS.md), and [Demo Guide](docs/DEMO_GUIDE.md). The older `docs/FINAL_REPORT.pdf` and course-report draft are historical and predate the geometry-overlap audit.
+See the [final report](docs/FINAL_REPORT_8PAGE.pdf), [video demo](https://drive.google.com/file/d/1ULVp_JtFKM6GGJP7ebuA5hinCY0-cNK-/view?usp=drive_link), [Experiment Results](docs/EXPERIMENT_RESULTS.md), and [Demo Guide](docs/DEMO_GUIDE.md). The older `docs/FINAL_REPORT.pdf` and course-report draft are historical and predate the geometry-overlap audit.
+
+To rebuild the final report with a LaTeX distribution that includes IEEEtran,
+TikZ, `latexmk`, and `pdflatex`, run from the `docs` directory:
+
+```powershell
+latexmk -pdf -interaction=nonstopmode FINAL_REPORT_8PAGE.tex
+```
+
+The `docs/Makefile` also builds this report by default. Check that the generated
+PDF remains within the eight-page limit and that the video link is accessible.
 
 ## Deterministic baseline and held-out trade-offs
 
@@ -125,6 +137,10 @@ The benchmark is not derived from a standard open-source SKY130/OpenROAD DRC sui
 First follow [Setup](docs/SETUP.md) to create a Python 3.11+ environment,
 install the required Python packages and standalone KLayout 0.30.13, and fetch
 the pinned deck. The commands below assume setup is complete.
+
+Source and JSON files are checked out with LF line endings because the archived
+dataset checks use byte-level hashes. After updating from an older Windows
+checkout, use a fresh clone if provenance checks report line-ending mismatches.
 
 ### Windows
 

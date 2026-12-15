@@ -316,6 +316,52 @@ def test_agent_returns_tool_schema_feedback_and_recovers(tmp_path):
     assert '"call_id": "invalid-lookup"' in trace
 
 
+def test_agent_rejects_multiple_calls_without_executing_them(tmp_path):
+    class MultipleCallsClient(SequenceClient):
+        def respond(self, inputs, tools, instructions):
+            response = super().respond(inputs, tools, instructions)
+            if len(self.inputs) == 1:
+                response["output"].append(
+                    call("retrieve_rules", {"query": "metal2"}, "second-invalid")
+                )
+            return response
+
+    client = MultipleCallsClient([
+        call("retrieve_rules", {"query": "metal1"}, "first-invalid"),
+        *good_sequence(),
+    ])
+    result = Agent(client, tmp_path, toolset_factory=factory).run(
+        "Check metal1 width and spacing.", "benchmark/b004.gds"
+    )
+
+    assert result["verdict"] == "FAIL" and result["verification"]["accepted"]
+    assert result["tool_call_count"] == 3 and result["model_turn_count"] == 4
+    feedback = [
+        item for item in client.inputs[1]
+        if item.get("type") == "function_call_output"
+    ]
+    assert {item["call_id"] for item in feedback} == {
+        "first-invalid", "second-invalid"
+    }
+    assert all(not json.loads(item["output"])["ok"] for item in feedback)
+
+
+def test_agent_rejects_duplicate_ids_in_multiple_calls(tmp_path):
+    class DuplicateCallsClient(SequenceClient):
+        def respond(self, inputs, tools, instructions):
+            response = super().respond(inputs, tools, instructions)
+            response["output"].append(copy.deepcopy(response["output"][0]))
+            return response
+
+    client = DuplicateCallsClient([
+        call("retrieve_rules", {"query": "metal1"}, "duplicate")
+    ])
+    result = Agent(client, tmp_path).run("Check metal1.")
+
+    assert result["verdict"] == "ERROR"
+    assert "Invalid or duplicate model call ID" in result["explanation"]
+
+
 def test_agent_can_correct_rejected_final_claim(tmp_path):
     bad = answer()
     bad["claims"][1]["measured_values_um"] = [0.14]

@@ -13,3 +13,9 @@ eval/gold/reports/
 *.zip.tmp
 .env.*
 !.env.example
+/docs/FINAL_REPORT_8PAGE.aux
+/docs/FINAL_REPORT_8PAGE.fdb_latexmk
+/docs/FINAL_REPORT_8PAGE.fls
+/docs/FINAL_REPORT_8PAGE.log
+/docs/FINAL_REPORT_8PAGE.out
+/docs/FINAL_REPORT_8PAGE.synctex.gz

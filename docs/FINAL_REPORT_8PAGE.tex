@@ -9,6 +9,13 @@
 \usepackage{url}
 \usepackage{amsmath}
 \usepackage{xcolor}
+\definecolor{qwenblue}{HTML}{2878B5}
+\definecolor{gptorange}{HTML}{E1812C}
+\definecolor{geminigreen}{HTML}{3A923A}
+\newcommand{\accuracybar}[3]{%
+  \fill[#3] (#1,0) rectangle ({#1+0.26},#2);
+  \node[font=\scriptsize,above] at ({#1+0.13},#2) {#2};
+}
 \setlength{\columnsep}{0.22in}
 \setlength{\emergencystretch}{2em}
 \setlength{\parskip}{3pt}
@@ -19,7 +26,7 @@
 \author{\IEEEauthorblockN{Rana Shamoun and Giovanni Cascone}
 \IEEEauthorblockA{San Jose State University -- CMPE 258 Deep Learning\\
 Code: \url{https://github.com/RanaShamoun/llm-sky130-drc-agent}\\
-Video: to be supplied with the Canvas submission}}
+Video: \href{https://drive.google.com/file/d/1ULVp_JtFKM6GGJP7ebuA5hinCY0-cNK-/view?usp=drive_link}{2-minute demonstration}}}
 
 \begin{document}
 \maketitle
@@ -34,8 +41,8 @@ results are 50/50 for C-condition
 benchmark verdict accuracy, while Gemini achieves 46/50. The same grids contain
 0, 5, and 9 execution errors, respectively. We separately evaluate a 24-record
 held-out set over three repetitions with Qwen3 C, GPT-4o C, and Gemini C. GPT-4o
-and Qwen3 remain perfect across repeats; Gemini has substantial provider and
-protocol errors. In a separate evidence-to-claim task, a 0.5B LoRA adapter
+and Qwen3 achieve 24/24 verdict accuracy in each repetition; Gemini has substantial
+provider and protocol errors. In a separate evidence-to-claim task, a 0.5B LoRA adapter
 produces 24/24 verifier-accepted correct outputs versus 0/24 for its base model
 when supplied the relevant checks; this is not an end-to-end agent evaluation.
 Eight held-out records match exposed benchmark geometry after translation.
@@ -58,8 +65,8 @@ The project has three objectives:
 \item compare language-only reasoning, rule retrieval, and tool grounding;
 \item preserve execution failures as reliability evidence rather than relabeling
       them as geometric results; and
-\item evaluate repeated generalization on layouts separated from the development
-      benchmark.
+\item measure repeated execution on a separate record set while auditing geometric
+      overlap with the development benchmark.
 \end{enumerate}
 
 The prototype is intentionally narrow. It supports eight curated ordinary
@@ -269,7 +276,8 @@ output directory and never selectively replaces a saved failure.
 \section{Exposed-Benchmark Results}
 The recovered branch contains all 168 records for each model. Their public-input,
 prompt and implementation hashes match across models, and re-scoring all 504
-records reproduced the saved metrics within numerical rounding.
+records reproduced the saved metrics within numerical rounding. Table~\ref{tab:frozen}
+and Figure~\ref{fig:frozen-accuracy} show the verdict results.
 \begin{table}[h]
 \centering
 \caption{Frozen three-model grids, one repetition.}
@@ -285,6 +293,40 @@ Gemini & 41/50 & 43/50 & 46/50 & 9 \\
 \bottomrule
 \end{tabular}
 \end{table}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1cm,y=0.032cm]
+\foreach \y in {0,20,40,60,80,100} {
+  \draw[gray!25] (0,\y)--(6.1,\y);
+  \node[font=\scriptsize,anchor=east] at (-0.08,\y) {\y};
+}
+\draw[->,semithick] (0,0)--(6.15,0);
+\draw[->,semithick] (0,0)--(0,112);
+\node[font=\scriptsize,rotate=90] at (-0.58,56) {Accuracy (\%)};
+\accuracybar{0.42}{46}{qwenblue}
+\accuracybar{0.97}{58}{gptorange}
+\accuracybar{1.52}{82}{geminigreen}
+\accuracybar{2.42}{58}{qwenblue}
+\accuracybar{2.97}{54}{gptorange}
+\accuracybar{3.52}{86}{geminigreen}
+\accuracybar{4.42}{100}{qwenblue}
+\accuracybar{4.97}{100}{gptorange}
+\accuracybar{5.52}{92}{geminigreen}
+\node[font=\small,below] at (1.1,0) {A};
+\node[font=\small,below] at (3.1,0) {B};
+\node[font=\small,below] at (5.1,0) {C};
+\node[font=\scriptsize] at (3.1,-16) {Condition};
+\fill[qwenblue] (0.55,-31) rectangle (0.72,-26);
+\node[font=\scriptsize,anchor=west] at (0.79,-28.5) {Qwen3 8B};
+\fill[gptorange] (2.12,-31) rectangle (2.29,-26);
+\node[font=\scriptsize,anchor=west] at (2.36,-28.5) {GPT-4o};
+\fill[geminigreen] (3.35,-31) rectangle (3.52,-26);
+\node[font=\scriptsize,anchor=west] at (3.59,-28.5) {Gemini 3.5 Flash-Lite};
+\end{tikzpicture}
+\caption{Frozen benchmark verdict accuracy by model and condition. The fixed denominator is 50 layouts, ERROR counts as incorrect, and each grid used one repetition; unsupported-scope probes are excluded.}
+\label{fig:frozen-accuracy}
+\end{figure}
 
 GPT-4o had 168 accepted outputs and no errors. Qwen3 had three B and two C
 execution errors. Gemini had three A HTTP 503

@@ -74,18 +74,32 @@ python scripts/evaluate_retrieval_baseline.py --dataset exposed --output runs/ex
 python scripts/evaluate_retrieval_baseline.py --dataset heldout --output runs/experiments/retrieval-baseline-heldout-new.json
 ```
 
-To re-score the complete locally copied historical runs without modifying them:
+The five historical held-out runs reported in the paper are available under
+`runs/published-heldout/`. Each contains its manifest, saved metrics, and 81
+case records. The copies replace machine-specific `result_path` values with
+`[redacted local path]` and omit raw tool traces and budget ledgers; original
+run files remain unchanged. Consequently, record hashes for these copies differ
+from the original archives. The saved metrics can be re-scored as follows:
 
 ```sh
 python scripts/audit_heldout_runs.py \
-  --run runs/runs_myLaptop/experiments/heldout-qwen3-c3-20261124 \
-  --run runs/runs_myLaptop/experiments/heldout-gpt4o-c3-20261125 \
-  --run runs/runs_myLaptop/experiments/heldout-gemini35-c3-20261125 \
+  --run runs/published-heldout/heldout-qwen3-c3-20261124 \
+  --run runs/published-heldout/heldout-gpt4o-c3-20261125 \
+  --run runs/published-heldout/heldout-gemini35-c3-20261125 \
   --output runs/experiments/heldout-audit-new.json
+
+python scripts/audit_heldout_runs.py \
+  --run runs/published-heldout/heldout-gemini35-c3-503fixed-20261125 \
+  --output runs/experiments/heldout-audit-5-retries-new.json
+
+python scripts/audit_heldout_runs.py \
+  --run runs/published-heldout/heldout-gemini35-c3-503retry8-20261125 \
+  --output runs/experiments/heldout-audit-8-retries-new.json
 ```
 
-Change those paths if the archived runs are stored elsewhere. The scripts reject
-an existing output file; `runs/` is Git-ignored, so preserve outputs separately.
+The retry-policy runs have different implementations and are audited separately.
+The scripts reject an existing output file; `runs/` is Git-ignored, so preserve
+new outputs separately.
 
 ## LoRA feasibility pilot
 

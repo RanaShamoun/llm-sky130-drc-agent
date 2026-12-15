@@ -359,9 +359,11 @@ current files do not all match those historical hashes.
 These are pooled across three repetitions, including all 24 benchmark records,
 three probes and errors in each. p95 uses the nearest-rank method. Hardware,
 providers, load and network conditions differ; failed requests may end early.
-API amounts are local estimates, not verified billing. The current copies are
-under `runs/runs_myLaptop/experiments/`; the commands in the [README](../README.md)
-write a separate audit file and do not alter the copied records.
+API amounts are local estimates, not verified billing. Redacted copies of the
+records, manifests, and metrics are under `runs/published-heldout/`; the
+commands in the [README](../README.md) write a separate audit file without
+altering them. Machine-specific result paths were removed and raw traces were
+omitted, so their record digests do not match the original archived records.
 
 ### Refusal and over-refusal audit
 
@@ -386,8 +388,8 @@ unsupported requests. The historical runs also predate final-result hardening.
 
 The [saved audit](../eval/gold/review/heldout-refusal-audit-20261212.json)
 contains per-case scores, aggregate counts, and hashes. The
-`scripts/audit_heldout_runs.py` command in the [README](../README.md) reproduces
-the audit when the original copied run directories are available.
+`scripts/audit_heldout_runs.py` command in the [README](../README.md) re-scores
+the published copies, but its record digests differ from the saved original audit.
 
 The retrospective deterministic lexical-retrieval baseline scored 20/24 verdicts,
 12/24 exact rule selections, 0.714 selection precision and 0.833 recall. Qwen3

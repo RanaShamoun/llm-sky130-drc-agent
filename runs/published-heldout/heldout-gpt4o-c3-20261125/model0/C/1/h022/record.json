@@ -1,0 +1,149 @@
+{
+  "case_id": "h022",
+  "condition": "C",
+  "model": "gpt-4o",
+  "repetition": 1,
+  "result": {
+    "agent_version": "1.0",
+    "api_cost_uncertain_upper_bound_usd": 0.0,
+    "checks": [
+      {
+        "description": "via.4a : min. m1 enclosure of 0.15um via : 0.055um",
+        "evidence_call_id": "call_CeerjJgnaPdcaOEnGllvyGfo",
+        "limit_um": 0.055,
+        "measured_values_um": [
+          0.05
+        ],
+        "measurement_note": "Report markers measure violations only. No violation does not imply a measured passing distance.",
+        "rule_id": "via.4a",
+        "source_url": "https://github.com/efabless/sky130_klayout_pdk/blob/dace518392e9f0e98422359cc7063cd4e281b564/tech/sky130/drc/sky130A_mr.drc#L1112",
+        "status": "FAIL",
+        "violations": [
+          {
+            "cell": "TOP",
+            "markers": [
+              {
+                "edge_pair_um": [
+                  [
+                    0.75,
+                    0.777
+                  ],
+                  [
+                    0.75,
+                    0.973
+                  ],
+                  [
+                    0.8,
+                    0.8
+                  ],
+                  [
+                    0.8,
+                    0.95
+                  ]
+                ],
+                "measured_um": 0.05,
+                "measurement_source": "Distance between parallel edges in the KLayout violation marker.",
+                "raw": "edge-pair: (0.75,0.777;0.75,0.973)/(0.8,0.8;0.8,0.95)"
+              }
+            ],
+            "rule_id": "via.4a"
+          },
+          {
+            "cell": "TOP",
+            "markers": [
+              {
+                "edge_pair_um": [
+                  [
+                    1.0,
+                    0.973
+                  ],
+                  [
+                    1.0,
+                    0.777
+                  ],
+                  [
+                    0.95,
+                    0.95
+                  ],
+                  [
+                    0.95,
+                    0.8
+                  ]
+                ],
+                "measured_um": 0.05,
+                "measurement_source": "Distance between parallel edges in the KLayout violation marker.",
+                "raw": "edge-pair: (1,0.973;1,0.777)/(0.95,0.95;0.95,0.8)"
+              }
+            ],
+            "rule_id": "via.4a"
+          }
+        ]
+      },
+      {
+        "description": "via.5a : min. m1 enclosure of 0.15um via of 2 adjacent edges : 0.085um",
+        "evidence_call_id": "call_CeerjJgnaPdcaOEnGllvyGfo",
+        "limit_um": 0.085,
+        "measured_values_um": [],
+        "measurement_note": "Report markers measure violations only. No violation does not imply a measured passing distance.",
+        "rule_id": "via.5a",
+        "source_url": "https://github.com/efabless/sky130_klayout_pdk/blob/dace518392e9f0e98422359cc7063cd4e281b564/tech/sky130/drc/sky130A_mr.drc#L1127",
+        "status": "PASS",
+        "violations": []
+      }
+    ],
+    "cost_usd": 0.015845,
+    "explanation": "FAIL for the requested rules.\nvia.4a: FAIL; rule limit 0.055 um. The surrounding metal does not provide the required via enclosure. Measured violation distance(s): 0.05 um.\nvia.5a: PASS; rule limit 0.085 um. No violation was reported; no passing distance was measured.\nThis verdict covers the selected rules only and is not tape-out approval.",
+    "gds_path": "heldout/h022.gds",
+    "instructions_sha256": "b88ae5706592230221e7654c1d923080b16a0673370eb879ee3a327c302a0372",
+    "latency_s": 7.961987,
+    "live_model": true,
+    "model": "gpt-4o",
+    "model_turn_count": 3,
+    "provider": "openai",
+    "provider_metadata": {
+      "api": "openai_responses",
+      "budget_cap_usd": 5.0,
+      "endpoint": "https://api.openai.com/v1/responses",
+      "model": "gpt-4o",
+      "pricing_as_of": "2026-11-20",
+      "pricing_source": "https://developers.openai.com/api/docs/pricing/",
+      "request_timeout_s": 600
+    },
+    "question": "Check the minimum and corner-based metal1 enclosure of this 0.15um via.",
+    "response_ids": [
+      "resp_0874b63221c8471d016b07442e1e7c87d08732e970fc256b5f",
+      "resp_0874b63221c8471d016b07443007e887d0b75edfce477ea154",
+      "resp_0874b63221c8471d016b07443421a087d08eb026df4dc3f30c"
+    ],
+    "result_path": "[redacted local path]",
+    "returned_models": [
+      "gpt-4o-2024-08-06",
+      "gpt-4o-2024-08-06",
+      "gpt-4o-2024-08-06"
+    ],
+    "run_id": "97bc20d917844beda37c756fa5df1d42",
+    "selections": [
+      {
+        "justification": "Checking minimum metal1 enclosure for the via.",
+        "rule_id": "via.4a"
+      },
+      {
+        "justification": "Checking corner-based metal1 enclosure for the via.",
+        "rule_id": "via.5a"
+      }
+    ],
+    "tool_call_count": 3,
+    "top_cell": "TOP",
+    "usage": {
+      "cached_input_tokens": 0,
+      "input_tokens": 5402,
+      "output_tokens": 234
+    },
+    "verdict": "FAIL",
+    "verification": {
+      "accepted": true,
+      "scope": "Rule IDs, statuses, limits, marker measurements, and overall verdict match tool evidence. Selection relevance/completeness and free-text selection justifications are not certified."
+    },
+    "verification_scope": "Rule IDs, statuses, limits, marker measurements, and overall verdict match tool evidence. Selection relevance/completeness and free-text selection justifications are not certified."
+  }
+}

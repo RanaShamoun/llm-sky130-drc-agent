@@ -1,0 +1,88 @@
+{
+  "case_id": "h016",
+  "condition": "C",
+  "model": "gpt-4o",
+  "repetition": 1,
+  "result": {
+    "agent_version": "1.0",
+    "api_cost_uncertain_upper_bound_usd": 0.0,
+    "checks": [
+      {
+        "description": "m1.1 : min. m1 width : 0.14um",
+        "evidence_call_id": "call_7SHFeQyRtmw44AFNkLUKdPqD",
+        "limit_um": 0.14,
+        "measured_values_um": [],
+        "measurement_note": "Report markers measure violations only. No violation does not imply a measured passing distance.",
+        "rule_id": "m1.1",
+        "source_url": "https://github.com/efabless/sky130_klayout_pdk/blob/dace518392e9f0e98422359cc7063cd4e281b564/tech/sky130/drc/sky130A_mr.drc#L980",
+        "status": "PASS",
+        "violations": []
+      },
+      {
+        "description": "m1.2 : min. m1 spacing : 0.14um",
+        "evidence_call_id": "call_7SHFeQyRtmw44AFNkLUKdPqD",
+        "limit_um": 0.14,
+        "measured_values_um": [],
+        "measurement_note": "Report markers measure violations only. No violation does not imply a measured passing distance.",
+        "rule_id": "m1.2",
+        "source_url": "https://github.com/efabless/sky130_klayout_pdk/blob/dace518392e9f0e98422359cc7063cd4e281b564/tech/sky130/drc/sky130A_mr.drc#L985",
+        "status": "PASS",
+        "violations": []
+      }
+    ],
+    "cost_usd": 0.015895,
+    "explanation": "PASS for the requested rules.\nm1.1: PASS; rule limit 0.14 um. No violation was reported; no passing distance was measured.\nm1.2: PASS; rule limit 0.14 um. No violation was reported; no passing distance was measured.\nThis verdict covers the selected rules only and is not tape-out approval.",
+    "gds_path": "heldout/h016.gds",
+    "instructions_sha256": "b88ae5706592230221e7654c1d923080b16a0673370eb879ee3a327c302a0372",
+    "latency_s": 7.81603,
+    "live_model": true,
+    "model": "gpt-4o",
+    "model_turn_count": 3,
+    "provider": "openai",
+    "provider_metadata": {
+      "api": "openai_responses",
+      "budget_cap_usd": 5.0,
+      "endpoint": "https://api.openai.com/v1/responses",
+      "model": "gpt-4o",
+      "pricing_as_of": "2026-11-20",
+      "pricing_source": "https://developers.openai.com/api/docs/pricing/",
+      "request_timeout_s": 600
+    },
+    "question": "Check ordinary metal1 width and spacing in TOP; ignore metal2.",
+    "response_ids": [
+      "resp_0fffc2bca211a29f016b0743fb60fc87d0abbf3976bfb135e6",
+      "resp_0fffc2bca211a29f016b0743fcb54887d0b6168549dcca3d7a",
+      "resp_0fffc2bca211a29f016b07440134dc87d0a40acb08f5f7ef02"
+    ],
+    "result_path": "[redacted local path]",
+    "returned_models": [
+      "gpt-4o-2024-08-06",
+      "gpt-4o-2024-08-06",
+      "gpt-4o-2024-08-06"
+    ],
+    "run_id": "97ffb62c02d1438184d4f6e114a6179c",
+    "selections": [
+      {
+        "justification": "The question asks about metal1 width.",
+        "rule_id": "m1.1"
+      },
+      {
+        "justification": "The question asks about metal1 spacing.",
+        "rule_id": "m1.2"
+      }
+    ],
+    "tool_call_count": 3,
+    "top_cell": "TOP",
+    "usage": {
+      "cached_input_tokens": 1024,
+      "input_tokens": 5938,
+      "output_tokens": 233
+    },
+    "verdict": "PASS",
+    "verification": {
+      "accepted": true,
+      "scope": "Rule IDs, statuses, limits, marker measurements, and overall verdict match tool evidence. Selection relevance/completeness and free-text selection justifications are not certified."
+    },
+    "verification_scope": "Rule IDs, statuses, limits, marker measurements, and overall verdict match tool evidence. Selection relevance/completeness and free-text selection justifications are not certified."
+  }
+}

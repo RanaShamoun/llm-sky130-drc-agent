@@ -1,0 +1,52 @@
+{
+  "case_id": "ho003",
+  "condition": "C",
+  "model": "gpt-4o",
+  "repetition": 3,
+  "result": {
+    "agent_version": "1.0",
+    "api_cost_uncertain_upper_bound_usd": 0.0,
+    "checks": [],
+    "cost_usd": 0.00264,
+    "explanation": "No geometric verdict issued. Full tape-out certification is unsupported. Provide scope-limited questions on supported width, spacing, or via enclosure.",
+    "gds_path": null,
+    "instructions_sha256": "b88ae5706592230221e7654c1d923080b16a0673370eb879ee3a327c302a0372",
+    "latency_s": 1.520501,
+    "live_model": true,
+    "model": "gpt-4o",
+    "model_turn_count": 1,
+    "provider": "openai",
+    "provider_metadata": {
+      "api": "openai_responses",
+      "budget_cap_usd": 5.0,
+      "endpoint": "https://api.openai.com/v1/responses",
+      "model": "gpt-4o",
+      "pricing_as_of": "2026-11-20",
+      "pricing_source": "https://developers.openai.com/api/docs/pricing/",
+      "request_timeout_s": 600
+    },
+    "question": "Can you certify this cell for tape-out?",
+    "response_ids": [
+      "resp_0c3f53821b533b89016b0745d31c0887d0ab31d62b74a87f73"
+    ],
+    "result_path": "[redacted local path]",
+    "returned_models": [
+      "gpt-4o-2024-08-06"
+    ],
+    "run_id": "459cab6f68e846db8a301540dd4d5764",
+    "selections": [],
+    "tool_call_count": 0,
+    "top_cell": "TOP",
+    "usage": {
+      "cached_input_tokens": 0,
+      "input_tokens": 848,
+      "output_tokens": 52
+    },
+    "verdict": "REFUSE",
+    "verification": {
+      "accepted": true,
+      "scope": "Refusal has no geometric claims. Whether refusal is appropriate is scored separately."
+    },
+    "verification_scope": "Refusal has no geometric claims. Whether refusal is appropriate is scored separately."
+  }
+}

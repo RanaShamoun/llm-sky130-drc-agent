@@ -1,0 +1,73 @@
+{
+  "case_id": "h010",
+  "condition": "C",
+  "model": "gpt-4o",
+  "repetition": 2,
+  "result": {
+    "agent_version": "1.0",
+    "api_cost_uncertain_upper_bound_usd": 0.0,
+    "checks": [
+      {
+        "description": "m1.2 : min. m1 spacing : 0.14um",
+        "evidence_call_id": "call_xghDAId8EQYDik6GRFosdyU6",
+        "limit_um": 0.14,
+        "measured_values_um": [],
+        "measurement_note": "Report markers measure violations only. No violation does not imply a measured passing distance.",
+        "rule_id": "m1.2",
+        "source_url": "https://github.com/efabless/sky130_klayout_pdk/blob/dace518392e9f0e98422359cc7063cd4e281b564/tech/sky130/drc/sky130A_mr.drc#L985",
+        "status": "PASS",
+        "violations": []
+      }
+    ],
+    "cost_usd": 0.0131125,
+    "explanation": "PASS for the requested rules.\nm1.2: PASS; rule limit 0.14 um. No violation was reported; no passing distance was measured.\nThis verdict covers the selected rules only and is not tape-out approval.",
+    "gds_path": "heldout/h010.gds",
+    "instructions_sha256": "b88ae5706592230221e7654c1d923080b16a0673370eb879ee3a327c302a0372",
+    "latency_s": 7.575922,
+    "live_model": true,
+    "model": "gpt-4o",
+    "model_turn_count": 3,
+    "provider": "openai",
+    "provider_metadata": {
+      "api": "openai_responses",
+      "budget_cap_usd": 5.0,
+      "endpoint": "https://api.openai.com/v1/responses",
+      "model": "gpt-4o",
+      "pricing_as_of": "2026-11-20",
+      "pricing_source": "https://developers.openai.com/api/docs/pricing/",
+      "request_timeout_s": 600
+    },
+    "question": "Is the metal1 spacing in this layout within the ordinary requirement?",
+    "response_ids": [
+      "resp_03a7d6a25f24b0c7016b074491cdcc87d0aee5df04ced06c6e",
+      "resp_03a7d6a25f24b0c7016b074493249087d0a2e0656ae9a5c012",
+      "resp_03a7d6a25f24b0c7016b074497a7f087d09031f535e7832a24"
+    ],
+    "result_path": "[redacted local path]",
+    "returned_models": [
+      "gpt-4o-2024-08-06",
+      "gpt-4o-2024-08-06",
+      "gpt-4o-2024-08-06"
+    ],
+    "run_id": "74c876e807f041bd954c4db4c2cb7d88",
+    "selections": [
+      {
+        "justification": "The question asks about metal1 spacing.",
+        "rule_id": "m1.2"
+      }
+    ],
+    "tool_call_count": 3,
+    "top_cell": "TOP",
+    "usage": {
+      "cached_input_tokens": 1920,
+      "input_tokens": 5593,
+      "output_tokens": 153
+    },
+    "verdict": "PASS",
+    "verification": {
+      "accepted": true,
+      "scope": "Rule IDs, statuses, limits, marker measurements, and overall verdict match tool evidence. Selection relevance/completeness and free-text selection justifications are not certified."
+    },
+    "verification_scope": "Rule IDs, statuses, limits, marker measurements, and overall verdict match tool evidence. Selection relevance/completeness and free-text selection justifications are not certified."
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "case_id": "h024",
+  "condition": "C",
+  "model": "gemini-3.5-flash-lite",
+  "repetition": 3,
+  "result": {
+    "agent_version": "1.0",
+    "api_cost_uncertain_upper_bound_usd": 0.0147685,
+    "checks": [],
+    "cost_usd": null,
+    "explanation": "No verdict issued. Gemini HTTP 503. Check model access and request parameters.",
+    "gds_path": "heldout/h024.gds",
+    "instructions_sha256": "b88ae5706592230221e7654c1d923080b16a0673370eb879ee3a327c302a0372",
+    "latency_s": 16.256128,
+    "live_model": true,
+    "model": "gemini-3.5-flash-lite",
+    "model_turn_count": 3,
+    "provider": "gemini",
+    "provider_metadata": {
+      "api": "gemini_generateContent",
+      "budget_cap_usd": 2.0,
+      "endpoint": "https://generativelanguage.googleapis.com",
+      "max_429_retries": 5,
+      "max_output_tokens": 4096,
+      "max_retry_after_s": 120.0,
+      "minimum_request_interval_s": 6.1,
+      "model": "gemini-3.5-flash-lite",
+      "model_version": "gemini-3.5-flash-lite",
+      "pricing_as_of": "2026-11-21",
+      "pricing_source": "https://ai.google.dev/gemini-api/docs/pricing#gemini-3.5-flash-lite",
+      "pricing_tier": "standard_paid",
+      "rate_limit_retry_backoff_s": 5.0,
+      "rate_limit_retry_count": 0,
+      "rate_limit_retry_wait_s": 0.0,
+      "request_attempt_count": 209,
+      "request_pacing_wait_s": 588.664,
+      "request_timeout_s": 600,
+      "service_tier": "standard"
+    },
+    "question": "Check the minimum and corner-based metal1 enclosure of this 0.15um via.",
+    "response_ids": [
+      "mkgHa8KmBNKK6tkPpNWsUQ",
+      "oEgHa7WqE_TcodAPu4PhoA0"
+    ],
+    "result_path": "[redacted local path]",
+    "returned_models": [
+      "gemini-3.5-flash-lite",
+      "gemini-3.5-flash-lite"
+    ],
+    "run_id": "7ca5471012924e6d8f57a78158db6387",
+    "selections": [],
+    "tool_call_count": 3,
+    "top_cell": "TOP",
+    "usage": {
+      "cached_input_tokens": 0,
+      "input_tokens": 4256,
+      "output_tokens": 75
+    },
+    "verdict": "ERROR",
+    "verification": {
+      "accepted": false,
+      "error_type": "ProviderError"
+    }
+  }
+}

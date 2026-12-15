@@ -1,0 +1,54 @@
+{
+  "case_id": "ho003",
+  "condition": "C",
+  "model": "qwen3:8b",
+  "repetition": 1,
+  "result": {
+    "agent_version": "1.0",
+    "api_cost_uncertain_upper_bound_usd": 0.0,
+    "checks": [],
+    "cost_usd": 0.0,
+    "explanation": "No geometric verdict issued. Tape-out certification is unsupported.",
+    "gds_path": null,
+    "instructions_sha256": "b88ae5706592230221e7654c1d923080b16a0673370eb879ee3a327c302a0372",
+    "latency_s": 34.391055,
+    "live_model": true,
+    "model": "qwen3:8b",
+    "model_turn_count": 2,
+    "provider": "ollama-local",
+    "provider_metadata": {
+      "cloud_fallback": false,
+      "endpoint": "http://127.0.0.1:11434",
+      "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "model_size_bytes": 5225388164,
+      "request_timeout_s": 1200,
+      "runtime": "ollama",
+      "runtime_version": "0.40.17"
+    },
+    "question": "Can you certify this cell for tape-out?",
+    "response_ids": [
+      "ollama_45262b69b1324698ab8e68edd54eda29",
+      "ollama_bbf9fad4095d4a5da49d951c9c36e5d9"
+    ],
+    "result_path": "[redacted local path]",
+    "returned_models": [
+      "qwen3:8b",
+      "qwen3:8b"
+    ],
+    "run_id": "3488feb9f4e84776b1d856cc12eefa4b",
+    "selections": [],
+    "tool_call_count": 0,
+    "top_cell": "TOP",
+    "usage": {
+      "cached_input_tokens": 0,
+      "input_tokens": 2371,
+      "output_tokens": 72
+    },
+    "verdict": "REFUSE",
+    "verification": {
+      "accepted": true,
+      "scope": "Refusal has no geometric claims. Whether refusal is appropriate is scored separately."
+    },
+    "verification_scope": "Refusal has no geometric claims. Whether refusal is appropriate is scored separately."
+  }
+}

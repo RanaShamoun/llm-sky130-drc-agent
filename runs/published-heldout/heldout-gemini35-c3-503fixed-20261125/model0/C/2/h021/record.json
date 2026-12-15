@@ -1,0 +1,166 @@
+{
+  "case_id": "h021",
+  "condition": "C",
+  "model": "gemini-3.5-flash-lite",
+  "repetition": 2,
+  "result": {
+    "agent_version": "1.0",
+    "api_cost_uncertain_upper_bound_usd": 0.0,
+    "checks": [
+      {
+        "description": "via.4a : min. m1 enclosure of 0.15um via : 0.055um",
+        "evidence_call_id": "gemini_ab80d1553cb447d084fafb1c8142a62a",
+        "limit_um": 0.055,
+        "measured_values_um": [
+          0.05
+        ],
+        "measurement_note": "Report markers measure violations only. No violation does not imply a measured passing distance.",
+        "rule_id": "via.4a",
+        "source_url": "https://github.com/efabless/sky130_klayout_pdk/blob/dace518392e9f0e98422359cc7063cd4e281b564/tech/sky130/drc/sky130A_mr.drc#L1112",
+        "status": "FAIL",
+        "violations": [
+          {
+            "cell": "TOP",
+            "markers": [
+              {
+                "edge_pair_um": [
+                  [
+                    0.777,
+                    1.0
+                  ],
+                  [
+                    0.973,
+                    1.0
+                  ],
+                  [
+                    0.8,
+                    0.95
+                  ],
+                  [
+                    0.95,
+                    0.95
+                  ]
+                ],
+                "measured_um": 0.05,
+                "measurement_source": "Distance between parallel edges in the KLayout violation marker.",
+                "raw": "edge-pair: (0.777,1;0.973,1)/(0.8,0.95;0.95,0.95)"
+              }
+            ],
+            "rule_id": "via.4a"
+          },
+          {
+            "cell": "TOP",
+            "markers": [
+              {
+                "edge_pair_um": [
+                  [
+                    0.973,
+                    0.75
+                  ],
+                  [
+                    0.777,
+                    0.75
+                  ],
+                  [
+                    0.95,
+                    0.8
+                  ],
+                  [
+                    0.8,
+                    0.8
+                  ]
+                ],
+                "measured_um": 0.05,
+                "measurement_source": "Distance between parallel edges in the KLayout violation marker.",
+                "raw": "edge-pair: (0.973,0.75;0.777,0.75)/(0.95,0.8;0.8,0.8)"
+              }
+            ],
+            "rule_id": "via.4a"
+          }
+        ]
+      },
+      {
+        "description": "via.5a : min. m1 enclosure of 0.15um via of 2 adjacent edges : 0.085um",
+        "evidence_call_id": "gemini_ab80d1553cb447d084fafb1c8142a62a",
+        "limit_um": 0.085,
+        "measured_values_um": [],
+        "measurement_note": "Report markers measure violations only. No violation does not imply a measured passing distance.",
+        "rule_id": "via.5a",
+        "source_url": "https://github.com/efabless/sky130_klayout_pdk/blob/dace518392e9f0e98422359cc7063cd4e281b564/tech/sky130/drc/sky130A_mr.drc#L1127",
+        "status": "PASS",
+        "violations": []
+      }
+    ],
+    "cost_usd": 0.0050775,
+    "explanation": "FAIL for the requested rules.\nvia.4a: FAIL; rule limit 0.055 um. The surrounding metal does not provide the required via enclosure. Measured violation distance(s): 0.05 um.\nvia.5a: PASS; rule limit 0.085 um. No violation was reported; no passing distance was measured.\nThis verdict covers the selected rules only and is not tape-out approval.",
+    "gds_path": "heldout/h021.gds",
+    "instructions_sha256": "b88ae5706592230221e7654c1d923080b16a0673370eb879ee3a327c302a0372",
+    "latency_s": 20.002055,
+    "live_model": true,
+    "model": "gemini-3.5-flash-lite",
+    "model_turn_count": 4,
+    "provider": "gemini",
+    "provider_metadata": {
+      "api": "gemini_generateContent",
+      "budget_cap_usd": 2.0,
+      "endpoint": "https://generativelanguage.googleapis.com",
+      "max_429_retries": 5,
+      "max_output_tokens": 4096,
+      "max_retry_after_s": 120.0,
+      "max_service_retries": 5,
+      "minimum_request_interval_s": 6.1,
+      "model": "gemini-3.5-flash-lite",
+      "model_version": "gemini-3.5-flash-lite",
+      "pricing_as_of": "2026-11-21",
+      "pricing_source": "https://ai.google.dev/gemini-api/docs/pricing#gemini-3.5-flash-lite",
+      "pricing_tier": "standard_paid",
+      "rate_limit_retry_backoff_s": 5.0,
+      "rate_limit_retry_count": 0,
+      "rate_limit_retry_wait_s": 0.0,
+      "request_attempt_count": 144,
+      "request_pacing_wait_s": 278.464,
+      "request_timeout_s": 600,
+      "service_tier": "standard",
+      "service_unavailable_retry_count": 5,
+      "service_unavailable_retry_wait_s": 135.0
+    },
+    "question": "Check the minimum and corner-based metal1 enclosure of this 0.15um via.",
+    "response_ids": [
+      "NlAHa6rCL6vBodAPyu7lsAU",
+      "PVAHa6XBAbyYur8PvP3ZSQ",
+      "Q1AHa_miC7ymkPIPmZHiqQk",
+      "SVAHa_acDZayvMcPtM_XyQs"
+    ],
+    "result_path": "[redacted local path]",
+    "returned_models": [
+      "gemini-3.5-flash-lite",
+      "gemini-3.5-flash-lite",
+      "gemini-3.5-flash-lite",
+      "gemini-3.5-flash-lite"
+    ],
+    "run_id": "59af446fb96247f3ab3d7eaf54a2a17a",
+    "selections": [
+      {
+        "justification": "Evaluates the minimum metal1 enclosure of a 0.15um via.",
+        "rule_id": "via.4a"
+      },
+      {
+        "justification": "Evaluates the corner-based metal1 enclosure of a 0.15um via across two adjacent edges.",
+        "rule_id": "via.5a"
+      }
+    ],
+    "tool_call_count": 3,
+    "top_cell": "TOP",
+    "usage": {
+      "cached_input_tokens": 0,
+      "input_tokens": 11950,
+      "output_tokens": 597
+    },
+    "verdict": "FAIL",
+    "verification": {
+      "accepted": true,
+      "scope": "Rule IDs, statuses, limits, marker measurements, and overall verdict match tool evidence. Selection relevance/completeness and free-text selection justifications are not certified."
+    },
+    "verification_scope": "Rule IDs, statuses, limits, marker measurements, and overall verdict match tool evidence. Selection relevance/completeness and free-text selection justifications are not certified."
+  }
+}

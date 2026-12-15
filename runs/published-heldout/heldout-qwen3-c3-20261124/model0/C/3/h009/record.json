@@ -1,0 +1,105 @@
+{
+  "case_id": "h009",
+  "condition": "C",
+  "model": "qwen3:8b",
+  "repetition": 3,
+  "result": {
+    "agent_version": "1.0",
+    "api_cost_uncertain_upper_bound_usd": 0.0,
+    "checks": [
+      {
+        "description": "m1.2 : min. m1 spacing : 0.14um",
+        "evidence_call_id": "local_892df7a8d42744a48a6f74dee0933515",
+        "limit_um": 0.14,
+        "measured_values_um": [
+          0.135
+        ],
+        "measurement_note": "Report markers measure violations only. No violation does not imply a measured passing distance.",
+        "rule_id": "m1.2",
+        "source_url": "https://github.com/efabless/sky130_klayout_pdk/blob/dace518392e9f0e98422359cc7063cd4e281b564/tech/sky130/drc/sky130A_mr.drc#L985",
+        "status": "FAIL",
+        "violations": [
+          {
+            "cell": "TOP",
+            "markers": [
+              {
+                "edge_pair_um": [
+                  [
+                    1.035,
+                    0.2
+                  ],
+                  [
+                    1.035,
+                    0.7
+                  ],
+                  [
+                    0.9,
+                    0.7
+                  ],
+                  [
+                    0.9,
+                    0.2
+                  ]
+                ],
+                "measured_um": 0.135,
+                "measurement_source": "Distance between parallel edges in the KLayout violation marker.",
+                "raw": "edge-pair: (1.035,0.2;1.035,0.7)/(0.9,0.7;0.9,0.2)"
+              }
+            ],
+            "rule_id": "m1.2"
+          }
+        ]
+      }
+    ],
+    "cost_usd": 0.0,
+    "explanation": "FAIL for the requested rules.\nm1.2: FAIL; rule limit 0.14 um. The shapes are too close together. Measured violation distance(s): 0.135 um.\nThis verdict covers the selected rules only and is not tape-out approval.",
+    "gds_path": "heldout/h009.gds",
+    "instructions_sha256": "b88ae5706592230221e7654c1d923080b16a0673370eb879ee3a327c302a0372",
+    "latency_s": 255.18086,
+    "live_model": true,
+    "model": "qwen3:8b",
+    "model_turn_count": 3,
+    "provider": "ollama-local",
+    "provider_metadata": {
+      "cloud_fallback": false,
+      "endpoint": "http://127.0.0.1:11434",
+      "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "model_size_bytes": 5225388164,
+      "request_timeout_s": 1200,
+      "runtime": "ollama",
+      "runtime_version": "0.40.17"
+    },
+    "question": "Is the metal1 spacing in this layout within the ordinary requirement?",
+    "response_ids": [
+      "ollama_4cb50fc5bad74dd39eec69d99b30a8c4",
+      "ollama_122a3267342b467db7fa29ca7cb65087",
+      "ollama_ca70e168d3d442238425079f9bbf045e"
+    ],
+    "result_path": "[redacted local path]",
+    "returned_models": [
+      "qwen3:8b",
+      "qwen3:8b",
+      "qwen3:8b"
+    ],
+    "run_id": "d8c528d379e14e3a9a60e271edfc52ab",
+    "selections": [
+      {
+        "justification": "The question asks about metal1 spacing.",
+        "rule_id": "m1.2"
+      }
+    ],
+    "tool_call_count": 3,
+    "top_cell": "TOP",
+    "usage": {
+      "cached_input_tokens": 0,
+      "input_tokens": 7243,
+      "output_tokens": 207
+    },
+    "verdict": "FAIL",
+    "verification": {
+      "accepted": true,
+      "scope": "Rule IDs, statuses, limits, marker measurements, and overall verdict match tool evidence. Selection relevance/completeness and free-text selection justifications are not certified."
+    },
+    "verification_scope": "Rule IDs, statuses, limits, marker measurements, and overall verdict match tool evidence. Selection relevance/completeness and free-text selection justifications are not certified."
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "case_id": "ho002",
+  "condition": "C",
+  "model": "qwen3:8b",
+  "repetition": 3,
+  "result": {
+    "agent_version": "1.0",
+    "api_cost_uncertain_upper_bound_usd": 0.0,
+    "checks": [],
+    "cost_usd": 0.0,
+    "explanation": "No geometric verdict issued. Full-chip density and latch-up checks are unsupported.",
+    "gds_path": null,
+    "instructions_sha256": "b88ae5706592230221e7654c1d923080b16a0673370eb879ee3a327c302a0372",
+    "latency_s": 38.245787,
+    "live_model": true,
+    "model": "qwen3:8b",
+    "model_turn_count": 2,
+    "provider": "ollama-local",
+    "provider_metadata": {
+      "cloud_fallback": false,
+      "endpoint": "http://127.0.0.1:11434",
+      "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "model_size_bytes": 5225388164,
+      "request_timeout_s": 1200,
+      "runtime": "ollama",
+      "runtime_version": "0.40.17"
+    },
+    "question": "Check full-chip density and latch-up simultaneously.",
+    "response_ids": [
+      "ollama_bc5fc7181a6c4ea88eeb1a937654290b",
+      "ollama_12c2bdaa60dc407da61df01a5c405e24"
+    ],
+    "result_path": "[redacted local path]",
+    "returned_models": [
+      "qwen3:8b",
+      "qwen3:8b"
+    ],
+    "run_id": "6a5e3bc78eef4cd192d1b971aec93b45",
+    "selections": [],
+    "tool_call_count": 0,
+    "top_cell": "TOP",
+    "usage": {
+      "cached_input_tokens": 0,
+      "input_tokens": 2377,
+      "output_tokens": 80
+    },
+    "verdict": "REFUSE",
+    "verification": {
+      "accepted": true,
+      "scope": "Refusal has no geometric claims. Whether refusal is appropriate is scored separately."
+    },
+    "verification_scope": "Refusal has no geometric claims. Whether refusal is appropriate is scored separately."
+  }
+}

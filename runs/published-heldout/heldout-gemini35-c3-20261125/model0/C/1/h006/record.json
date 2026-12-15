@@ -1,0 +1,85 @@
+{
+  "case_id": "h006",
+  "condition": "C",
+  "model": "gemini-3.5-flash-lite",
+  "repetition": 1,
+  "result": {
+    "agent_version": "1.0",
+    "api_cost_uncertain_upper_bound_usd": 0.0,
+    "checks": [
+      {
+        "description": "m2.2 : min. m2 spacing : 0.14um",
+        "evidence_call_id": "gemini_e8c8e54577e6410d927da2708e3e5a48",
+        "limit_um": 0.14,
+        "measured_values_um": [],
+        "measurement_note": "Report markers measure violations only. No violation does not imply a measured passing distance.",
+        "rule_id": "m2.2",
+        "source_url": "https://github.com/efabless/sky130_klayout_pdk/blob/dace518392e9f0e98422359cc7063cd4e281b564/tech/sky130/drc/sky130A_mr.drc#L1144",
+        "status": "PASS",
+        "violations": []
+      }
+    ],
+    "cost_usd": 0.0027254,
+    "explanation": "PASS for the requested rules.\nm2.2: PASS; rule limit 0.14 um. No violation was reported; no passing distance was measured.\nThis verdict covers the selected rules only and is not tape-out approval.",
+    "gds_path": "heldout/h006.gds",
+    "instructions_sha256": "b88ae5706592230221e7654c1d923080b16a0673370eb879ee3a327c302a0372",
+    "latency_s": 20.846536,
+    "live_model": true,
+    "model": "gemini-3.5-flash-lite",
+    "model_turn_count": 3,
+    "provider": "gemini",
+    "provider_metadata": {
+      "api": "gemini_generateContent",
+      "budget_cap_usd": 2.0,
+      "endpoint": "https://generativelanguage.googleapis.com",
+      "max_429_retries": 5,
+      "max_output_tokens": 4096,
+      "max_retry_after_s": 120.0,
+      "minimum_request_interval_s": 6.1,
+      "model": "gemini-3.5-flash-lite",
+      "model_version": "gemini-3.5-flash-lite",
+      "pricing_as_of": "2026-11-21",
+      "pricing_source": "https://ai.google.dev/gemini-api/docs/pricing#gemini-3.5-flash-lite",
+      "pricing_tier": "standard_paid",
+      "rate_limit_retry_backoff_s": 5.0,
+      "rate_limit_retry_count": 0,
+      "rate_limit_retry_wait_s": 0.0,
+      "request_attempt_count": 18,
+      "request_pacing_wait_s": 39.862,
+      "request_timeout_s": 600,
+      "service_tier": "standard"
+    },
+    "question": "Is the metal2 spacing in TOP within the ordinary requirement?",
+    "response_ids": [
+      "6UMHa-6rMO-zvMcPtYPggAs",
+      "70MHa72nO5G7odAPm8CBwQk",
+      "-UMHa4HhBJXeodAP8szzqQk"
+    ],
+    "result_path": "[redacted local path]",
+    "returned_models": [
+      "gemini-3.5-flash-lite",
+      "gemini-3.5-flash-lite",
+      "gemini-3.5-flash-lite"
+    ],
+    "run_id": "41c8b8116b474c4aba21c3f33bf0dd8b",
+    "selections": [
+      {
+        "justification": "The question asks whether the metal2 spacing in TOP is within the ordinary requirement, which corresponds to rule m2.2.",
+        "rule_id": "m2.2"
+      }
+    ],
+    "tool_call_count": 3,
+    "top_cell": "TOP",
+    "usage": {
+      "cached_input_tokens": 0,
+      "input_tokens": 7293,
+      "output_tokens": 215
+    },
+    "verdict": "PASS",
+    "verification": {
+      "accepted": true,
+      "scope": "Rule IDs, statuses, limits, marker measurements, and overall verdict match tool evidence. Selection relevance/completeness and free-text selection justifications are not certified."
+    },
+    "verification_scope": "Rule IDs, statuses, limits, marker measurements, and overall verdict match tool evidence. Selection relevance/completeness and free-text selection justifications are not certified."
+  }
+}

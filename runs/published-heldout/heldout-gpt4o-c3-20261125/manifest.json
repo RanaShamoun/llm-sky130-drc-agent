@@ -1,0 +1,103 @@
+{
+  "api_budget_ledger": "api_budget.json",
+  "api_budget_usd": 5.0,
+  "baseline_protocol_repair_attempts": 1,
+  "case_ids": [
+    "h001",
+    "h002",
+    "h003",
+    "h004",
+    "h005",
+    "h006",
+    "h007",
+    "h008",
+    "h009",
+    "h010",
+    "h011",
+    "h012",
+    "h013",
+    "h014",
+    "h015",
+    "h016",
+    "h017",
+    "h018",
+    "h019",
+    "h020",
+    "h021",
+    "h022",
+    "h023",
+    "h024",
+    "ho001",
+    "ho002",
+    "ho003"
+  ],
+  "conditions": [
+    "C"
+  ],
+  "dataset": {
+    "cases_file": "eval/public/heldout/cases.json",
+    "gold_root": "eval/gold/heldout",
+    "public_root": "eval/public"
+  },
+  "debug_disclosure": "Four historical accepted examples plus Windows b001 FAIL/b002 PASS setup demonstrations were previously inspected. Four saved Windows b001 ERROR attempts also preceded evaluation. Scripted tests and historical rejected attempts used additional cases; this is not an exhaustive exposure inventory or an untouched held-out benchmark. See docs/DEBUG_CASE_DISCLOSURE.md. These records are disclosure only, not experiment observations or model inputs.",
+  "development_only_tuning": true,
+  "hardware_electricity_cost_usd": null,
+  "implementation_sha256": {
+    "agent.py": "0d8963fff622349015e638c36f3e0c4ce5f1e2f98a78a931c37eb0dc75a6f778",
+    "experiments.py": "e4bf8b73290ba6388955059cf14b559cd51525a887a04ebe3b403c01ef0a88ce",
+    "gemini_provider.py": "34fb2beccf716248c41f830d6b79dd723dd1c95dab932388e6e6cd92b80283dc",
+    "local_provider.py": "3184b7152772d94a1bb450bd9a065afe0efe5807eaa000f01dc80f864c92ccdf",
+    "provider.py": "ced1fd6a34c6738226f8f7dd5a87ba811b48ce8cf785f7c2f9af7adb11393d1c",
+    "scoring.py": "5fdf1ca527f3677190b16ebdd204eb5c8eb5edd832e6e71aa83d228dc513e85a",
+    "tools.py": "fa4dd399040bc9e4c0c94c15867e5533ef4971a6ce41a82c6b0c01a0f6d791f4",
+    "verification.py": "63cdfc734fedeff6d924f5c13c2fa92b8be3cc1030409ec6c4c6dd5d2d92e014"
+  },
+  "inference_timeout_s": 600,
+  "model_pins": {
+    "gpt-4o": {
+      "api": "openai_responses",
+      "budget_cap_usd": 5.0,
+      "endpoint": "https://api.openai.com/v1/responses",
+      "model": "gpt-4o",
+      "pricing_as_of": "2026-11-20",
+      "pricing_source": "https://developers.openai.com/api/docs/pricing/",
+      "request_timeout_s": 600
+    }
+  },
+  "models": [
+    "gpt-4o"
+  ],
+  "previous_live_acceptance_cases": [
+    "b001",
+    "b002",
+    "b004",
+    "b005",
+    "b039",
+    "o002"
+  ],
+  "prompts_sha256": "e8e7959760b51a187901c6271449278229e64a6fcc49c19b783939a0799f9fcf",
+  "provider": "openai",
+  "public_inputs_sha256": "adbef99602effaeffd7c2a4406631ef424aea3b745c25d7dd35c745a78d917dc",
+  "repetitions": 3,
+  "version": 2,
+  "windows_setup_demonstrations": [
+    {
+      "case_id": "b001",
+      "latency_s": 345.576846,
+      "run_id": "4cc01a91761f4966a08ce58ad6fc5d85",
+      "verdict": "FAIL"
+    },
+    {
+      "case_id": "b002",
+      "latency_s": 313.488256,
+      "run_id": "5152edaa7b254ae99f9ed3e8d68a5312",
+      "verdict": "PASS"
+    }
+  ],
+  "windows_setup_error_run_ids": [
+    "87c8dc9ba9694184b3f39e3298e30f75",
+    "577dbc7efbc74a218491e387bd120545",
+    "5bc09860aa6d47a9b0c75cec4a6f9144",
+    "d52e6a40a63e4c67a2fbab42b993802d"
+  ]
+}

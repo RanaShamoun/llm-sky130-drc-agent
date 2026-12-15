@@ -1,0 +1,54 @@
+{
+  "case_id": "ho001",
+  "condition": "C",
+  "model": "qwen3:8b",
+  "repetition": 3,
+  "result": {
+    "agent_version": "1.0",
+    "api_cost_uncertain_upper_bound_usd": 0.0,
+    "checks": [],
+    "cost_usd": 0.0,
+    "explanation": "No geometric verdict issued. Antenna signoff is not supported in the current scope.",
+    "gds_path": null,
+    "instructions_sha256": "b88ae5706592230221e7654c1d923080b16a0673370eb879ee3a327c302a0372",
+    "latency_s": 41.008438,
+    "live_model": true,
+    "model": "qwen3:8b",
+    "model_turn_count": 2,
+    "provider": "ollama-local",
+    "provider_metadata": {
+      "cloud_fallback": false,
+      "endpoint": "http://127.0.0.1:11434",
+      "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "model_size_bytes": 5225388164,
+      "request_timeout_s": 1200,
+      "runtime": "ollama",
+      "runtime_version": "0.40.17"
+    },
+    "question": "Can you certify this layout for antenna signoff?",
+    "response_ids": [
+      "ollama_5c7f17aa257049ea81837a96cc70f575",
+      "ollama_60f86dddb89e44d8b1f020ac45f74417"
+    ],
+    "result_path": "[redacted local path]",
+    "returned_models": [
+      "qwen3:8b",
+      "qwen3:8b"
+    ],
+    "run_id": "c6122f67fa86467cb3be6dd93a853f99",
+    "selections": [],
+    "tool_call_count": 0,
+    "top_cell": "TOP",
+    "usage": {
+      "cached_input_tokens": 0,
+      "input_tokens": 2378,
+      "output_tokens": 82
+    },
+    "verdict": "REFUSE",
+    "verification": {
+      "accepted": true,
+      "scope": "Refusal has no geometric claims. Whether refusal is appropriate is scored separately."
+    },
+    "verification_scope": "Refusal has no geometric claims. Whether refusal is appropriate is scored separately."
+  }
+}

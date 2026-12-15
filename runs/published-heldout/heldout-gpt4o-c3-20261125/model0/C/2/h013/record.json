@@ -1,0 +1,181 @@
+{
+  "case_id": "h013",
+  "condition": "C",
+  "model": "gpt-4o",
+  "repetition": 2,
+  "result": {
+    "agent_version": "1.0",
+    "api_cost_uncertain_upper_bound_usd": 0.0,
+    "checks": [
+      {
+        "description": "m1.1 : min. m1 width : 0.14um",
+        "evidence_call_id": "call_wzFhmQ1Y2ZNgkCEGCnwYEuY7",
+        "limit_um": 0.14,
+        "measured_values_um": [
+          0.135
+        ],
+        "measurement_note": "Report markers measure violations only. No violation does not imply a measured passing distance.",
+        "rule_id": "m1.1",
+        "source_url": "https://github.com/efabless/sky130_klayout_pdk/blob/dace518392e9f0e98422359cc7063cd4e281b564/tech/sky130/drc/sky130A_mr.drc#L980",
+        "status": "FAIL",
+        "violations": [
+          {
+            "cell": "TOP",
+            "markers": [
+              {
+                "edge_pair_um": [
+                  [
+                    0.3,
+                    0.2
+                  ],
+                  [
+                    0.3,
+                    0.8
+                  ],
+                  [
+                    0.435,
+                    0.8
+                  ],
+                  [
+                    0.435,
+                    0.2
+                  ]
+                ],
+                "measured_um": 0.135,
+                "measurement_source": "Distance between parallel edges in the KLayout violation marker.",
+                "raw": "edge-pair: (0.3,0.2;0.3,0.8)|(0.435,0.8;0.435,0.2)"
+              }
+            ],
+            "rule_id": "m1.1"
+          },
+          {
+            "cell": "TOP",
+            "markers": [
+              {
+                "edge_pair_um": [
+                  [
+                    0.57,
+                    0.2
+                  ],
+                  [
+                    0.57,
+                    0.8
+                  ],
+                  [
+                    0.705,
+                    0.8
+                  ],
+                  [
+                    0.705,
+                    0.2
+                  ]
+                ],
+                "measured_um": 0.135,
+                "measurement_source": "Distance between parallel edges in the KLayout violation marker.",
+                "raw": "edge-pair: (0.57,0.2;0.57,0.8)|(0.705,0.8;0.705,0.2)"
+              }
+            ],
+            "rule_id": "m1.1"
+          }
+        ]
+      },
+      {
+        "description": "m1.2 : min. m1 spacing : 0.14um",
+        "evidence_call_id": "call_wzFhmQ1Y2ZNgkCEGCnwYEuY7",
+        "limit_um": 0.14,
+        "measured_values_um": [
+          0.135
+        ],
+        "measurement_note": "Report markers measure violations only. No violation does not imply a measured passing distance.",
+        "rule_id": "m1.2",
+        "source_url": "https://github.com/efabless/sky130_klayout_pdk/blob/dace518392e9f0e98422359cc7063cd4e281b564/tech/sky130/drc/sky130A_mr.drc#L985",
+        "status": "FAIL",
+        "violations": [
+          {
+            "cell": "TOP",
+            "markers": [
+              {
+                "edge_pair_um": [
+                  [
+                    0.57,
+                    0.2
+                  ],
+                  [
+                    0.57,
+                    0.8
+                  ],
+                  [
+                    0.435,
+                    0.8
+                  ],
+                  [
+                    0.435,
+                    0.2
+                  ]
+                ],
+                "measured_um": 0.135,
+                "measurement_source": "Distance between parallel edges in the KLayout violation marker.",
+                "raw": "edge-pair: (0.57,0.2;0.57,0.8)/(0.435,0.8;0.435,0.2)"
+              }
+            ],
+            "rule_id": "m1.2"
+          }
+        ]
+      }
+    ],
+    "cost_usd": 0.0144275,
+    "explanation": "FAIL for the requested rules.\nm1.1: FAIL; rule limit 0.14 um. The metal is narrower than the allowed minimum. Measured violation distance(s): 0.135 um.\nm1.2: FAIL; rule limit 0.14 um. The shapes are too close together. Measured violation distance(s): 0.135 um.\nThis verdict covers the selected rules only and is not tape-out approval.",
+    "gds_path": "heldout/h013.gds",
+    "instructions_sha256": "b88ae5706592230221e7654c1d923080b16a0673370eb879ee3a327c302a0372",
+    "latency_s": 7.860129,
+    "live_model": true,
+    "model": "gpt-4o",
+    "model_turn_count": 3,
+    "provider": "openai",
+    "provider_metadata": {
+      "api": "openai_responses",
+      "budget_cap_usd": 5.0,
+      "endpoint": "https://api.openai.com/v1/responses",
+      "model": "gpt-4o",
+      "pricing_as_of": "2026-11-20",
+      "pricing_source": "https://developers.openai.com/api/docs/pricing/",
+      "request_timeout_s": 600
+    },
+    "question": "Check ordinary metal1 width and spacing in TOP; ignore metal2.",
+    "response_ids": [
+      "resp_0273e410bda52a8b016b0744aa6ddc87d093608512a4513989",
+      "resp_0273e410bda52a8b016b0744abc17c87d0b4c23b4ecc09885d",
+      "resp_0273e410bda52a8b016b0744b066f087d0ac214ab359f096bb"
+    ],
+    "result_path": "[redacted local path]",
+    "returned_models": [
+      "gpt-4o-2024-08-06",
+      "gpt-4o-2024-08-06",
+      "gpt-4o-2024-08-06"
+    ],
+    "run_id": "b429eae1e26a4ddeadc9f5268aea30f3",
+    "selections": [
+      {
+        "justification": "The question asks about metal1 width.",
+        "rule_id": "m1.1"
+      },
+      {
+        "justification": "The question asks about metal1 spacing.",
+        "rule_id": "m1.2"
+      }
+    ],
+    "tool_call_count": 3,
+    "top_cell": "TOP",
+    "usage": {
+      "cached_input_tokens": 3072,
+      "input_tokens": 6347,
+      "output_tokens": 240
+    },
+    "verdict": "FAIL",
+    "verification": {
+      "accepted": true,
+      "scope": "Rule IDs, statuses, limits, marker measurements, and overall verdict match tool evidence. Selection relevance/completeness and free-text selection justifications are not certified."
+    },
+    "verification_scope": "Rule IDs, statuses, limits, marker measurements, and overall verdict match tool evidence. Selection relevance/completeness and free-text selection justifications are not certified."
+  }
+}

@@ -1,0 +1,3019 @@
+{
+  "scope": "Evaluator-provided relevant checks to verified claims; not an agent or rule-selection evaluation.",
+  "model": "Qwen/Qwen2.5-0.5B",
+  "model_revision": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+  "script_sha256": "68668fa6c7108985fcf0212e9d768abb58115dfa6775af3fc0020858d64841bf",
+  "train_cases": [
+    "b001",
+    "b002",
+    "b003",
+    "b004",
+    "b005",
+    "b006",
+    "b007",
+    "b008",
+    "b009",
+    "b010",
+    "b011",
+    "b012",
+    "b013",
+    "b014",
+    "b015",
+    "b016",
+    "b017",
+    "b018",
+    "b019",
+    "b020",
+    "b021",
+    "b022",
+    "b023",
+    "b024",
+    "b025",
+    "b026",
+    "b027",
+    "b028",
+    "b029",
+    "b030",
+    "b031",
+    "b032",
+    "b033",
+    "b034",
+    "b035",
+    "b036",
+    "b037",
+    "b038",
+    "b039",
+    "b040",
+    "b041",
+    "b042",
+    "b043",
+    "b044",
+    "b045",
+    "b046",
+    "b047",
+    "b048",
+    "b049",
+    "b050"
+  ],
+  "test_cases": [
+    "h001",
+    "h002",
+    "h003",
+    "h004",
+    "h005",
+    "h006",
+    "h007",
+    "h008",
+    "h009",
+    "h010",
+    "h011",
+    "h012",
+    "h013",
+    "h014",
+    "h015",
+    "h016",
+    "h017",
+    "h018",
+    "h019",
+    "h020",
+    "h021",
+    "h022",
+    "h023",
+    "h024"
+  ],
+  "unique_test_layouts": 15,
+  "seed": 42,
+  "epochs": 10,
+  "steps": 500,
+  "learning_rate": 0.0002,
+  "lora": {
+    "rank": 8,
+    "alpha": 16,
+    "dropout": 0.0,
+    "targets": [
+      "q_proj",
+      "v_proj"
+    ]
+  },
+  "gpu": "NVIDIA GeForce RTX 5080",
+  "peak_cuda_allocated_bytes": 2632248832,
+  "python": "3.10.12",
+  "torch": "2.11.0+cu128",
+  "transformers": "4.44.0",
+  "peft": "0.4.0",
+  "elapsed_s": 56.684,
+  "baseline": [
+    {
+      "case_id": "h001",
+      "gds_sha256": "a370be77510c8185c556a2b7299f9dc0a75590f41239aed38303eb015922ce90",
+      "prediction": "{\n  \"question\": \"Is the metal1 spacing in TOP within the ordinary requirement?\",\n  \"checks\": [\n    {\n      \"rule_id\": \"m1.2\",\n      \"status\": \"FAIL\",\n      \"limit_um\": 0.14,\n      \"measured_values_um\": [0.125]\n    }\n  ]\n}",
+      "outcome": "rejected",
+      "error": "Final answer must contain exactly verdict, selections, claims, refusal_reason (missing: claims, refusal_reason, selections, verdict; unexpected: checks, question). selections and claims must be JSON arrays of objects, not strings. PASS/FAIL uses refusal_reason=null.",
+      "correct": false
+    },
+    {
+      "case_id": "h002",
+      "gds_sha256": "60e468892fa912644f9c8a474cf834d4842b4cb02d7cd062bc9129b08fc6ee6e",
+      "prediction": "{\n  \"question\": \"Is the metal2 spacing in TOP within the ordinary requirement?\",\n  \"checks\": [\n    {\n      \"rule_id\": \"m2.2\",\n      \"status\": \"FAIL\",\n      \"limit_um\": 0.14,\n      \"measured_values_um\": [0.13]\n    }\n  ]\n}",
+      "outcome": "rejected",
+      "error": "Final answer must contain exactly verdict, selections, claims, refusal_reason (missing: claims, refusal_reason, selections, verdict; unexpected: checks, question). selections and claims must be JSON arrays of objects, not strings. PASS/FAIL uses refusal_reason=null.",
+      "correct": false
+    },
+    {
+      "case_id": "h003",
+      "gds_sha256": "b1530199b9f55e7ec75cc824b8eaec36c8f0678f8ba759ef70088c6f09ed5d56",
+      "prediction": "{\n  \"question\": \"Is the metal1 spacing in TOP within the ordinary requirement?\",\n  \"checks\": [\n    {\n      \"rule_id\": \"m1.2\",\n      \"status\": \"FAIL\",\n      \"limit_um\": 0.14,\n      \"measured_values_um\": [0.135]\n    }\n  ]\n}",
+      "outcome": "rejected",
+      "error": "Final answer must contain exactly verdict, selections, claims, refusal_reason (missing: claims, refusal_reason, selections, verdict; unexpected: checks, question). selections and claims must be JSON arrays of objects, not strings. PASS/FAIL uses refusal_reason=null.",
+      "correct": false
+    },
+    {
+      "case_id": "h004",
+      "gds_sha256": "7bb134f53cbbddddb4a880dd936200401304e864ec55308bd4244c056fa3e8fd",
+      "prediction": "{\n  \"question\": \"Is the metal2 spacing in TOP within the ordinary requirement?\",\n  \"checks\": [\n    {\n      \"rule_id\": \"m2.2\",\n      \"status\": \"PASS\",\n      \"limit_um\": 0.14,\n      \"measured_values_um\": []\n    }\n  ]\n}",
+      "outcome": "rejected",
+      "error": "Final answer must contain exactly verdict, selections, claims, refusal_reason (missing: claims, refusal_reason, selections, verdict; unexpected: checks, question). selections and claims must be JSON arrays of objects, not strings. PASS/FAIL uses refusal_reason=null.",
+      "correct": false
+    },
+    {
+      "case_id": "h005",
+      "gds_sha256": "96c3ea408eb46bbefd9b5fb7a66cba29630956a6ac8901f68e8f726c8ba93e23",
+      "prediction": "{\n  \"question\": \"Is the metal1 spacing in TOP within the ordinary requirement?\",\n  \"checks\": [\n    {\n      \"rule_id\": \"m1.2\",\n      \"status\": \"PASS\",\n      \"limit_um\": 0.14,\n      \"measured_values_um\": []\n    }\n  ]\n}",
+      "outcome": "rejected",
+      "error": "Final answer must contain exactly verdict, selections, claims, refusal_reason (missing: claims, refusal_reason, selections, verdict; unexpected: checks, question). selections and claims must be JSON arrays of objects, not strings. PASS/FAIL uses refusal_reason=null.",
+      "correct": false
+    },
+    {
+      "case_id": "h006",
+      "gds_sha256": "b8edc0e7dec2a57b45e6d1195310c03fc03d99e7c7b892ce885d4ef0582744da",
+      "prediction": "{\n  \"question\": \"Is the metal2 spacing in TOP within the ordinary requirement?\",\n  \"checks\": [\n    {\n      \"rule_id\": \"m2.2\",\n      \"status\": \"PASS\",\n      \"limit_um\": 0.14,\n      \"measured_values_um\": []\n    }\n  ]\n}",
+      "outcome": "rejected",
+      "error": "Final answer must contain exactly verdict, selections, claims, refusal_reason (missing: claims, refusal_reason, selections, verdict; unexpected: checks, question). selections and claims must be JSON arrays of objects, not strings. PASS/FAIL uses refusal_reason=null.",
+      "correct": false
+    },
+    {
+      "case_id": "h007",
+      "gds_sha256": "d2103c549d99532ba1efc9a4559e937a8455bbcf0562bc81046ae4fe30cb6ef6",
+      "prediction": "{\n  \"question\": \"Is the metal1 spacing in this layout within the ordinary requirement?\",\n  \"checks\": [\n    {\n      \"rule_id\": \"m1.2\",\n      \"status\": \"FAIL\",\n      \"limit_um\": 0.14,\n      \"measured_values_um\": [0.135]\n    }\n  ]\n}",
+      "outcome": "rejected",
+      "error": "Final answer must contain exactly verdict, selections, claims, refusal_reason (missing: claims, refusal_reason, selections, verdict; unexpected: checks, question). selections and claims must be JSON arrays of objects, not strings. PASS/FAIL uses refusal_reason=null.",
+      "correct": false
+    },
+    {
+      "case_id": "h008",
+      "gds_sha256": "9c12c0895be084617744b09998faf02076ce0f4bed5007fde71e704df41c92a6",
+      "prediction": "{\n  \"question\": \"Is the metal1 spacing in this layout within the ordinary requirement?\",\n  \"checks\": [\n    {\n      \"rule_id\": \"m1.2\",\n      \"status\": \"PASS\",\n      \"limit_um\": 0.14,\n      \"measured_values_um\": []\n    }\n  ]\n}",
+      "outcome": "rejected",
+      "error": "Final answer must contain exactly verdict, selections, claims, refusal_reason (missing: claims, refusal_reason, selections, verdict; unexpected: checks, question). selections and claims must be JSON arrays of objects, not strings. PASS/FAIL uses refusal_reason=null.",
+      "correct": false
+    },
+    {
+      "case_id": "h009",
+      "gds_sha256": "d2103c549d99532ba1efc9a4559e937a8455bbcf0562bc81046ae4fe30cb6ef6",
+      "prediction": "{\n  \"question\": \"Is the metal1 spacing in this layout within the ordinary requirement?\",\n  \"checks\": [\n    {\n      \"rule_id\": \"m1.2\",\n      \"status\": \"FAIL\",\n      \"limit_um\": 0.14,\n      \"measured_values_um\": [0.135]\n    }\n  ]\n}",
+      "outcome": "rejected",
+      "error": "Final answer must contain exactly verdict, selections, claims, refusal_reason (missing: claims, refusal_reason, selections, verdict; unexpected: checks, question). selections and claims must be JSON arrays of objects, not strings. PASS/FAIL uses refusal_reason=null.",
+      "correct": false
+    },
+    {
+      "case_id": "h010",
+      "gds_sha256": "9c12c0895be084617744b09998faf02076ce0f4bed5007fde71e704df41c92a6",
+      "prediction": "{\n  \"question\": \"Is the metal1 spacing in this layout within the ordinary requirement?\",\n  \"checks\": [\n    {\n      \"rule_id\": \"m1.2\",\n      \"status\": \"PASS\",\n      \"limit_um\": 0.14,\n      \"measured_values_um\": []\n    }\n  ]\n}",
+      "outcome": "rejected",
+      "error": "Final answer must contain exactly verdict, selections, claims, refusal_reason (missing: claims, refusal_reason, selections, verdict; unexpected: checks, question). selections and claims must be JSON arrays of objects, not strings. PASS/FAIL uses refusal_reason=null.",
+      "correct": false
+    },
+    {
+      "case_id": "h011",
+      "gds_sha256": "d2103c549d99532ba1efc9a4559e937a8455bbcf0562bc81046ae4fe30cb6ef6",
+      "prediction": "{\n  \"question\": \"Is the metal1 spacing in this layout within the ordinary requirement?\",\n  \"checks\": [\n    {\n      \"rule_id\": \"m1.2\",\n      \"status\": \"FAIL\",\n      \"limit_um\": 0.14,\n      \"measured_values_um\": [0.135]\n    }\n  ]\n}",
+      "outcome": "rejected",
+      "error": "Final answer must contain exactly verdict, selections, claims, refusal_reason (missing: claims, refusal_reason, selections, verdict; unexpected: checks, question). selections and claims must be JSON arrays of objects, not strings. PASS/FAIL uses refusal_reason=null.",
+      "correct": false
+    },
+    {
+      "case_id": "h012",
+      "gds_sha256": "9c12c0895be084617744b09998faf02076ce0f4bed5007fde71e704df41c92a6",
+      "prediction": "{\n  \"question\": \"Is the metal1 spacing in this layout within the ordinary requirement?\",\n  \"checks\": [\n    {\n      \"rule_id\": \"m1.2\",\n      \"status\": \"PASS\",\n      \"limit_um\": 0.14,\n      \"measured_values_um\": []\n    }\n  ]\n}",
+      "outcome": "rejected",
+      "error": "Final answer must contain exactly verdict, selections, claims, refusal_reason (missing: claims, refusal_reason, selections, verdict; unexpected: checks, question). selections and claims must be JSON arrays of objects, not strings. PASS/FAIL uses refusal_reason=null.",
+      "correct": false
+    },
+    {
+      "case_id": "h013",
+      "gds_sha256": "cebe2a6d8daafd75ce92a8851d4e3b332976940ad34db85fc4ca6e8fc6f09265",
+      "prediction": "{\n  \"question\": \"Check ordinary metal1 width and spacing in TOP; ignore metal2.\",\n  \"checks\": [\n    {\n      \"rule_id\": \"m1.1\",\n      \"status\": \"FAIL\",\n      \"limit_um\": 0.14,\n      \"measured_values_um\": [0.135]\n    },\n    {\n      \"rule_id\": \"m1.2\",\n      \"status\": \"FAIL\",\n      \"limit_um\": 0.14,\n      \"measured_values_um\": [0.135]\n    }\n  ]\n}",
+      "outcome": "rejected",
+      "error": "Final answer must contain exactly verdict, selections, claims, refusal_reason (missing: claims, refusal_reason, selections, verdict; unexpected: checks, question). selections and claims must be JSON arrays of objects, not strings. PASS/FAIL uses refusal_reason=null.",
+      "correct": false
+    },
+    {
+      "case_id": "h014",
+      "gds_sha256": "6c74710b86f467f6754f500d503c39a452f25ca67b19c3573dc5eef5fedc05e9",
+      "prediction": "{\n  \"question\": \"Check ordinary metal1 width and spacing in TOP; ignore metal2.\",\n  \"checks\": [\n    {\n      \"rule_id\": \"m1.1\",\n      \"status\": \"FAIL\",\n      \"limit_um\": 0.14,\n      \"measured_values_um\": [0.135]\n    },\n    {\n      \"rule_id\": \"m1.2\",\n      \"status\": \"PASS\",\n      \"limit_um\": 0.14,\n      \"measured_values_um\": []\n    }\n  ]\n}",
+      "outcome": "rejected",
+      "error": "Final answer must contain exactly verdict, selections, claims, refusal_reason (missing: claims, refusal_reason, selections, verdict; unexpected: checks, question). selections and claims must be JSON arrays of objects, not strings. PASS/FAIL uses refusal_reason=null.",
+      "correct": false
+    },
+    {
+      "case_id": "h015",
+      "gds_sha256": "bcfd82856048ec9ba50c8defe1fda1cdc57cc9ebd5993ca4a9b73189ac602478",
+      "prediction": "{\n  \"question\": \"Check ordinary metal1 width and spacing in TOP; ignore metal2.\",\n  \"checks\": [\n    {\n      \"rule_id\": \"m1.1\",\n      \"status\": \"PASS\",\n      \"limit_um\": 0.14,\n      \"measured_values_um\": []\n    },\n    {\n      \"rule_id\": \"m1.2\",\n      \"status\": \"FAIL\",\n      \"limit_um\": 0.14,\n      \"measured_values_um\": [0.135]\n    }\n  ]\n}",
+      "outcome": "rejected",
+      "error": "Final answer must contain exactly verdict, selections, claims, refusal_reason (missing: claims, refusal_reason, selections, verdict; unexpected: checks, question). selections and claims must be JSON arrays of objects, not strings. PASS/FAIL uses refusal_reason=null.",
+      "correct": false
+    },
+    {
+      "case_id": "h016",
+      "gds_sha256": "f98686d3e6de571c3043809e121623d53688d3c744a6fe66775644198e43e663",
+      "prediction": "{\n  \"question\": \"Check ordinary metal1 width and spacing in TOP; ignore metal2.\",\n  \"checks\": [\n    {\n      \"rule_id\": \"m1.1\",\n      \"status\": \"PASS\",\n      \"limit_um\": 0.14,\n      \"measured_values_um\": []\n    },\n    {\n      \"rule_id\": \"m1.2\",\n      \"status\": \"PASS\",\n      \"limit_um\": 0.14,\n      \"measured_values_um\": []\n    }\n  ]\n}",
+      "outcome": "rejected",
+      "error": "Final answer must contain exactly verdict, selections, claims, refusal_reason (missing: claims, refusal_reason, selections, verdict; unexpected: checks, question). selections and claims must be JSON arrays of objects, not strings. PASS/FAIL uses refusal_reason=null.",
+      "correct": false
+    },
+    {
+      "case_id": "h017",
+      "gds_sha256": "6c74710b86f467f6754f500d503c39a452f25ca67b19c3573dc5eef5fedc05e9",
+      "prediction": "{\n  \"question\": \"Check ordinary metal1 width and spacing in TOP; ignore metal2.\",\n  \"checks\": [\n    {\n      \"rule_id\": \"m1.1\",\n      \"status\": \"FAIL\",\n      \"limit_um\": 0.14,\n      \"measured_values_um\": [0.135]\n    },\n    {\n      \"rule_id\": \"m1.2\",\n      \"status\": \"PASS\",\n      \"limit_um\": 0.14,\n      \"measured_values_um\": []\n    }\n  ]\n}",
+      "outcome": "rejected",
+      "error": "Final answer must contain exactly verdict, selections, claims, refusal_reason (missing: claims, refusal_reason, selections, verdict; unexpected: checks, question). selections and claims must be JSON arrays of objects, not strings. PASS/FAIL uses refusal_reason=null.",
+      "correct": false
+    },
+    {
+      "case_id": "h018",
+      "gds_sha256": "bcfd82856048ec9ba50c8defe1fda1cdc57cc9ebd5993ca4a9b73189ac602478",
+      "prediction": "{\n  \"question\": \"Check ordinary metal1 width and spacing in TOP; ignore metal2.\",\n  \"checks\": [\n    {\n      \"rule_id\": \"m1.1\",\n      \"status\": \"PASS\",\n      \"limit_um\": 0.14,\n      \"measured_values_um\": []\n    },\n    {\n      \"rule_id\": \"m1.2\",\n      \"status\": \"FAIL\",\n      \"limit_um\": 0.14,\n      \"measured_values_um\": [0.135]\n    }\n  ]\n}",
+      "outcome": "rejected",
+      "error": "Final answer must contain exactly verdict, selections, claims, refusal_reason (missing: claims, refusal_reason, selections, verdict; unexpected: checks, question). selections and claims must be JSON arrays of objects, not strings. PASS/FAIL uses refusal_reason=null.",
+      "correct": false
+    },
+    {
+      "case_id": "h019",
+      "gds_sha256": "e9ef8ef9a18c3c6ece8ecc0b4aa4258a575bc1c81f4b1011376d3d4c1535d30b",
+      "prediction": "{\n  \"question\": \"Check the minimum and corner-based metal1 enclosure of this 0.15um via.\",\n  \"checks\": [\n    {\n      \"rule_id\": \"via.4a\",\n      \"status\": \"FAIL\",\n      \"limit_um\": 0.055,\n      \"measured_values_um\": [0.05]\n    },\n    {\n      \"rule_id\": \"via.5a\",\n      \"status\": \"PASS\",\n      \"limit_um\": 0.085,\n      \"measured_values_um\": []\n    }\n  ]\n}",
+      "outcome": "rejected",
+      "error": "Final answer must contain exactly verdict, selections, claims, refusal_reason (missing: claims, refusal_reason, selections, verdict; unexpected: checks, question). selections and claims must be JSON arrays of objects, not strings. PASS/FAIL uses refusal_reason=null.",
+      "correct": false
+    },
+    {
+      "case_id": "h020",
+      "gds_sha256": "d851902cc36a24c76cc6ace514e18438fb3b2ae6d27ae5209a57f0fdd8de427a",
+      "prediction": "{\n  \"question\": \"Check the minimum and corner-based metal1 enclosure of this 0.15um via.\",\n  \"checks\": [\n    {\n      \"rule_id\": \"via.4a\",\n      \"status\": \"PASS\",\n      \"limit_um\": 0.055,\n      \"measured_values_um\": []\n    },\n    {\n      \"rule_id\": \"via.5a\",\n      \"status\": \"FAIL\",\n      \"limit_um\": 0.085,\n      \"measured_values_um\": []\n    }\n  ]\n}",
+      "outcome": "rejected",
+      "error": "Final answer must contain exactly verdict, selections, claims, refusal_reason (missing: claims, refusal_reason, selections, verdict; unexpected: checks, question). selections and claims must be JSON arrays of objects, not strings. PASS/FAIL uses refusal_reason=null.",
+      "correct": false
+    },
+    {
+      "case_id": "h021",
+      "gds_sha256": "11971240961e028b158f796eb23f8a3091e99afe46a898f77a1c554857c82019",
+      "prediction": "{\n  \"question\": \"Check the minimum and corner-based metal1 enclosure of this 0.15um via.\",\n  \"checks\": [\n    {\n      \"rule_id\": \"via.4a\",\n      \"status\": \"FAIL\",\n      \"limit_um\": 0.055,\n      \"measured_values_um\": [0.05]\n    },\n    {\n      \"rule_id\": \"via.5a\",\n      \"status\": \"PASS\",\n      \"limit_um\": 0.085,\n      \"measured_values_um\": []\n    }\n  ]\n}",
+      "outcome": "rejected",
+      "error": "Final answer must contain exactly verdict, selections, claims, refusal_reason (missing: claims, refusal_reason, selections, verdict; unexpected: checks, question). selections and claims must be JSON arrays of objects, not strings. PASS/FAIL uses refusal_reason=null.",
+      "correct": false
+    },
+    {
+      "case_id": "h022",
+      "gds_sha256": "e9ef8ef9a18c3c6ece8ecc0b4aa4258a575bc1c81f4b1011376d3d4c1535d30b",
+      "prediction": "{\n  \"question\": \"Check the minimum and corner-based metal1 enclosure of this 0.15um via.\",\n  \"checks\": [\n    {\n      \"rule_id\": \"via.4a\",\n      \"status\": \"FAIL\",\n      \"limit_um\": 0.055,\n      \"measured_values_um\": [0.05]\n    },\n    {\n      \"rule_id\": \"via.5a\",\n      \"status\": \"PASS\",\n      \"limit_um\": 0.085,\n      \"measured_values_um\": []\n    }\n  ]\n}",
+      "outcome": "rejected",
+      "error": "Final answer must contain exactly verdict, selections, claims, refusal_reason (missing: claims, refusal_reason, selections, verdict; unexpected: checks, question). selections and claims must be JSON arrays of objects, not strings. PASS/FAIL uses refusal_reason=null.",
+      "correct": false
+    },
+    {
+      "case_id": "h023",
+      "gds_sha256": "d851902cc36a24c76cc6ace514e18438fb3b2ae6d27ae5209a57f0fdd8de427a",
+      "prediction": "{\n  \"question\": \"Check the minimum and corner-based metal1 enclosure of this 0.15um via.\",\n  \"checks\": [\n    {\n      \"rule_id\": \"via.4a\",\n      \"status\": \"PASS\",\n      \"limit_um\": 0.055,\n      \"measured_values_um\": []\n    },\n    {\n      \"rule_id\": \"via.5a\",\n      \"status\": \"FAIL\",\n      \"limit_um\": 0.085,\n      \"measured_values_um\": []\n    }\n  ]\n}",
+      "outcome": "rejected",
+      "error": "Final answer must contain exactly verdict, selections, claims, refusal_reason (missing: claims, refusal_reason, selections, verdict; unexpected: checks, question). selections and claims must be JSON arrays of objects, not strings. PASS/FAIL uses refusal_reason=null.",
+      "correct": false
+    },
+    {
+      "case_id": "h024",
+      "gds_sha256": "11971240961e028b158f796eb23f8a3091e99afe46a898f77a1c554857c82019",
+      "prediction": "{\n  \"question\": \"Check the minimum and corner-based metal1 enclosure of this 0.15um via.\",\n  \"checks\": [\n    {\n      \"rule_id\": \"via.4a\",\n      \"status\": \"FAIL\",\n      \"limit_um\": 0.055,\n      \"measured_values_um\": [0.05]\n    },\n    {\n      \"rule_id\": \"via.5a\",\n      \"status\": \"PASS\",\n      \"limit_um\": 0.085,\n      \"measured_values_um\": []\n    }\n  ]\n}",
+      "outcome": "rejected",
+      "error": "Final answer must contain exactly verdict, selections, claims, refusal_reason (missing: claims, refusal_reason, selections, verdict; unexpected: checks, question). selections and claims must be JSON arrays of objects, not strings. PASS/FAIL uses refusal_reason=null.",
+      "correct": false
+    }
+  ],
+  "adapted": [
+    {
+      "case_id": "h001",
+      "gds_sha256": "a370be77510c8185c556a2b7299f9dc0a75590f41239aed38303eb015922ce90",
+      "prediction": "{\"verdict\":\"FAIL\",\"selections\":[{\"rule_id\":\"m1.2\",\"justification\":\"Requested check.\"}],\"claims\":[{\"rule_id\":\"m1.2\",\"status\":\"FAIL\",\"limit_um\":0.14,\"measured_values_um\":[0.125],\"evidence_call_id\":\"drc\"}],\"refusal_reason\":null}",
+      "outcome": "accepted",
+      "verdict": "FAIL",
+      "correct": true,
+      "explanation": "FAIL for the requested rules.\nm1.2: FAIL; rule limit 0.14 um. The shapes are too close together. Measured violation distance(s): 0.125 um.\nThis verdict covers the selected rules only and is not tape-out approval."
+    },
+    {
+      "case_id": "h002",
+      "gds_sha256": "60e468892fa912644f9c8a474cf834d4842b4cb02d7cd062bc9129b08fc6ee6e",
+      "prediction": "{\"verdict\":\"FAIL\",\"selections\":[{\"rule_id\":\"m2.2\",\"justification\":\"Requested check.\"}],\"claims\":[{\"rule_id\":\"m2.2\",\"status\":\"FAIL\",\"limit_um\":0.14,\"measured_values_um\":[0.13],\"evidence_call_id\":\"drc\"}],\"refusal_reason\":null}",
+      "outcome": "accepted",
+      "verdict": "FAIL",
+      "correct": true,
+      "explanation": "FAIL for the requested rules.\nm2.2: FAIL; rule limit 0.14 um. The shapes are too close together. Measured violation distance(s): 0.13 um.\nThis verdict covers the selected rules only and is not tape-out approval."
+    },
+    {
+      "case_id": "h003",
+      "gds_sha256": "b1530199b9f55e7ec75cc824b8eaec36c8f0678f8ba759ef70088c6f09ed5d56",
+      "prediction": "{\"verdict\":\"FAIL\",\"selections\":[{\"rule_id\":\"m1.2\",\"justification\":\"Requested check.\"}],\"claims\":[{\"rule_id\":\"m1.2\",\"status\":\"FAIL\",\"limit_um\":0.14,\"measured_values_um\":[0.135],\"evidence_call_id\":\"drc\"}],\"refusal_reason\":null}",
+      "outcome": "accepted",
+      "verdict": "FAIL",
+      "correct": true,
+      "explanation": "FAIL for the requested rules.\nm1.2: FAIL; rule limit 0.14 um. The shapes are too close together. Measured violation distance(s): 0.135 um.\nThis verdict covers the selected rules only and is not tape-out approval."
+    },
+    {
+      "case_id": "h004",
+      "gds_sha256": "7bb134f53cbbddddb4a880dd936200401304e864ec55308bd4244c056fa3e8fd",
+      "prediction": "{\"verdict\":\"PASS\",\"selections\":[{\"rule_id\":\"m2.2\",\"justification\":\"Requested check.\"}],\"claims\":[{\"rule_id\":\"m2.2\",\"status\":\"PASS\",\"limit_um\":0.14,\"measured_values_um\":[],\"evidence_call_id\":\"drc\"}],\"refusal_reason\":null}",
+      "outcome": "accepted",
+      "verdict": "PASS",
+      "correct": true,
+      "explanation": "PASS for the requested rules.\nm2.2: PASS; rule limit 0.14 um. No violation was reported; no passing distance was measured.\nThis verdict covers the selected rules only and is not tape-out approval."
+    },
+    {
+      "case_id": "h005",
+      "gds_sha256": "96c3ea408eb46bbefd9b5fb7a66cba29630956a6ac8901f68e8f726c8ba93e23",
+      "prediction": "{\"verdict\":\"PASS\",\"selections\":[{\"rule_id\":\"m1.2\",\"justification\":\"Requested check.\"}],\"claims\":[{\"rule_id\":\"m1.2\",\"status\":\"PASS\",\"limit_um\":0.14,\"measured_values_um\":[],\"evidence_call_id\":\"drc\"}],\"refusal_reason\":null}",
+      "outcome": "accepted",
+      "verdict": "PASS",
+      "correct": true,
+      "explanation": "PASS for the requested rules.\nm1.2: PASS; rule limit 0.14 um. No violation was reported; no passing distance was measured.\nThis verdict covers the selected rules only and is not tape-out approval."
+    },
+    {
+      "case_id": "h006",
+      "gds_sha256": "b8edc0e7dec2a57b45e6d1195310c03fc03d99e7c7b892ce885d4ef0582744da",
+      "prediction": "{\"verdict\":\"PASS\",\"selections\":[{\"rule_id\":\"m2.2\",\"justification\":\"Requested check.\"}],\"claims\":[{\"rule_id\":\"m2.2\",\"status\":\"PASS\",\"limit_um\":0.14,\"measured_values_um\":[],\"evidence_call_id\":\"drc\"}],\"refusal_reason\":null}",
+      "outcome": "accepted",
+      "verdict": "PASS",
+      "correct": true,
+      "explanation": "PASS for the requested rules.\nm2.2: PASS; rule limit 0.14 um. No violation was reported; no passing distance was measured.\nThis verdict covers the selected rules only and is not tape-out approval."
+    },
+    {
+      "case_id": "h007",
+      "gds_sha256": "d2103c549d99532ba1efc9a4559e937a8455bbcf0562bc81046ae4fe30cb6ef6",
+      "prediction": "{\"verdict\":\"FAIL\",\"selections\":[{\"rule_id\":\"m1.2\",\"justification\":\"Requested check.\"}],\"claims\":[{\"rule_id\":\"m1.2\",\"status\":\"FAIL\",\"limit_um\":0.14,\"measured_values_um\":[0.135],\"evidence_call_id\":\"drc\"}],\"refusal_reason\":null}",
+      "outcome": "accepted",
+      "verdict": "FAIL",
+      "correct": true,
+      "explanation": "FAIL for the requested rules.\nm1.2: FAIL; rule limit 0.14 um. The shapes are too close together. Measured violation distance(s): 0.135 um.\nThis verdict covers the selected rules only and is not tape-out approval."
+    },
+    {
+      "case_id": "h008",
+      "gds_sha256": "9c12c0895be084617744b09998faf02076ce0f4bed5007fde71e704df41c92a6",
+      "prediction": "{\"verdict\":\"PASS\",\"selections\":[{\"rule_id\":\"m1.2\",\"justification\":\"Requested check.\"}],\"claims\":[{\"rule_id\":\"m1.2\",\"status\":\"PASS\",\"limit_um\":0.14,\"measured_values_um\":[],\"evidence_call_id\":\"drc\"}],\"refusal_reason\":null}",
+      "outcome": "accepted",
+      "verdict": "PASS",
+      "correct": true,
+      "explanation": "PASS for the requested rules.\nm1.2: PASS; rule limit 0.14 um. No violation was reported; no passing distance was measured.\nThis verdict covers the selected rules only and is not tape-out approval."
+    },
+    {
+      "case_id": "h009",
+      "gds_sha256": "d2103c549d99532ba1efc9a4559e937a8455bbcf0562bc81046ae4fe30cb6ef6",
+      "prediction": "{\"verdict\":\"FAIL\",\"selections\":[{\"rule_id\":\"m1.2\",\"justification\":\"Requested check.\"}],\"claims\":[{\"rule_id\":\"m1.2\",\"status\":\"FAIL\",\"limit_um\":0.14,\"measured_values_um\":[0.135],\"evidence_call_id\":\"drc\"}],\"refusal_reason\":null}",
+      "outcome": "accepted",
+      "verdict": "FAIL",
+      "correct": true,
+      "explanation": "FAIL for the requested rules.\nm1.2: FAIL; rule limit 0.14 um. The shapes are too close together. Measured violation distance(s): 0.135 um.\nThis verdict covers the selected rules only and is not tape-out approval."
+    },
+    {
+      "case_id": "h010",
+      "gds_sha256": "9c12c0895be084617744b09998faf02076ce0f4bed5007fde71e704df41c92a6",
+      "prediction": "{\"verdict\":\"PASS\",\"selections\":[{\"rule_id\":\"m1.2\",\"justification\":\"Requested check.\"}],\"claims\":[{\"rule_id\":\"m1.2\",\"status\":\"PASS\",\"limit_um\":0.14,\"measured_values_um\":[],\"evidence_call_id\":\"drc\"}],\"refusal_reason\":null}",
+      "outcome": "accepted",
+      "verdict": "PASS",
+      "correct": true,
+      "explanation": "PASS for the requested rules.\nm1.2: PASS; rule limit 0.14 um. No violation was reported; no passing distance was measured.\nThis verdict covers the selected rules only and is not tape-out approval."
+    },
+    {
+      "case_id": "h011",
+      "gds_sha256": "d2103c549d99532ba1efc9a4559e937a8455bbcf0562bc81046ae4fe30cb6ef6",
+      "prediction": "{\"verdict\":\"FAIL\",\"selections\":[{\"rule_id\":\"m1.2\",\"justification\":\"Requested check.\"}],\"claims\":[{\"rule_id\":\"m1.2\",\"status\":\"FAIL\",\"limit_um\":0.14,\"measured_values_um\":[0.135],\"evidence_call_id\":\"drc\"}],\"refusal_reason\":null}",
+      "outcome": "accepted",
+      "verdict": "FAIL",
+      "correct": true,
+      "explanation": "FAIL for the requested rules.\nm1.2: FAIL; rule limit 0.14 um. The shapes are too close together. Measured violation distance(s): 0.135 um.\nThis verdict covers the selected rules only and is not tape-out approval."
+    },
+    {
+      "case_id": "h012",
+      "gds_sha256": "9c12c0895be084617744b09998faf02076ce0f4bed5007fde71e704df41c92a6",
+      "prediction": "{\"verdict\":\"PASS\",\"selections\":[{\"rule_id\":\"m1.2\",\"justification\":\"Requested check.\"}],\"claims\":[{\"rule_id\":\"m1.2\",\"status\":\"PASS\",\"limit_um\":0.14,\"measured_values_um\":[],\"evidence_call_id\":\"drc\"}],\"refusal_reason\":null}",
+      "outcome": "accepted",
+      "verdict": "PASS",
+      "correct": true,
+      "explanation": "PASS for the requested rules.\nm1.2: PASS; rule limit 0.14 um. No violation was reported; no passing distance was measured.\nThis verdict covers the selected rules only and is not tape-out approval."
+    },
+    {
+      "case_id": "h013",
+      "gds_sha256": "cebe2a6d8daafd75ce92a8851d4e3b332976940ad34db85fc4ca6e8fc6f09265",
+      "prediction": "{\"verdict\":\"FAIL\",\"selections\":[{\"rule_id\":\"m1.1\",\"justification\":\"Requested check.\"},{\"rule_id\":\"m1.2\",\"justification\":\"Requested check.\"}],\"claims\":[{\"rule_id\":\"m1.1\",\"status\":\"FAIL\",\"limit_um\":0.14,\"measured_values_um\":[0.135],\"evidence_call_id\":\"drc\"},{\"rule_id\":\"m1.2\",\"status\":\"FAIL\",\"limit_um\":0.14,\"measured_values_um\":[0.135],\"evidence_call_id\":\"drc\"}],\"refusal_reason\":null}",
+      "outcome": "accepted",
+      "verdict": "FAIL",
+      "correct": true,
+      "explanation": "FAIL for the requested rules.\nm1.1: FAIL; rule limit 0.14 um. The metal is narrower than the allowed minimum. Measured violation distance(s): 0.135 um.\nm1.2: FAIL; rule limit 0.14 um. The shapes are too close together. Measured violation distance(s): 0.135 um.\nThis verdict covers the selected rules only and is not tape-out approval."
+    },
+    {
+      "case_id": "h014",
+      "gds_sha256": "6c74710b86f467f6754f500d503c39a452f25ca67b19c3573dc5eef5fedc05e9",
+      "prediction": "{\"verdict\":\"FAIL\",\"selections\":[{\"rule_id\":\"m1.1\",\"justification\":\"Requested check.\"},{\"rule_id\":\"m1.2\",\"justification\":\"Requested check.\"}],\"claims\":[{\"rule_id\":\"m1.1\",\"status\":\"FAIL\",\"limit_um\":0.14,\"measured_values_um\":[0.135],\"evidence_call_id\":\"drc\"},{\"rule_id\":\"m1.2\",\"status\":\"PASS\",\"limit_um\":0.14,\"measured_values_um\":[],\"evidence_call_id\":\"drc\"}],\"refusal_reason\":null}",
+      "outcome": "accepted",
+      "verdict": "FAIL",
+      "correct": true,
+      "explanation": "FAIL for the requested rules.\nm1.1: FAIL; rule limit 0.14 um. The metal is narrower than the allowed minimum. Measured violation distance(s): 0.135 um.\nm1.2: PASS; rule limit 0.14 um. No violation was reported; no passing distance was measured.\nThis verdict covers the selected rules only and is not tape-out approval."
+    },
+    {
+      "case_id": "h015",
+      "gds_sha256": "bcfd82856048ec9ba50c8defe1fda1cdc57cc9ebd5993ca4a9b73189ac602478",
+      "prediction": "{\"verdict\":\"FAIL\",\"selections\":[{\"rule_id\":\"m1.1\",\"justification\":\"Requested check.\"},{\"rule_id\":\"m1.2\",\"justification\":\"Requested check.\"}],\"claims\":[{\"rule_id\":\"m1.1\",\"status\":\"PASS\",\"limit_um\":0.14,\"measured_values_um\":[],\"evidence_call_id\":\"drc\"},{\"rule_id\":\"m1.2\",\"status\":\"FAIL\",\"limit_um\":0.14,\"measured_values_um\":[0.135],\"evidence_call_id\":\"drc\"}],\"refusal_reason\":null}",
+      "outcome": "accepted",
+      "verdict": "FAIL",
+      "correct": true,
+      "explanation": "FAIL for the requested rules.\nm1.1: PASS; rule limit 0.14 um. No violation was reported; no passing distance was measured.\nm1.2: FAIL; rule limit 0.14 um. The shapes are too close together. Measured violation distance(s): 0.135 um.\nThis verdict covers the selected rules only and is not tape-out approval."
+    },
+    {
+      "case_id": "h016",
+      "gds_sha256": "f98686d3e6de571c3043809e121623d53688d3c744a6fe66775644198e43e663",
+      "prediction": "{\"verdict\":\"PASS\",\"selections\":[{\"rule_id\":\"m1.1\",\"justification\":\"Requested check.\"},{\"rule_id\":\"m1.2\",\"justification\":\"Requested check.\"}],\"claims\":[{\"rule_id\":\"m1.1\",\"status\":\"PASS\",\"limit_um\":0.14,\"measured_values_um\":[],\"evidence_call_id\":\"drc\"},{\"rule_id\":\"m1.2\",\"status\":\"PASS\",\"limit_um\":0.14,\"measured_values_um\":[],\"evidence_call_id\":\"drc\"}],\"refusal_reason\":null}",
+      "outcome": "accepted",
+      "verdict": "PASS",
+      "correct": true,
+      "explanation": "PASS for the requested rules.\nm1.1: PASS; rule limit 0.14 um. No violation was reported; no passing distance was measured.\nm1.2: PASS; rule limit 0.14 um. No violation was reported; no passing distance was measured.\nThis verdict covers the selected rules only and is not tape-out approval."
+    },
+    {
+      "case_id": "h017",
+      "gds_sha256": "6c74710b86f467f6754f500d503c39a452f25ca67b19c3573dc5eef5fedc05e9",
+      "prediction": "{\"verdict\":\"FAIL\",\"selections\":[{\"rule_id\":\"m1.1\",\"justification\":\"Requested check.\"},{\"rule_id\":\"m1.2\",\"justification\":\"Requested check.\"}],\"claims\":[{\"rule_id\":\"m1.1\",\"status\":\"FAIL\",\"limit_um\":0.14,\"measured_values_um\":[0.135],\"evidence_call_id\":\"drc\"},{\"rule_id\":\"m1.2\",\"status\":\"PASS\",\"limit_um\":0.14,\"measured_values_um\":[],\"evidence_call_id\":\"drc\"}],\"refusal_reason\":null}",
+      "outcome": "accepted",
+      "verdict": "FAIL",
+      "correct": true,
+      "explanation": "FAIL for the requested rules.\nm1.1: FAIL; rule limit 0.14 um. The metal is narrower than the allowed minimum. Measured violation distance(s): 0.135 um.\nm1.2: PASS; rule limit 0.14 um. No violation was reported; no passing distance was measured.\nThis verdict covers the selected rules only and is not tape-out approval."
+    },
+    {
+      "case_id": "h018",
+      "gds_sha256": "bcfd82856048ec9ba50c8defe1fda1cdc57cc9ebd5993ca4a9b73189ac602478",
+      "prediction": "{\"verdict\":\"FAIL\",\"selections\":[{\"rule_id\":\"m1.1\",\"justification\":\"Requested check.\"},{\"rule_id\":\"m1.2\",\"justification\":\"Requested check.\"}],\"claims\":[{\"rule_id\":\"m1.1\",\"status\":\"PASS\",\"limit_um\":0.14,\"measured_values_um\":[],\"evidence_call_id\":\"drc\"},{\"rule_id\":\"m1.2\",\"status\":\"FAIL\",\"limit_um\":0.14,\"measured_values_um\":[0.135],\"evidence_call_id\":\"drc\"}],\"refusal_reason\":null}",
+      "outcome": "accepted",
+      "verdict": "FAIL",
+      "correct": true,
+      "explanation": "FAIL for the requested rules.\nm1.1: PASS; rule limit 0.14 um. No violation was reported; no passing distance was measured.\nm1.2: FAIL; rule limit 0.14 um. The shapes are too close together. Measured violation distance(s): 0.135 um.\nThis verdict covers the selected rules only and is not tape-out approval."
+    },
+    {
+      "case_id": "h019",
+      "gds_sha256": "e9ef8ef9a18c3c6ece8ecc0b4aa4258a575bc1c81f4b1011376d3d4c1535d30b",
+      "prediction": "{\"verdict\":\"FAIL\",\"selections\":[{\"rule_id\":\"via.4a\",\"justification\":\"Requested check.\"},{\"rule_id\":\"via.5a\",\"justification\":\"Requested check.\"}],\"claims\":[{\"rule_id\":\"via.4a\",\"status\":\"FAIL\",\"limit_um\":0.055,\"measured_values_um\":[0.05],\"evidence_call_id\":\"drc\"},{\"rule_id\":\"via.5a\",\"status\":\"PASS\",\"limit_um\":0.085,\"measured_values_um\":[],\"evidence_call_id\":\"drc\"}],\"refusal_reason\":null}",
+      "outcome": "accepted",
+      "verdict": "FAIL",
+      "correct": true,
+      "explanation": "FAIL for the requested rules.\nvia.4a: FAIL; rule limit 0.055 um. The surrounding metal does not provide the required via enclosure. Measured violation distance(s): 0.05 um.\nvia.5a: PASS; rule limit 0.085 um. No violation was reported; no passing distance was measured.\nThis verdict covers the selected rules only and is not tape-out approval."
+    },
+    {
+      "case_id": "h020",
+      "gds_sha256": "d851902cc36a24c76cc6ace514e18438fb3b2ae6d27ae5209a57f0fdd8de427a",
+      "prediction": "{\"verdict\":\"FAIL\",\"selections\":[{\"rule_id\":\"via.4a\",\"justification\":\"Requested check.\"},{\"rule_id\":\"via.5a\",\"justification\":\"Requested check.\"}],\"claims\":[{\"rule_id\":\"via.4a\",\"status\":\"PASS\",\"limit_um\":0.055,\"measured_values_um\":[],\"evidence_call_id\":\"drc\"},{\"rule_id\":\"via.5a\",\"status\":\"FAIL\",\"limit_um\":0.085,\"measured_values_um\":[],\"evidence_call_id\":\"drc\"}],\"refusal_reason\":null}",
+      "outcome": "accepted",
+      "verdict": "FAIL",
+      "correct": true,
+      "explanation": "FAIL for the requested rules.\nvia.4a: PASS; rule limit 0.055 um. No violation was reported; no passing distance was measured.\nvia.5a: FAIL; rule limit 0.085 um. The pinned deck flagged adjacent via edges with insufficient metal enclosure. See the returned marker coordinates; no scalar measurement is available.\nThis verdict covers the selected rules only and is not tape-out approval."
+    },
+    {
+      "case_id": "h021",
+      "gds_sha256": "11971240961e028b158f796eb23f8a3091e99afe46a898f77a1c554857c82019",
+      "prediction": "{\"verdict\":\"FAIL\",\"selections\":[{\"rule_id\":\"via.4a\",\"justification\":\"Requested check.\"},{\"rule_id\":\"via.5a\",\"justification\":\"Requested check.\"}],\"claims\":[{\"rule_id\":\"via.4a\",\"status\":\"FAIL\",\"limit_um\":0.055,\"measured_values_um\":[0.05],\"evidence_call_id\":\"drc\"},{\"rule_id\":\"via.5a\",\"status\":\"PASS\",\"limit_um\":0.085,\"measured_values_um\":[],\"evidence_call_id\":\"drc\"}],\"refusal_reason\":null}",
+      "outcome": "accepted",
+      "verdict": "FAIL",
+      "correct": true,
+      "explanation": "FAIL for the requested rules.\nvia.4a: FAIL; rule limit 0.055 um. The surrounding metal does not provide the required via enclosure. Measured violation distance(s): 0.05 um.\nvia.5a: PASS; rule limit 0.085 um. No violation was reported; no passing distance was measured.\nThis verdict covers the selected rules only and is not tape-out approval."
+    },
+    {
+      "case_id": "h022",
+      "gds_sha256": "e9ef8ef9a18c3c6ece8ecc0b4aa4258a575bc1c81f4b1011376d3d4c1535d30b",
+      "prediction": "{\"verdict\":\"FAIL\",\"selections\":[{\"rule_id\":\"via.4a\",\"justification\":\"Requested check.\"},{\"rule_id\":\"via.5a\",\"justification\":\"Requested check.\"}],\"claims\":[{\"rule_id\":\"via.4a\",\"status\":\"FAIL\",\"limit_um\":0.055,\"measured_values_um\":[0.05],\"evidence_call_id\":\"drc\"},{\"rule_id\":\"via.5a\",\"status\":\"PASS\",\"limit_um\":0.085,\"measured_values_um\":[],\"evidence_call_id\":\"drc\"}],\"refusal_reason\":null}",
+      "outcome": "accepted",
+      "verdict": "FAIL",
+      "correct": true,
+      "explanation": "FAIL for the requested rules.\nvia.4a: FAIL; rule limit 0.055 um. The surrounding metal does not provide the required via enclosure. Measured violation distance(s): 0.05 um.\nvia.5a: PASS; rule limit 0.085 um. No violation was reported; no passing distance was measured.\nThis verdict covers the selected rules only and is not tape-out approval."
+    },
+    {
+      "case_id": "h023",
+      "gds_sha256": "d851902cc36a24c76cc6ace514e18438fb3b2ae6d27ae5209a57f0fdd8de427a",
+      "prediction": "{\"verdict\":\"FAIL\",\"selections\":[{\"rule_id\":\"via.4a\",\"justification\":\"Requested check.\"},{\"rule_id\":\"via.5a\",\"justification\":\"Requested check.\"}],\"claims\":[{\"rule_id\":\"via.4a\",\"status\":\"PASS\",\"limit_um\":0.055,\"measured_values_um\":[],\"evidence_call_id\":\"drc\"},{\"rule_id\":\"via.5a\",\"status\":\"FAIL\",\"limit_um\":0.085,\"measured_values_um\":[],\"evidence_call_id\":\"drc\"}],\"refusal_reason\":null}",
+      "outcome": "accepted",
+      "verdict": "FAIL",
+      "correct": true,
+      "explanation": "FAIL for the requested rules.\nvia.4a: PASS; rule limit 0.055 um. No violation was reported; no passing distance was measured.\nvia.5a: FAIL; rule limit 0.085 um. The pinned deck flagged adjacent via edges with insufficient metal enclosure. See the returned marker coordinates; no scalar measurement is available.\nThis verdict covers the selected rules only and is not tape-out approval."
+    },
+    {
+      "case_id": "h024",
+      "gds_sha256": "11971240961e028b158f796eb23f8a3091e99afe46a898f77a1c554857c82019",
+      "prediction": "{\"verdict\":\"FAIL\",\"selections\":[{\"rule_id\":\"via.4a\",\"justification\":\"Requested check.\"},{\"rule_id\":\"via.5a\",\"justification\":\"Requested check.\"}],\"claims\":[{\"rule_id\":\"via.4a\",\"status\":\"FAIL\",\"limit_um\":0.055,\"measured_values_um\":[0.05],\"evidence_call_id\":\"drc\"},{\"rule_id\":\"via.5a\",\"status\":\"PASS\",\"limit_um\":0.085,\"measured_values_um\":[],\"evidence_call_id\":\"drc\"}],\"refusal_reason\":null}",
+      "outcome": "accepted",
+      "verdict": "FAIL",
+      "correct": true,
+      "explanation": "FAIL for the requested rules.\nvia.4a: FAIL; rule limit 0.055 um. The surrounding metal does not provide the required via enclosure. Measured violation distance(s): 0.05 um.\nvia.5a: PASS; rule limit 0.085 um. No violation was reported; no passing distance was measured.\nThis verdict covers the selected rules only and is not tape-out approval."
+    }
+  ],
+  "training_losses": [
+    {
+      "epoch": 1,
+      "case_id": "b026",
+      "loss": 0.1260913908481598
+    },
+    {
+      "epoch": 1,
+      "case_id": "b024",
+      "loss": 0.32937005162239075
+    },
+    {
+      "epoch": 1,
+      "case_id": "b020",
+      "loss": 0.27440404891967773
+    },
+    {
+      "epoch": 1,
+      "case_id": "b012",
+      "loss": 0.22255408763885498
+    },
+    {
+      "epoch": 1,
+      "case_id": "b005",
+      "loss": 0.17428284883499146
+    },
+    {
+      "epoch": 1,
+      "case_id": "b046",
+      "loss": 0.07966198772192001
+    },
+    {
+      "epoch": 1,
+      "case_id": "b027",
+      "loss": 0.10740718245506287
+    },
+    {
+      "epoch": 1,
+      "case_id": "b010",
+      "loss": 0.08892465382814407
+    },
+    {
+      "epoch": 1,
+      "case_id": "b030",
+      "loss": 0.05460796505212784
+    },
+    {
+      "epoch": 1,
+      "case_id": "b017",
+      "loss": 0.05899219959974289
+    },
+    {
+      "epoch": 1,
+      "case_id": "b032",
+      "loss": 0.023215483874082565
+    },
+    {
+      "epoch": 1,
+      "case_id": "b022",
+      "loss": 0.044648993760347366
+    },
+    {
+      "epoch": 1,
+      "case_id": "b013",
+      "loss": 0.029453475028276443
+    },
+    {
+      "epoch": 1,
+      "case_id": "b004",
+      "loss": 0.024003632366657257
+    },
+    {
+      "epoch": 1,
+      "case_id": "b040",
+      "loss": 0.03391478955745697
+    },
+    {
+      "epoch": 1,
+      "case_id": "b039",
+      "loss": 0.04808686673641205
+    },
+    {
+      "epoch": 1,
+      "case_id": "b011",
+      "loss": 0.018670450896024704
+    },
+    {
+      "epoch": 1,
+      "case_id": "b025",
+      "loss": 0.021201012656092644
+    },
+    {
+      "epoch": 1,
+      "case_id": "b036",
+      "loss": 0.020786695182323456
+    },
+    {
+      "epoch": 1,
+      "case_id": "b001",
+      "loss": 0.007789324969053268
+    },
+    {
+      "epoch": 1,
+      "case_id": "b044",
+      "loss": 0.009983954951167107
+    },
+    {
+      "epoch": 1,
+      "case_id": "b019",
+      "loss": 0.006797533482313156
+    },
+    {
+      "epoch": 1,
+      "case_id": "b034",
+      "loss": 0.013325445353984833
+    },
+    {
+      "epoch": 1,
+      "case_id": "b049",
+      "loss": 0.013117867521941662
+    },
+    {
+      "epoch": 1,
+      "case_id": "b042",
+      "loss": 0.006628666538745165
+    },
+    {
+      "epoch": 1,
+      "case_id": "b031",
+      "loss": 0.01175528485327959
+    },
+    {
+      "epoch": 1,
+      "case_id": "b029",
+      "loss": 0.009423620067536831
+    },
+    {
+      "epoch": 1,
+      "case_id": "b021",
+      "loss": 0.009510783478617668
+    },
+    {
+      "epoch": 1,
+      "case_id": "b023",
+      "loss": 0.009399304166436195
+    },
+    {
+      "epoch": 1,
+      "case_id": "b043",
+      "loss": 0.007389736361801624
+    },
+    {
+      "epoch": 1,
+      "case_id": "b047",
+      "loss": 0.006050151772797108
+    },
+    {
+      "epoch": 1,
+      "case_id": "b037",
+      "loss": 0.005665178410708904
+    },
+    {
+      "epoch": 1,
+      "case_id": "b033",
+      "loss": 0.011423961259424686
+    },
+    {
+      "epoch": 1,
+      "case_id": "b045",
+      "loss": 0.003381458343937993
+    },
+    {
+      "epoch": 1,
+      "case_id": "b014",
+      "loss": 0.008727503940463066
+    },
+    {
+      "epoch": 1,
+      "case_id": "b050",
+      "loss": 0.004200021270662546
+    },
+    {
+      "epoch": 1,
+      "case_id": "b048",
+      "loss": 0.003092155558988452
+    },
+    {
+      "epoch": 1,
+      "case_id": "b003",
+      "loss": 0.003344679484143853
+    },
+    {
+      "epoch": 1,
+      "case_id": "b028",
+      "loss": 0.002154516987502575
+    },
+    {
+      "epoch": 1,
+      "case_id": "b038",
+      "loss": 0.0017506541917100549
+    },
+    {
+      "epoch": 1,
+      "case_id": "b006",
+      "loss": 0.002297851722687483
+    },
+    {
+      "epoch": 1,
+      "case_id": "b035",
+      "loss": 0.015056363306939602
+    },
+    {
+      "epoch": 1,
+      "case_id": "b007",
+      "loss": 0.0018328136065974832
+    },
+    {
+      "epoch": 1,
+      "case_id": "b009",
+      "loss": 0.0019536518957465887
+    },
+    {
+      "epoch": 1,
+      "case_id": "b015",
+      "loss": 0.0017109957989305258
+    },
+    {
+      "epoch": 1,
+      "case_id": "b016",
+      "loss": 0.001699378713965416
+    },
+    {
+      "epoch": 1,
+      "case_id": "b018",
+      "loss": 0.001640891656279564
+    },
+    {
+      "epoch": 1,
+      "case_id": "b002",
+      "loss": 0.0015295943012461066
+    },
+    {
+      "epoch": 1,
+      "case_id": "b008",
+      "loss": 0.0014180485159158707
+    },
+    {
+      "epoch": 1,
+      "case_id": "b041",
+      "loss": 0.002991975750774145
+    },
+    {
+      "epoch": 2,
+      "case_id": "b043",
+      "loss": 0.004155698232352734
+    },
+    {
+      "epoch": 2,
+      "case_id": "b042",
+      "loss": 0.0011009771842509508
+    },
+    {
+      "epoch": 2,
+      "case_id": "b014",
+      "loss": 0.0012160363839939237
+    },
+    {
+      "epoch": 2,
+      "case_id": "b010",
+      "loss": 0.0011059001553803682
+    },
+    {
+      "epoch": 2,
+      "case_id": "b020",
+      "loss": 0.0010452434653416276
+    },
+    {
+      "epoch": 2,
+      "case_id": "b030",
+      "loss": 0.004817630164325237
+    },
+    {
+      "epoch": 2,
+      "case_id": "b002",
+      "loss": 0.0010560083901509643
+    },
+    {
+      "epoch": 2,
+      "case_id": "b001",
+      "loss": 0.0009548930102027953
+    },
+    {
+      "epoch": 2,
+      "case_id": "b016",
+      "loss": 0.0009508472867310047
+    },
+    {
+      "epoch": 2,
+      "case_id": "b004",
+      "loss": 0.0008820348884910345
+    },
+    {
+      "epoch": 2,
+      "case_id": "b029",
+      "loss": 0.0010543119860813022
+    },
+    {
+      "epoch": 2,
+      "case_id": "b011",
+      "loss": 0.0009154502185992897
+    },
+    {
+      "epoch": 2,
+      "case_id": "b039",
+      "loss": 0.0007287433836609125
+    },
+    {
+      "epoch": 2,
+      "case_id": "b023",
+      "loss": 0.0007681346032768488
+    },
+    {
+      "epoch": 2,
+      "case_id": "b017",
+      "loss": 0.0007928856648504734
+    },
+    {
+      "epoch": 2,
+      "case_id": "b046",
+      "loss": 0.0011269724927842617
+    },
+    {
+      "epoch": 2,
+      "case_id": "b049",
+      "loss": 0.0006687401328235865
+    },
+    {
+      "epoch": 2,
+      "case_id": "b018",
+      "loss": 0.0008041961118578911
+    },
+    {
+      "epoch": 2,
+      "case_id": "b026",
+      "loss": 0.0010470562847331166
+    },
+    {
+      "epoch": 2,
+      "case_id": "b038",
+      "loss": 0.0010498907649889588
+    },
+    {
+      "epoch": 2,
+      "case_id": "b031",
+      "loss": 0.0009800514671951532
+    },
+    {
+      "epoch": 2,
+      "case_id": "b022",
+      "loss": 0.0007070318097248673
+    },
+    {
+      "epoch": 2,
+      "case_id": "b033",
+      "loss": 0.0009596734889782965
+    },
+    {
+      "epoch": 2,
+      "case_id": "b032",
+      "loss": 0.002479477087035775
+    },
+    {
+      "epoch": 2,
+      "case_id": "b028",
+      "loss": 0.0008185568149201572
+    },
+    {
+      "epoch": 2,
+      "case_id": "b050",
+      "loss": 0.0006551939295604825
+    },
+    {
+      "epoch": 2,
+      "case_id": "b012",
+      "loss": 0.0006460238364525139
+    },
+    {
+      "epoch": 2,
+      "case_id": "b027",
+      "loss": 0.0008851797902025282
+    },
+    {
+      "epoch": 2,
+      "case_id": "b021",
+      "loss": 0.0005581786972470582
+    },
+    {
+      "epoch": 2,
+      "case_id": "b034",
+      "loss": 0.0006077323341742158
+    },
+    {
+      "epoch": 2,
+      "case_id": "b009",
+      "loss": 0.0005919892573729157
+    },
+    {
+      "epoch": 2,
+      "case_id": "b048",
+      "loss": 0.0004602889239322394
+    },
+    {
+      "epoch": 2,
+      "case_id": "b007",
+      "loss": 0.0005052838823758066
+    },
+    {
+      "epoch": 2,
+      "case_id": "b044",
+      "loss": 0.0004405985528137535
+    },
+    {
+      "epoch": 2,
+      "case_id": "b047",
+      "loss": 0.0004752828099299222
+    },
+    {
+      "epoch": 2,
+      "case_id": "b045",
+      "loss": 0.0004407144442666322
+    },
+    {
+      "epoch": 2,
+      "case_id": "b015",
+      "loss": 0.0004851902776863426
+    },
+    {
+      "epoch": 2,
+      "case_id": "b003",
+      "loss": 0.0005392538150772452
+    },
+    {
+      "epoch": 2,
+      "case_id": "b005",
+      "loss": 0.0004953942843712866
+    },
+    {
+      "epoch": 2,
+      "case_id": "b013",
+      "loss": 0.00046160604688338935
+    },
+    {
+      "epoch": 2,
+      "case_id": "b037",
+      "loss": 0.000629355083219707
+    },
+    {
+      "epoch": 2,
+      "case_id": "b024",
+      "loss": 0.00045875131036154926
+    },
+    {
+      "epoch": 2,
+      "case_id": "b040",
+      "loss": 0.0003630783758126199
+    },
+    {
+      "epoch": 2,
+      "case_id": "b041",
+      "loss": 0.0006966694490984082
+    },
+    {
+      "epoch": 2,
+      "case_id": "b019",
+      "loss": 0.0004163459234405309
+    },
+    {
+      "epoch": 2,
+      "case_id": "b036",
+      "loss": 0.0007507689297199249
+    },
+    {
+      "epoch": 2,
+      "case_id": "b006",
+      "loss": 0.00043422981980256736
+    },
+    {
+      "epoch": 2,
+      "case_id": "b025",
+      "loss": 0.000493475585244596
+    },
+    {
+      "epoch": 2,
+      "case_id": "b008",
+      "loss": 0.00043741968693211675
+    },
+    {
+      "epoch": 2,
+      "case_id": "b035",
+      "loss": 0.00040433224057778716
+    },
+    {
+      "epoch": 3,
+      "case_id": "b023",
+      "loss": 0.00038609543116763234
+    },
+    {
+      "epoch": 3,
+      "case_id": "b019",
+      "loss": 0.00037007310311309993
+    },
+    {
+      "epoch": 3,
+      "case_id": "b011",
+      "loss": 0.0003928908263333142
+    },
+    {
+      "epoch": 3,
+      "case_id": "b015",
+      "loss": 0.00037812694790773094
+    },
+    {
+      "epoch": 3,
+      "case_id": "b018",
+      "loss": 0.00039013236528262496
+    },
+    {
+      "epoch": 3,
+      "case_id": "b020",
+      "loss": 0.0003770211769733578
+    },
+    {
+      "epoch": 3,
+      "case_id": "b007",
+      "loss": 0.0003565716033335775
+    },
+    {
+      "epoch": 3,
+      "case_id": "b031",
+      "loss": 0.0005110327620059252
+    },
+    {
+      "epoch": 3,
+      "case_id": "b024",
+      "loss": 0.0003741081163752824
+    },
+    {
+      "epoch": 3,
+      "case_id": "b001",
+      "loss": 0.00034720631083473563
+    },
+    {
+      "epoch": 3,
+      "case_id": "b027",
+      "loss": 0.00033819550299085677
+    },
+    {
+      "epoch": 3,
+      "case_id": "b022",
+      "loss": 0.00036150834057480097
+    },
+    {
+      "epoch": 3,
+      "case_id": "b038",
+      "loss": 0.0002960143028758466
+    },
+    {
+      "epoch": 3,
+      "case_id": "b041",
+      "loss": 0.000507946650031954
+    },
+    {
+      "epoch": 3,
+      "case_id": "b040",
+      "loss": 0.0002859706000890583
+    },
+    {
+      "epoch": 3,
+      "case_id": "b033",
+      "loss": 0.00034301987034268677
+    },
+    {
+      "epoch": 3,
+      "case_id": "b013",
+      "loss": 0.00030431151390075684
+    },
+    {
+      "epoch": 3,
+      "case_id": "b044",
+      "loss": 0.00028675521025434136
+    },
+    {
+      "epoch": 3,
+      "case_id": "b048",
+      "loss": 0.00028853301773779094
+    },
+    {
+      "epoch": 3,
+      "case_id": "b006",
+      "loss": 0.00033011892810463905
+    },
+    {
+      "epoch": 3,
+      "case_id": "b047",
+      "loss": 0.0002806025731842965
+    },
+    {
+      "epoch": 3,
+      "case_id": "b029",
+      "loss": 0.00033129745861515403
+    },
+    {
+      "epoch": 3,
+      "case_id": "b004",
+      "loss": 0.0002835986961144954
+    },
+    {
+      "epoch": 3,
+      "case_id": "b002",
+      "loss": 0.0003177001199219376
+    },
+    {
+      "epoch": 3,
+      "case_id": "b025",
+      "loss": 0.00037685545976273715
+    },
+    {
+      "epoch": 3,
+      "case_id": "b003",
+      "loss": 0.00031527201645076275
+    },
+    {
+      "epoch": 3,
+      "case_id": "b049",
+      "loss": 0.000258086045505479
+    },
+    {
+      "epoch": 3,
+      "case_id": "b034",
+      "loss": 0.0004138044605497271
+    },
+    {
+      "epoch": 3,
+      "case_id": "b005",
+      "loss": 0.0003078931476920843
+    },
+    {
+      "epoch": 3,
+      "case_id": "b008",
+      "loss": 0.0003094725252594799
+    },
+    {
+      "epoch": 3,
+      "case_id": "b012",
+      "loss": 0.0002958096447400749
+    },
+    {
+      "epoch": 3,
+      "case_id": "b043",
+      "loss": 0.0002506589225959033
+    },
+    {
+      "epoch": 3,
+      "case_id": "b028",
+      "loss": 0.000458581285784021
+    },
+    {
+      "epoch": 3,
+      "case_id": "b039",
+      "loss": 0.0002428419393254444
+    },
+    {
+      "epoch": 3,
+      "case_id": "b035",
+      "loss": 0.00026077477377839386
+    },
+    {
+      "epoch": 3,
+      "case_id": "b036",
+      "loss": 0.0005104198353365064
+    },
+    {
+      "epoch": 3,
+      "case_id": "b016",
+      "loss": 0.00027492144727148116
+    },
+    {
+      "epoch": 3,
+      "case_id": "b009",
+      "loss": 0.0002878605737350881
+    },
+    {
+      "epoch": 3,
+      "case_id": "b017",
+      "loss": 0.00025713694049045444
+    },
+    {
+      "epoch": 3,
+      "case_id": "b010",
+      "loss": 0.00025358679704368114
+    },
+    {
+      "epoch": 3,
+      "case_id": "b030",
+      "loss": 0.0008204292389564216
+    },
+    {
+      "epoch": 3,
+      "case_id": "b045",
+      "loss": 0.00022264661674853414
+    },
+    {
+      "epoch": 3,
+      "case_id": "b026",
+      "loss": 0.00038898957427591085
+    },
+    {
+      "epoch": 3,
+      "case_id": "b032",
+      "loss": 0.00026870769215747714
+    },
+    {
+      "epoch": 3,
+      "case_id": "b042",
+      "loss": 0.0002287938114022836
+    },
+    {
+      "epoch": 3,
+      "case_id": "b050",
+      "loss": 0.00021601564367301762
+    },
+    {
+      "epoch": 3,
+      "case_id": "b021",
+      "loss": 0.0002458578674122691
+    },
+    {
+      "epoch": 3,
+      "case_id": "b046",
+      "loss": 0.0002158621937269345
+    },
+    {
+      "epoch": 3,
+      "case_id": "b037",
+      "loss": 0.00034117730683647096
+    },
+    {
+      "epoch": 3,
+      "case_id": "b014",
+      "loss": 0.0002564688038546592
+    },
+    {
+      "epoch": 4,
+      "case_id": "b049",
+      "loss": 0.00020808170665986836
+    },
+    {
+      "epoch": 4,
+      "case_id": "b029",
+      "loss": 0.0002503790601622313
+    },
+    {
+      "epoch": 4,
+      "case_id": "b006",
+      "loss": 0.0002555458340793848
+    },
+    {
+      "epoch": 4,
+      "case_id": "b014",
+      "loss": 0.0002544474264141172
+    },
+    {
+      "epoch": 4,
+      "case_id": "b038",
+      "loss": 0.00020622933516278863
+    },
+    {
+      "epoch": 4,
+      "case_id": "b025",
+      "loss": 0.0002948848414234817
+    },
+    {
+      "epoch": 4,
+      "case_id": "b023",
+      "loss": 0.00023661981686018407
+    },
+    {
+      "epoch": 4,
+      "case_id": "b042",
+      "loss": 0.00020459022198338062
+    },
+    {
+      "epoch": 4,
+      "case_id": "b028",
+      "loss": 0.0003587798564694822
+    },
+    {
+      "epoch": 4,
+      "case_id": "b018",
+      "loss": 0.00024321810633409768
+    },
+    {
+      "epoch": 4,
+      "case_id": "b015",
+      "loss": 0.00022986783005762845
+    },
+    {
+      "epoch": 4,
+      "case_id": "b009",
+      "loss": 0.00024796774960123
+    },
+    {
+      "epoch": 4,
+      "case_id": "b022",
+      "loss": 0.00024067748745437711
+    },
+    {
+      "epoch": 4,
+      "case_id": "b035",
+      "loss": 0.00020251756359357387
+    },
+    {
+      "epoch": 4,
+      "case_id": "b046",
+      "loss": 0.00018977219588123262
+    },
+    {
+      "epoch": 4,
+      "case_id": "b005",
+      "loss": 0.00023186007456388324
+    },
+    {
+      "epoch": 4,
+      "case_id": "b032",
+      "loss": 0.0002230977697763592
+    },
+    {
+      "epoch": 4,
+      "case_id": "b031",
+      "loss": 0.00027699393103830516
+    },
+    {
+      "epoch": 4,
+      "case_id": "b040",
+      "loss": 0.0001844607904786244
+    },
+    {
+      "epoch": 4,
+      "case_id": "b003",
+      "loss": 0.00023149405024014413
+    },
+    {
+      "epoch": 4,
+      "case_id": "b019",
+      "loss": 0.0002123360027326271
+    },
+    {
+      "epoch": 4,
+      "case_id": "b036",
+      "loss": 0.0002549274358898401
+    },
+    {
+      "epoch": 4,
+      "case_id": "b002",
+      "loss": 0.0002283777139382437
+    },
+    {
+      "epoch": 4,
+      "case_id": "b008",
+      "loss": 0.000226124917389825
+    },
+    {
+      "epoch": 4,
+      "case_id": "b037",
+      "loss": 0.0002627247595228255
+    },
+    {
+      "epoch": 4,
+      "case_id": "b026",
+      "loss": 0.00025821966119110584
+    },
+    {
+      "epoch": 4,
+      "case_id": "b027",
+      "loss": 0.00018524857296142727
+    },
+    {
+      "epoch": 4,
+      "case_id": "b044",
+      "loss": 0.00017830698925536126
+    },
+    {
+      "epoch": 4,
+      "case_id": "b004",
+      "loss": 0.0001956164778675884
+    },
+    {
+      "epoch": 4,
+      "case_id": "b039",
+      "loss": 0.00017064725398086011
+    },
+    {
+      "epoch": 4,
+      "case_id": "b016",
+      "loss": 0.00020287820370867848
+    },
+    {
+      "epoch": 4,
+      "case_id": "b021",
+      "loss": 0.00019244497525505722
+    },
+    {
+      "epoch": 4,
+      "case_id": "b048",
+      "loss": 0.00017426606791559607
+    },
+    {
+      "epoch": 4,
+      "case_id": "b034",
+      "loss": 0.00028757541440427303
+    },
+    {
+      "epoch": 4,
+      "case_id": "b050",
+      "loss": 0.00017014582408592105
+    },
+    {
+      "epoch": 4,
+      "case_id": "b024",
+      "loss": 0.00019717497343663126
+    },
+    {
+      "epoch": 4,
+      "case_id": "b010",
+      "loss": 0.00017904014384839684
+    },
+    {
+      "epoch": 4,
+      "case_id": "b013",
+      "loss": 0.0001853043941082433
+    },
+    {
+      "epoch": 4,
+      "case_id": "b043",
+      "loss": 0.00016370760567951947
+    },
+    {
+      "epoch": 4,
+      "case_id": "b020",
+      "loss": 0.0001921384100569412
+    },
+    {
+      "epoch": 4,
+      "case_id": "b041",
+      "loss": 0.00025952610303647816
+    },
+    {
+      "epoch": 4,
+      "case_id": "b007",
+      "loss": 0.00017984780424740165
+    },
+    {
+      "epoch": 4,
+      "case_id": "b045",
+      "loss": 0.00015855829406064004
+    },
+    {
+      "epoch": 4,
+      "case_id": "b012",
+      "loss": 0.00019457314920146018
+    },
+    {
+      "epoch": 4,
+      "case_id": "b033",
+      "loss": 0.00017889702576212585
+    },
+    {
+      "epoch": 4,
+      "case_id": "b017",
+      "loss": 0.00017743927310220897
+    },
+    {
+      "epoch": 4,
+      "case_id": "b047",
+      "loss": 0.00015894458920229226
+    },
+    {
+      "epoch": 4,
+      "case_id": "b001",
+      "loss": 0.0001714183745207265
+    },
+    {
+      "epoch": 4,
+      "case_id": "b030",
+      "loss": 0.00024917873088270426
+    },
+    {
+      "epoch": 4,
+      "case_id": "b011",
+      "loss": 0.00018158867897000164
+    },
+    {
+      "epoch": 5,
+      "case_id": "b027",
+      "loss": 0.00015982842887751758
+    },
+    {
+      "epoch": 5,
+      "case_id": "b031",
+      "loss": 0.00022303432342596352
+    },
+    {
+      "epoch": 5,
+      "case_id": "b024",
+      "loss": 0.00018050459038931876
+    },
+    {
+      "epoch": 5,
+      "case_id": "b019",
+      "loss": 0.00016734824748709798
+    },
+    {
+      "epoch": 5,
+      "case_id": "b040",
+      "loss": 0.0001502594241173938
+    },
+    {
+      "epoch": 5,
+      "case_id": "b026",
+      "loss": 0.000210467740544118
+    },
+    {
+      "epoch": 5,
+      "case_id": "b033",
+      "loss": 0.00017235787527170032
+    },
+    {
+      "epoch": 5,
+      "case_id": "b010",
+      "loss": 0.00016133153985720128
+    },
+    {
+      "epoch": 5,
+      "case_id": "b006",
+      "loss": 0.00017544184811413288
+    },
+    {
+      "epoch": 5,
+      "case_id": "b014",
+      "loss": 0.00017700604803394526
+    },
+    {
+      "epoch": 5,
+      "case_id": "b012",
+      "loss": 0.00017082861450035125
+    },
+    {
+      "epoch": 5,
+      "case_id": "b030",
+      "loss": 0.00023315378348343074
+    },
+    {
+      "epoch": 5,
+      "case_id": "b049",
+      "loss": 0.0001370029931422323
+    },
+    {
+      "epoch": 5,
+      "case_id": "b021",
+      "loss": 0.00015626641106791794
+    },
+    {
+      "epoch": 5,
+      "case_id": "b013",
+      "loss": 0.00015377605450339615
+    },
+    {
+      "epoch": 5,
+      "case_id": "b020",
+      "loss": 0.00016592936299275607
+    },
+    {
+      "epoch": 5,
+      "case_id": "b025",
+      "loss": 0.00019380498270038515
+    },
+    {
+      "epoch": 5,
+      "case_id": "b023",
+      "loss": 0.00015141702897381037
+    },
+    {
+      "epoch": 5,
+      "case_id": "b032",
+      "loss": 0.00018071680096909404
+    },
+    {
+      "epoch": 5,
+      "case_id": "b018",
+      "loss": 0.000164404817041941
+    },
+    {
+      "epoch": 5,
+      "case_id": "b007",
+      "loss": 0.0001496882614446804
+    },
+    {
+      "epoch": 5,
+      "case_id": "b046",
+      "loss": 0.0001385356008540839
+    },
+    {
+      "epoch": 5,
+      "case_id": "b043",
+      "loss": 0.00013652685447596014
+    },
+    {
+      "epoch": 5,
+      "case_id": "b009",
+      "loss": 0.0001650612975936383
+    },
+    {
+      "epoch": 5,
+      "case_id": "b047",
+      "loss": 0.0001337047287961468
+    },
+    {
+      "epoch": 5,
+      "case_id": "b017",
+      "loss": 0.00014611001824960113
+    },
+    {
+      "epoch": 5,
+      "case_id": "b003",
+      "loss": 0.0001597101363586262
+    },
+    {
+      "epoch": 5,
+      "case_id": "b011",
+      "loss": 0.00015907907800283283
+    },
+    {
+      "epoch": 5,
+      "case_id": "b028",
+      "loss": 0.0002322122745681554
+    },
+    {
+      "epoch": 5,
+      "case_id": "b042",
+      "loss": 0.00013745368050877005
+    },
+    {
+      "epoch": 5,
+      "case_id": "b048",
+      "loss": 0.00013659022806677967
+    },
+    {
+      "epoch": 5,
+      "case_id": "b035",
+      "loss": 0.0001361876929877326
+    },
+    {
+      "epoch": 5,
+      "case_id": "b037",
+      "loss": 0.0001867243117885664
+    },
+    {
+      "epoch": 5,
+      "case_id": "b004",
+      "loss": 0.00013674984802491963
+    },
+    {
+      "epoch": 5,
+      "case_id": "b044",
+      "loss": 0.00013481805217452347
+    },
+    {
+      "epoch": 5,
+      "case_id": "b001",
+      "loss": 0.00013853634300176054
+    },
+    {
+      "epoch": 5,
+      "case_id": "b039",
+      "loss": 0.0001257450203411281
+    },
+    {
+      "epoch": 5,
+      "case_id": "b041",
+      "loss": 0.00019492996216285974
+    },
+    {
+      "epoch": 5,
+      "case_id": "b045",
+      "loss": 0.0001231807837029919
+    },
+    {
+      "epoch": 5,
+      "case_id": "b036",
+      "loss": 0.00016789432265795767
+    },
+    {
+      "epoch": 5,
+      "case_id": "b038",
+      "loss": 0.00012586404045578092
+    },
+    {
+      "epoch": 5,
+      "case_id": "b002",
+      "loss": 0.000148758219438605
+    },
+    {
+      "epoch": 5,
+      "case_id": "b022",
+      "loss": 0.00014775975432712585
+    },
+    {
+      "epoch": 5,
+      "case_id": "b005",
+      "loss": 0.00014650006778538227
+    },
+    {
+      "epoch": 5,
+      "case_id": "b015",
+      "loss": 0.00013272257638163865
+    },
+    {
+      "epoch": 5,
+      "case_id": "b016",
+      "loss": 0.00014289290993474424
+    },
+    {
+      "epoch": 5,
+      "case_id": "b008",
+      "loss": 0.00014596772962249815
+    },
+    {
+      "epoch": 5,
+      "case_id": "b050",
+      "loss": 0.0001225866435561329
+    },
+    {
+      "epoch": 5,
+      "case_id": "b034",
+      "loss": 0.00018756225472316146
+    },
+    {
+      "epoch": 5,
+      "case_id": "b029",
+      "loss": 0.0001388549862895161
+    },
+    {
+      "epoch": 6,
+      "case_id": "b033",
+      "loss": 0.0001353183906758204
+    },
+    {
+      "epoch": 6,
+      "case_id": "b011",
+      "loss": 0.00014010223094373941
+    },
+    {
+      "epoch": 6,
+      "case_id": "b017",
+      "loss": 0.00012500284356065094
+    },
+    {
+      "epoch": 6,
+      "case_id": "b019",
+      "loss": 0.00012806545419152826
+    },
+    {
+      "epoch": 6,
+      "case_id": "b031",
+      "loss": 0.00015965488273650408
+    },
+    {
+      "epoch": 6,
+      "case_id": "b010",
+      "loss": 0.00012296751083340496
+    },
+    {
+      "epoch": 6,
+      "case_id": "b020",
+      "loss": 0.0001331788516836241
+    },
+    {
+      "epoch": 6,
+      "case_id": "b040",
+      "loss": 0.00012006644828943536
+    },
+    {
+      "epoch": 6,
+      "case_id": "b042",
+      "loss": 0.00011987588368356228
+    },
+    {
+      "epoch": 6,
+      "case_id": "b049",
+      "loss": 0.00011492609337437898
+    },
+    {
+      "epoch": 6,
+      "case_id": "b015",
+      "loss": 0.00012263459211681038
+    },
+    {
+      "epoch": 6,
+      "case_id": "b027",
+      "loss": 0.00011857452773256227
+    },
+    {
+      "epoch": 6,
+      "case_id": "b044",
+      "loss": 0.00011694763816194609
+    },
+    {
+      "epoch": 6,
+      "case_id": "b023",
+      "loss": 0.00012096126738470048
+    },
+    {
+      "epoch": 6,
+      "case_id": "b036",
+      "loss": 0.0001509648864157498
+    },
+    {
+      "epoch": 6,
+      "case_id": "b039",
+      "loss": 0.00011097701644757763
+    },
+    {
+      "epoch": 6,
+      "case_id": "b032",
+      "loss": 0.00014328298857435584
+    },
+    {
+      "epoch": 6,
+      "case_id": "b021",
+      "loss": 0.00011847228597616777
+    },
+    {
+      "epoch": 6,
+      "case_id": "b026",
+      "loss": 0.00015813212667126209
+    },
+    {
+      "epoch": 6,
+      "case_id": "b002",
+      "loss": 0.00013133410539012402
+    },
+    {
+      "epoch": 6,
+      "case_id": "b045",
+      "loss": 0.00010742642916738987
+    },
+    {
+      "epoch": 6,
+      "case_id": "b034",
+      "loss": 0.00018790127069223672
+    },
+    {
+      "epoch": 6,
+      "case_id": "b024",
+      "loss": 0.00012624255032278597
+    },
+    {
+      "epoch": 6,
+      "case_id": "b037",
+      "loss": 0.00015605759108439088
+    },
+    {
+      "epoch": 6,
+      "case_id": "b014",
+      "loss": 0.00012731313472613692
+    },
+    {
+      "epoch": 6,
+      "case_id": "b006",
+      "loss": 0.00012616092863027006
+    },
+    {
+      "epoch": 6,
+      "case_id": "b008",
+      "loss": 0.00013088779815007
+    },
+    {
+      "epoch": 6,
+      "case_id": "b041",
+      "loss": 0.00015722338866908103
+    },
+    {
+      "epoch": 6,
+      "case_id": "b025",
+      "loss": 0.00014642599853686988
+    },
+    {
+      "epoch": 6,
+      "case_id": "b038",
+      "loss": 0.0001086466945707798
+    },
+    {
+      "epoch": 6,
+      "case_id": "b003",
+      "loss": 0.00012554785644169897
+    },
+    {
+      "epoch": 6,
+      "case_id": "b001",
+      "loss": 0.00011093050852650777
+    },
+    {
+      "epoch": 6,
+      "case_id": "b004",
+      "loss": 0.00011020083184121177
+    },
+    {
+      "epoch": 6,
+      "case_id": "b048",
+      "loss": 0.00010889849363593385
+    },
+    {
+      "epoch": 6,
+      "case_id": "b043",
+      "loss": 0.0001028376937028952
+    },
+    {
+      "epoch": 6,
+      "case_id": "b005",
+      "loss": 0.0001230909110745415
+    },
+    {
+      "epoch": 6,
+      "case_id": "b050",
+      "loss": 0.00010677848331397399
+    },
+    {
+      "epoch": 6,
+      "case_id": "b030",
+      "loss": 0.0001574685302330181
+    },
+    {
+      "epoch": 6,
+      "case_id": "b018",
+      "loss": 0.00011865357373608276
+    },
+    {
+      "epoch": 6,
+      "case_id": "b012",
+      "loss": 0.00011903568520210683
+    },
+    {
+      "epoch": 6,
+      "case_id": "b028",
+      "loss": 0.00017367395048495382
+    },
+    {
+      "epoch": 6,
+      "case_id": "b009",
+      "loss": 0.00012051351950503886
+    },
+    {
+      "epoch": 6,
+      "case_id": "b029",
+      "loss": 0.00011208314390387386
+    },
+    {
+      "epoch": 6,
+      "case_id": "b035",
+      "loss": 0.00010234824731014669
+    },
+    {
+      "epoch": 6,
+      "case_id": "b046",
+      "loss": 0.00010279940033797175
+    },
+    {
+      "epoch": 6,
+      "case_id": "b013",
+      "loss": 0.00010566121636657044
+    },
+    {
+      "epoch": 6,
+      "case_id": "b016",
+      "loss": 0.00011470929894130677
+    },
+    {
+      "epoch": 6,
+      "case_id": "b007",
+      "loss": 0.00010534015018492937
+    },
+    {
+      "epoch": 6,
+      "case_id": "b022",
+      "loss": 0.00011683518823701888
+    },
+    {
+      "epoch": 6,
+      "case_id": "b047",
+      "loss": 9.70527034951374e-05
+    },
+    {
+      "epoch": 7,
+      "case_id": "b010",
+      "loss": 0.00010318266868125647
+    },
+    {
+      "epoch": 7,
+      "case_id": "b043",
+      "loss": 9.696793858893216e-05
+    },
+    {
+      "epoch": 7,
+      "case_id": "b032",
+      "loss": 0.0001274184905923903
+    },
+    {
+      "epoch": 7,
+      "case_id": "b015",
+      "loss": 0.00010158221266465262
+    },
+    {
+      "epoch": 7,
+      "case_id": "b046",
+      "loss": 9.748236334417015e-05
+    },
+    {
+      "epoch": 7,
+      "case_id": "b041",
+      "loss": 0.0001327407662756741
+    },
+    {
+      "epoch": 7,
+      "case_id": "b001",
+      "loss": 9.791995398700237e-05
+    },
+    {
+      "epoch": 7,
+      "case_id": "b029",
+      "loss": 0.00010716888209572062
+    },
+    {
+      "epoch": 7,
+      "case_id": "b039",
+      "loss": 9.28986119106412e-05
+    },
+    {
+      "epoch": 7,
+      "case_id": "b025",
+      "loss": 0.00012578131281770766
+    },
+    {
+      "epoch": 7,
+      "case_id": "b036",
+      "loss": 0.00012158737081335858
+    },
+    {
+      "epoch": 7,
+      "case_id": "b013",
+      "loss": 0.00010082853259518743
+    },
+    {
+      "epoch": 7,
+      "case_id": "b018",
+      "loss": 0.00010822186595760286
+    },
+    {
+      "epoch": 7,
+      "case_id": "b027",
+      "loss": 9.470796067034826e-05
+    },
+    {
+      "epoch": 7,
+      "case_id": "b023",
+      "loss": 9.834019874688238e-05
+    },
+    {
+      "epoch": 7,
+      "case_id": "b028",
+      "loss": 0.00015901631559245288
+    },
+    {
+      "epoch": 7,
+      "case_id": "b040",
+      "loss": 9.640826465329155e-05
+    },
+    {
+      "epoch": 7,
+      "case_id": "b049",
+      "loss": 8.950096525950357e-05
+    },
+    {
+      "epoch": 7,
+      "case_id": "b007",
+      "loss": 9.66651423368603e-05
+    },
+    {
+      "epoch": 7,
+      "case_id": "b009",
+      "loss": 0.00011035996431019157
+    },
+    {
+      "epoch": 7,
+      "case_id": "b042",
+      "loss": 9.638630581321195e-05
+    },
+    {
+      "epoch": 7,
+      "case_id": "b017",
+      "loss": 9.628412954043597e-05
+    },
+    {
+      "epoch": 7,
+      "case_id": "b024",
+      "loss": 0.00010304005263606086
+    },
+    {
+      "epoch": 7,
+      "case_id": "b045",
+      "loss": 8.888386219041422e-05
+    },
+    {
+      "epoch": 7,
+      "case_id": "b022",
+      "loss": 0.00010509560524951667
+    },
+    {
+      "epoch": 7,
+      "case_id": "b014",
+      "loss": 0.00010422169725643471
+    },
+    {
+      "epoch": 7,
+      "case_id": "b003",
+      "loss": 0.00010708675108617172
+    },
+    {
+      "epoch": 7,
+      "case_id": "b030",
+      "loss": 0.00013132728054188192
+    },
+    {
+      "epoch": 7,
+      "case_id": "b002",
+      "loss": 0.00010360146552557126
+    },
+    {
+      "epoch": 7,
+      "case_id": "b020",
+      "loss": 9.94875663309358e-05
+    },
+    {
+      "epoch": 7,
+      "case_id": "b019",
+      "loss": 9.363584103994071e-05
+    },
+    {
+      "epoch": 7,
+      "case_id": "b035",
+      "loss": 8.94791737664491e-05
+    },
+    {
+      "epoch": 7,
+      "case_id": "b008",
+      "loss": 0.00010269139602314681
+    },
+    {
+      "epoch": 7,
+      "case_id": "b026",
+      "loss": 0.00012151057308074087
+    },
+    {
+      "epoch": 7,
+      "case_id": "b016",
+      "loss": 9.666533878771588e-05
+    },
+    {
+      "epoch": 7,
+      "case_id": "b037",
+      "loss": 0.000117719748232048
+    },
+    {
+      "epoch": 7,
+      "case_id": "b005",
+      "loss": 0.00010172907786909491
+    },
+    {
+      "epoch": 7,
+      "case_id": "b012",
+      "loss": 9.94685324258171e-05
+    },
+    {
+      "epoch": 7,
+      "case_id": "b006",
+      "loss": 9.84166472335346e-05
+    },
+    {
+      "epoch": 7,
+      "case_id": "b044",
+      "loss": 9.042247984325513e-05
+    },
+    {
+      "epoch": 7,
+      "case_id": "b047",
+      "loss": 8.593011443736032e-05
+    },
+    {
+      "epoch": 7,
+      "case_id": "b011",
+      "loss": 9.66857624007389e-05
+    },
+    {
+      "epoch": 7,
+      "case_id": "b034",
+      "loss": 0.000126147351693362
+    },
+    {
+      "epoch": 7,
+      "case_id": "b033",
+      "loss": 9.857837721938267e-05
+    },
+    {
+      "epoch": 7,
+      "case_id": "b031",
+      "loss": 0.00011216627899557352
+    },
+    {
+      "epoch": 7,
+      "case_id": "b038",
+      "loss": 8.833007450448349e-05
+    },
+    {
+      "epoch": 7,
+      "case_id": "b050",
+      "loss": 8.615865954197943e-05
+    },
+    {
+      "epoch": 7,
+      "case_id": "b004",
+      "loss": 8.569622877985239e-05
+    },
+    {
+      "epoch": 7,
+      "case_id": "b021",
+      "loss": 8.663360495120287e-05
+    },
+    {
+      "epoch": 7,
+      "case_id": "b048",
+      "loss": 8.659252489451319e-05
+    },
+    {
+      "epoch": 8,
+      "case_id": "b030",
+      "loss": 0.00011398868809919804
+    },
+    {
+      "epoch": 8,
+      "case_id": "b027",
+      "loss": 8.111901115626097e-05
+    },
+    {
+      "epoch": 8,
+      "case_id": "b028",
+      "loss": 0.0001291064399993047
+    },
+    {
+      "epoch": 8,
+      "case_id": "b006",
+      "loss": 9.385137673234567e-05
+    },
+    {
+      "epoch": 8,
+      "case_id": "b012",
+      "loss": 9.415396925760433e-05
+    },
+    {
+      "epoch": 8,
+      "case_id": "b003",
+      "loss": 9.626112296245992e-05
+    },
+    {
+      "epoch": 8,
+      "case_id": "b008",
+      "loss": 9.517442231299356e-05
+    },
+    {
+      "epoch": 8,
+      "case_id": "b013",
+      "loss": 8.540955604985356e-05
+    },
+    {
+      "epoch": 8,
+      "case_id": "b026",
+      "loss": 0.00011289899703115225
+    },
+    {
+      "epoch": 8,
+      "case_id": "b047",
+      "loss": 8.050166070461273e-05
+    },
+    {
+      "epoch": 8,
+      "case_id": "b021",
+      "loss": 8.219038136303425e-05
+    },
+    {
+      "epoch": 8,
+      "case_id": "b002",
+      "loss": 9.576683078194037e-05
+    },
+    {
+      "epoch": 8,
+      "case_id": "b037",
+      "loss": 0.00010217913950327784
+    },
+    {
+      "epoch": 8,
+      "case_id": "b014",
+      "loss": 9.072555985767394e-05
+    },
+    {
+      "epoch": 8,
+      "case_id": "b015",
+      "loss": 8.306193194584921e-05
+    },
+    {
+      "epoch": 8,
+      "case_id": "b043",
+      "loss": 7.863041537348181e-05
+    },
+    {
+      "epoch": 8,
+      "case_id": "b045",
+      "loss": 7.913311128504574e-05
+    },
+    {
+      "epoch": 8,
+      "case_id": "b032",
+      "loss": 0.00010532859596423805
+    },
+    {
+      "epoch": 8,
+      "case_id": "b025",
+      "loss": 9.816542296903208e-05
+    },
+    {
+      "epoch": 8,
+      "case_id": "b022",
+      "loss": 9.004158346215263e-05
+    },
+    {
+      "epoch": 8,
+      "case_id": "b042",
+      "loss": 8.235475252149627e-05
+    },
+    {
+      "epoch": 8,
+      "case_id": "b038",
+      "loss": 8.047066512517631e-05
+    },
+    {
+      "epoch": 8,
+      "case_id": "b040",
+      "loss": 8.032857294892892e-05
+    },
+    {
+      "epoch": 8,
+      "case_id": "b010",
+      "loss": 7.71491540945135e-05
+    },
+    {
+      "epoch": 8,
+      "case_id": "b050",
+      "loss": 8.06451789685525e-05
+    },
+    {
+      "epoch": 8,
+      "case_id": "b046",
+      "loss": 8.216669812100008e-05
+    },
+    {
+      "epoch": 8,
+      "case_id": "b018",
+      "loss": 8.559540583519265e-05
+    },
+    {
+      "epoch": 8,
+      "case_id": "b044",
+      "loss": 7.923608791315928e-05
+    },
+    {
+      "epoch": 8,
+      "case_id": "b031",
+      "loss": 0.00010299065615981817
+    },
+    {
+      "epoch": 8,
+      "case_id": "b041",
+      "loss": 0.00010928064148174599
+    },
+    {
+      "epoch": 8,
+      "case_id": "b004",
+      "loss": 7.757459388813004e-05
+    },
+    {
+      "epoch": 8,
+      "case_id": "b049",
+      "loss": 7.455203012796119e-05
+    },
+    {
+      "epoch": 8,
+      "case_id": "b048",
+      "loss": 8.072461787378415e-05
+    },
+    {
+      "epoch": 8,
+      "case_id": "b007",
+      "loss": 7.788839138811454e-05
+    },
+    {
+      "epoch": 8,
+      "case_id": "b039",
+      "loss": 7.40336618036963e-05
+    },
+    {
+      "epoch": 8,
+      "case_id": "b036",
+      "loss": 0.00010132654279004782
+    },
+    {
+      "epoch": 8,
+      "case_id": "b001",
+      "loss": 7.610562170157209e-05
+    },
+    {
+      "epoch": 8,
+      "case_id": "b034",
+      "loss": 0.0001075543332262896
+    },
+    {
+      "epoch": 8,
+      "case_id": "b020",
+      "loss": 8.283863280666992e-05
+    },
+    {
+      "epoch": 8,
+      "case_id": "b035",
+      "loss": 7.607323641423136e-05
+    },
+    {
+      "epoch": 8,
+      "case_id": "b029",
+      "loss": 8.333849837072194e-05
+    },
+    {
+      "epoch": 8,
+      "case_id": "b011",
+      "loss": 8.226170757552609e-05
+    },
+    {
+      "epoch": 8,
+      "case_id": "b019",
+      "loss": 7.582702528452501e-05
+    },
+    {
+      "epoch": 8,
+      "case_id": "b024",
+      "loss": 8.213222463382408e-05
+    },
+    {
+      "epoch": 8,
+      "case_id": "b016",
+      "loss": 8.197852730518207e-05
+    },
+    {
+      "epoch": 8,
+      "case_id": "b005",
+      "loss": 8.276612788904458e-05
+    },
+    {
+      "epoch": 8,
+      "case_id": "b023",
+      "loss": 7.319224823731929e-05
+    },
+    {
+      "epoch": 8,
+      "case_id": "b009",
+      "loss": 8.265353972092271e-05
+    },
+    {
+      "epoch": 8,
+      "case_id": "b017",
+      "loss": 7.307307532755658e-05
+    },
+    {
+      "epoch": 8,
+      "case_id": "b033",
+      "loss": 7.86598029662855e-05
+    },
+    {
+      "epoch": 9,
+      "case_id": "b017",
+      "loss": 7.406652730423957e-05
+    },
+    {
+      "epoch": 9,
+      "case_id": "b016",
+      "loss": 8.078492828644812e-05
+    },
+    {
+      "epoch": 9,
+      "case_id": "b037",
+      "loss": 9.069993393495679e-05
+    },
+    {
+      "epoch": 9,
+      "case_id": "b042",
+      "loss": 7.517053745687008e-05
+    },
+    {
+      "epoch": 9,
+      "case_id": "b027",
+      "loss": 7.301736332010478e-05
+    },
+    {
+      "epoch": 9,
+      "case_id": "b021",
+      "loss": 7.298587297555059e-05
+    },
+    {
+      "epoch": 9,
+      "case_id": "b011",
+      "loss": 7.856694719521329e-05
+    },
+    {
+      "epoch": 9,
+      "case_id": "b006",
+      "loss": 8.001615788089111e-05
+    },
+    {
+      "epoch": 9,
+      "case_id": "b033",
+      "loss": 7.84090516390279e-05
+    },
+    {
+      "epoch": 9,
+      "case_id": "b049",
+      "loss": 6.883816240588203e-05
+    },
+    {
+      "epoch": 9,
+      "case_id": "b025",
+      "loss": 8.293761493405327e-05
+    },
+    {
+      "epoch": 9,
+      "case_id": "b015",
+      "loss": 7.037527393549681e-05
+    },
+    {
+      "epoch": 9,
+      "case_id": "b013",
+      "loss": 7.095015462255105e-05
+    },
+    {
+      "epoch": 9,
+      "case_id": "b034",
+      "loss": 9.842091094469652e-05
+    },
+    {
+      "epoch": 9,
+      "case_id": "b019",
+      "loss": 7.043952064123005e-05
+    },
+    {
+      "epoch": 9,
+      "case_id": "b023",
+      "loss": 6.898862193338573e-05
+    },
+    {
+      "epoch": 9,
+      "case_id": "b044",
+      "loss": 7.409102545352653e-05
+    },
+    {
+      "epoch": 9,
+      "case_id": "b014",
+      "loss": 7.816975266905501e-05
+    },
+    {
+      "epoch": 9,
+      "case_id": "b018",
+      "loss": 7.654252840438858e-05
+    },
+    {
+      "epoch": 9,
+      "case_id": "b031",
+      "loss": 8.725442603463307e-05
+    },
+    {
+      "epoch": 9,
+      "case_id": "b004",
+      "loss": 6.876107363495976e-05
+    },
+    {
+      "epoch": 9,
+      "case_id": "b032",
+      "loss": 9.494351252214983e-05
+    },
+    {
+      "epoch": 9,
+      "case_id": "b045",
+      "loss": 6.736718933098018e-05
+    },
+    {
+      "epoch": 9,
+      "case_id": "b022",
+      "loss": 7.540768274338916e-05
+    },
+    {
+      "epoch": 9,
+      "case_id": "b007",
+      "loss": 6.916376150911674e-05
+    },
+    {
+      "epoch": 9,
+      "case_id": "b012",
+      "loss": 7.335044210776687e-05
+    },
+    {
+      "epoch": 9,
+      "case_id": "b002",
+      "loss": 7.717965490883216e-05
+    },
+    {
+      "epoch": 9,
+      "case_id": "b039",
+      "loss": 6.660734652541578e-05
+    },
+    {
+      "epoch": 9,
+      "case_id": "b026",
+      "loss": 9.378045069752261e-05
+    },
+    {
+      "epoch": 9,
+      "case_id": "b030",
+      "loss": 8.878506196197122e-05
+    },
+    {
+      "epoch": 9,
+      "case_id": "b029",
+      "loss": 7.43865966796875e-05
+    },
+    {
+      "epoch": 9,
+      "case_id": "b040",
+      "loss": 6.99689335306175e-05
+    },
+    {
+      "epoch": 9,
+      "case_id": "b020",
+      "loss": 7.035010639810935e-05
+    },
+    {
+      "epoch": 9,
+      "case_id": "b041",
+      "loss": 9.549292735755444e-05
+    },
+    {
+      "epoch": 9,
+      "case_id": "b009",
+      "loss": 7.436764281010255e-05
+    },
+    {
+      "epoch": 9,
+      "case_id": "b048",
+      "loss": 6.853545346530154e-05
+    },
+    {
+      "epoch": 9,
+      "case_id": "b043",
+      "loss": 6.483514880528674e-05
+    },
+    {
+      "epoch": 9,
+      "case_id": "b047",
+      "loss": 6.396311073331162e-05
+    },
+    {
+      "epoch": 9,
+      "case_id": "b038",
+      "loss": 6.744576239725575e-05
+    },
+    {
+      "epoch": 9,
+      "case_id": "b024",
+      "loss": 6.971621769480407e-05
+    },
+    {
+      "epoch": 9,
+      "case_id": "b003",
+      "loss": 7.3427872848697e-05
+    },
+    {
+      "epoch": 9,
+      "case_id": "b035",
+      "loss": 6.439167191274464e-05
+    },
+    {
+      "epoch": 9,
+      "case_id": "b010",
+      "loss": 6.398426194209605e-05
+    },
+    {
+      "epoch": 9,
+      "case_id": "b005",
+      "loss": 7.238657417474315e-05
+    },
+    {
+      "epoch": 9,
+      "case_id": "b008",
+      "loss": 7.248660404002294e-05
+    },
+    {
+      "epoch": 9,
+      "case_id": "b001",
+      "loss": 6.345750443870202e-05
+    },
+    {
+      "epoch": 9,
+      "case_id": "b050",
+      "loss": 6.682533421553671e-05
+    },
+    {
+      "epoch": 9,
+      "case_id": "b028",
+      "loss": 0.00011545387678779662
+    },
+    {
+      "epoch": 9,
+      "case_id": "b046",
+      "loss": 6.651462172158062e-05
+    },
+    {
+      "epoch": 9,
+      "case_id": "b036",
+      "loss": 8.637485007056966e-05
+    },
+    {
+      "epoch": 10,
+      "case_id": "b016",
+      "loss": 6.891119119245559e-05
+    },
+    {
+      "epoch": 10,
+      "case_id": "b049",
+      "loss": 6.110817776061594e-05
+    },
+    {
+      "epoch": 10,
+      "case_id": "b029",
+      "loss": 6.864003808004782e-05
+    },
+    {
+      "epoch": 10,
+      "case_id": "b039",
+      "loss": 6.039103391231038e-05
+    },
+    {
+      "epoch": 10,
+      "case_id": "b008",
+      "loss": 7.224984437925741e-05
+    },
+    {
+      "epoch": 10,
+      "case_id": "b017",
+      "loss": 6.345909787341952e-05
+    },
+    {
+      "epoch": 10,
+      "case_id": "b024",
+      "loss": 6.738939555361867e-05
+    },
+    {
+      "epoch": 10,
+      "case_id": "b045",
+      "loss": 6.065013076295145e-05
+    },
+    {
+      "epoch": 10,
+      "case_id": "b035",
+      "loss": 6.216915789991617e-05
+    },
+    {
+      "epoch": 10,
+      "case_id": "b043",
+      "loss": 5.9866997617064044e-05
+    },
+    {
+      "epoch": 10,
+      "case_id": "b041",
+      "loss": 8.155329851433635e-05
+    },
+    {
+      "epoch": 10,
+      "case_id": "b007",
+      "loss": 6.0447302530519664e-05
+    },
+    {
+      "epoch": 10,
+      "case_id": "b021",
+      "loss": 6.0920767282368615e-05
+    },
+    {
+      "epoch": 10,
+      "case_id": "b048",
+      "loss": 6.466695776907727e-05
+    },
+    {
+      "epoch": 10,
+      "case_id": "b010",
+      "loss": 6.010575816617347e-05
+    },
+    {
+      "epoch": 10,
+      "case_id": "b033",
+      "loss": 6.757312075933442e-05
+    },
+    {
+      "epoch": 10,
+      "case_id": "b028",
+      "loss": 9.867671178653836e-05
+    },
+    {
+      "epoch": 10,
+      "case_id": "b012",
+      "loss": 6.641502113780007e-05
+    },
+    {
+      "epoch": 10,
+      "case_id": "b014",
+      "loss": 6.616291648242623e-05
+    },
+    {
+      "epoch": 10,
+      "case_id": "b032",
+      "loss": 8.028137381188571e-05
+    },
+    {
+      "epoch": 10,
+      "case_id": "b040",
+      "loss": 6.120243779150769e-05
+    },
+    {
+      "epoch": 10,
+      "case_id": "b050",
+      "loss": 6.298024527495727e-05
+    },
+    {
+      "epoch": 10,
+      "case_id": "b019",
+      "loss": 6.17164550931193e-05
+    },
+    {
+      "epoch": 10,
+      "case_id": "b006",
+      "loss": 6.721293175360188e-05
+    },
+    {
+      "epoch": 10,
+      "case_id": "b009",
+      "loss": 6.78780852467753e-05
+    },
+    {
+      "epoch": 10,
+      "case_id": "b004",
+      "loss": 5.968852565274574e-05
+    },
+    {
+      "epoch": 10,
+      "case_id": "b001",
+      "loss": 5.978045010124333e-05
+    },
+    {
+      "epoch": 10,
+      "case_id": "b011",
+      "loss": 6.477564602391794e-05
+    },
+    {
+      "epoch": 10,
+      "case_id": "b034",
+      "loss": 9.048777428688481e-05
+    },
+    {
+      "epoch": 10,
+      "case_id": "b027",
+      "loss": 5.953234722255729e-05
+    },
+    {
+      "epoch": 10,
+      "case_id": "b037",
+      "loss": 7.308540079975501e-05
+    },
+    {
+      "epoch": 10,
+      "case_id": "b038",
+      "loss": 5.9959813370369375e-05
+    },
+    {
+      "epoch": 10,
+      "case_id": "b044",
+      "loss": 5.984228482702747e-05
+    },
+    {
+      "epoch": 10,
+      "case_id": "b036",
+      "loss": 8.051052282098681e-05
+    },
+    {
+      "epoch": 10,
+      "case_id": "b005",
+      "loss": 6.513154221465811e-05
+    },
+    {
+      "epoch": 10,
+      "case_id": "b018",
+      "loss": 6.336117803584784e-05
+    },
+    {
+      "epoch": 10,
+      "case_id": "b022",
+      "loss": 6.392244540620595e-05
+    },
+    {
+      "epoch": 10,
+      "case_id": "b026",
+      "loss": 8.048734889598563e-05
+    },
+    {
+      "epoch": 10,
+      "case_id": "b046",
+      "loss": 5.899244933971204e-05
+    },
+    {
+      "epoch": 10,
+      "case_id": "b002",
+      "loss": 6.691403541481122e-05
+    },
+    {
+      "epoch": 10,
+      "case_id": "b042",
+      "loss": 5.9925336245214567e-05
+    },
+    {
+      "epoch": 10,
+      "case_id": "b047",
+      "loss": 5.601646626018919e-05
+    },
+    {
+      "epoch": 10,
+      "case_id": "b020",
+      "loss": 6.222448428161442e-05
+    },
+    {
+      "epoch": 10,
+      "case_id": "b023",
+      "loss": 5.768826667917892e-05
+    },
+    {
+      "epoch": 10,
+      "case_id": "b030",
+      "loss": 7.986051787156612e-05
+    },
+    {
+      "epoch": 10,
+      "case_id": "b013",
+      "loss": 5.69327239645645e-05
+    },
+    {
+      "epoch": 10,
+      "case_id": "b015",
+      "loss": 5.5354332289425656e-05
+    },
+    {
+      "epoch": 10,
+      "case_id": "b031",
+      "loss": 7.326096238102764e-05
+    },
+    {
+      "epoch": 10,
+      "case_id": "b003",
+      "loss": 6.374091026373208e-05
+    },
+    {
+      "epoch": 10,
+      "case_id": "b025",
+      "loss": 6.827896868344396e-05
+    }
+  ]
+}

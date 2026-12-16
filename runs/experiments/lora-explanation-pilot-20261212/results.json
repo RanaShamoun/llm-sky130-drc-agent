@@ -1,0 +1,357 @@
+{
+  "scope": "Explanation-rendering feasibility pilot; not an agent or benchmark evaluation.",
+  "model": "Qwen/Qwen2.5-0.5B",
+  "model_revision": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+  "archive_sha256": "b75d960febb3f8fbaca22bb556e5f66c5ef089a26670ec44551015a6588061cb",
+  "train": [
+    "spacing_failure",
+    "corner_enclosure_failure",
+    "antenna_refusal"
+  ],
+  "test": [
+    "spacing_pass"
+  ],
+  "split_warning": "Test and training include a closely related spacing pair with the same question.",
+  "seed": 42,
+  "epochs": 20,
+  "steps": 60,
+  "learning_rate": 0.0002,
+  "lora": {
+    "rank": 8,
+    "alpha": 16,
+    "dropout": 0.0,
+    "targets": [
+      "q_proj",
+      "v_proj"
+    ]
+  },
+  "gpu": "NVIDIA GeForce RTX 5080",
+  "torch": "2.11.0+cu128",
+  "transformers": "4.44.0",
+  "peft": "0.4.0",
+  "elapsed_s": 3.825,
+  "baseline": {
+    "target_token_cross_entropy": {
+      "spacing_failure": 2.807166576385498,
+      "corner_enclosure_failure": 3.6560845375061035,
+      "antenna_refusal": 4.2892746925354,
+      "spacing_pass": 2.4459121227264404
+    },
+    "test_prediction": "The DRC checks for the ordinary width and spacing of metal1 routing. The evidence provided indicates that the checks are valid and the verdict is \"PASS\". The checks are limited to a limit of 0.14 um, and the rule ID is \"m1.1\" and \"m1.2\". The verdict is \"PASS\" as the checks are valid and the spacing and width are within the limits specified.",
+    "test_target": "PASS for the requested rules.\nm1.1: PASS; rule limit 0.14 um. No violation was reported; no passing distance was measured.\nm1.2: PASS; rule limit 0.14 um. No violation was reported; no passing distance was measured.\nThis verdict covers the selected rules only and is not tape-out approval.",
+    "test_exact_match": false
+  },
+  "adapted": {
+    "target_token_cross_entropy": {
+      "spacing_failure": 0.02007412537932396,
+      "corner_enclosure_failure": 0.23920617997646332,
+      "antenna_refusal": 0.003032964188605547,
+      "spacing_pass": 0.1378246247768402
+    },
+    "test_prediction": "Passable (PASS): No illegal tape-out patterns found.\nTotal instructions: 2.\nEach PASS instruction is a list of relevant checks.\n[\"NO PASS\"] wasn't invented; it's an approved tape-out summary.",
+    "test_target": "PASS for the requested rules.\nm1.1: PASS; rule limit 0.14 um. No violation was reported; no passing distance was measured.\nm1.2: PASS; rule limit 0.14 um. No violation was reported; no passing distance was measured.\nThis verdict covers the selected rules only and is not tape-out approval.",
+    "test_exact_match": false
+  },
+  "training_losses": [
+    {
+      "epoch": 1,
+      "example": "corner_enclosure_failure",
+      "loss": 3.6560845375061035
+    },
+    {
+      "epoch": 1,
+      "example": "spacing_failure",
+      "loss": 2.757420063018799
+    },
+    {
+      "epoch": 1,
+      "example": "antenna_refusal",
+      "loss": 4.259643077850342
+    },
+    {
+      "epoch": 2,
+      "example": "antenna_refusal",
+      "loss": 4.178055286407471
+    },
+    {
+      "epoch": 2,
+      "example": "corner_enclosure_failure",
+      "loss": 3.4248807430267334
+    },
+    {
+      "epoch": 2,
+      "example": "spacing_failure",
+      "loss": 2.5146615505218506
+    },
+    {
+      "epoch": 3,
+      "example": "corner_enclosure_failure",
+      "loss": 3.3232553005218506
+    },
+    {
+      "epoch": 3,
+      "example": "antenna_refusal",
+      "loss": 3.7884390354156494
+    },
+    {
+      "epoch": 3,
+      "example": "spacing_failure",
+      "loss": 2.3601300716400146
+    },
+    {
+      "epoch": 4,
+      "example": "corner_enclosure_failure",
+      "loss": 3.168917179107666
+    },
+    {
+      "epoch": 4,
+      "example": "antenna_refusal",
+      "loss": 3.4882516860961914
+    },
+    {
+      "epoch": 4,
+      "example": "spacing_failure",
+      "loss": 2.217716693878174
+    },
+    {
+      "epoch": 5,
+      "example": "corner_enclosure_failure",
+      "loss": 3.026188850402832
+    },
+    {
+      "epoch": 5,
+      "example": "spacing_failure",
+      "loss": 2.1132373809814453
+    },
+    {
+      "epoch": 5,
+      "example": "antenna_refusal",
+      "loss": 3.060594081878662
+    },
+    {
+      "epoch": 6,
+      "example": "spacing_failure",
+      "loss": 2.0000956058502197
+    },
+    {
+      "epoch": 6,
+      "example": "corner_enclosure_failure",
+      "loss": 2.7848501205444336
+    },
+    {
+      "epoch": 6,
+      "example": "antenna_refusal",
+      "loss": 2.6580593585968018
+    },
+    {
+      "epoch": 7,
+      "example": "corner_enclosure_failure",
+      "loss": 2.6566123962402344
+    },
+    {
+      "epoch": 7,
+      "example": "antenna_refusal",
+      "loss": 2.357144832611084
+    },
+    {
+      "epoch": 7,
+      "example": "spacing_failure",
+      "loss": 1.7441675662994385
+    },
+    {
+      "epoch": 8,
+      "example": "corner_enclosure_failure",
+      "loss": 2.492100715637207
+    },
+    {
+      "epoch": 8,
+      "example": "antenna_refusal",
+      "loss": 1.8814436197280884
+    },
+    {
+      "epoch": 8,
+      "example": "spacing_failure",
+      "loss": 1.6236003637313843
+    },
+    {
+      "epoch": 9,
+      "example": "corner_enclosure_failure",
+      "loss": 2.3297834396362305
+    },
+    {
+      "epoch": 9,
+      "example": "antenna_refusal",
+      "loss": 1.3622620105743408
+    },
+    {
+      "epoch": 9,
+      "example": "spacing_failure",
+      "loss": 1.4994508028030396
+    },
+    {
+      "epoch": 10,
+      "example": "corner_enclosure_failure",
+      "loss": 2.161389112472534
+    },
+    {
+      "epoch": 10,
+      "example": "spacing_failure",
+      "loss": 1.3876761198043823
+    },
+    {
+      "epoch": 10,
+      "example": "antenna_refusal",
+      "loss": 0.8020460605621338
+    },
+    {
+      "epoch": 11,
+      "example": "spacing_failure",
+      "loss": 1.2786625623703003
+    },
+    {
+      "epoch": 11,
+      "example": "corner_enclosure_failure",
+      "loss": 1.9350863695144653
+    },
+    {
+      "epoch": 11,
+      "example": "antenna_refusal",
+      "loss": 0.45744043588638306
+    },
+    {
+      "epoch": 12,
+      "example": "antenna_refusal",
+      "loss": 0.32677510380744934
+    },
+    {
+      "epoch": 12,
+      "example": "corner_enclosure_failure",
+      "loss": 1.768553376197815
+    },
+    {
+      "epoch": 12,
+      "example": "spacing_failure",
+      "loss": 1.0052448511123657
+    },
+    {
+      "epoch": 13,
+      "example": "spacing_failure",
+      "loss": 0.939923107624054
+    },
+    {
+      "epoch": 13,
+      "example": "corner_enclosure_failure",
+      "loss": 1.5610886812210083
+    },
+    {
+      "epoch": 13,
+      "example": "antenna_refusal",
+      "loss": 0.05978492274880409
+    },
+    {
+      "epoch": 14,
+      "example": "corner_enclosure_failure",
+      "loss": 1.4199455976486206
+    },
+    {
+      "epoch": 14,
+      "example": "antenna_refusal",
+      "loss": 0.029508382081985474
+    },
+    {
+      "epoch": 14,
+      "example": "spacing_failure",
+      "loss": 0.6115901470184326
+    },
+    {
+      "epoch": 15,
+      "example": "spacing_failure",
+      "loss": 0.5500926971435547
+    },
+    {
+      "epoch": 15,
+      "example": "corner_enclosure_failure",
+      "loss": 1.1492023468017578
+    },
+    {
+      "epoch": 15,
+      "example": "antenna_refusal",
+      "loss": 0.012432715855538845
+    },
+    {
+      "epoch": 16,
+      "example": "spacing_failure",
+      "loss": 0.3718404173851013
+    },
+    {
+      "epoch": 16,
+      "example": "antenna_refusal",
+      "loss": 0.008098999038338661
+    },
+    {
+      "epoch": 16,
+      "example": "corner_enclosure_failure",
+      "loss": 0.915340006351471
+    },
+    {
+      "epoch": 17,
+      "example": "corner_enclosure_failure",
+      "loss": 0.852105975151062
+    },
+    {
+      "epoch": 17,
+      "example": "antenna_refusal",
+      "loss": 0.00673600472509861
+    },
+    {
+      "epoch": 17,
+      "example": "spacing_failure",
+      "loss": 0.19619737565517426
+    },
+    {
+      "epoch": 18,
+      "example": "antenna_refusal",
+      "loss": 0.006637768354266882
+    },
+    {
+      "epoch": 18,
+      "example": "spacing_failure",
+      "loss": 0.14936323463916779
+    },
+    {
+      "epoch": 18,
+      "example": "corner_enclosure_failure",
+      "loss": 0.6043940186500549
+    },
+    {
+      "epoch": 19,
+      "example": "antenna_refusal",
+      "loss": 0.0043434202671051025
+    },
+    {
+      "epoch": 19,
+      "example": "corner_enclosure_failure",
+      "loss": 0.4927205443382263
+    },
+    {
+      "epoch": 19,
+      "example": "spacing_failure",
+      "loss": 0.05384882912039757
+    },
+    {
+      "epoch": 20,
+      "example": "antenna_refusal",
+      "loss": 0.0035007286351174116
+    },
+    {
+      "epoch": 20,
+      "example": "corner_enclosure_failure",
+      "loss": 0.34370315074920654
+    },
+    {
+      "epoch": 20,
+      "example": "spacing_failure",
+      "loss": 0.02785564586520195
+    }
+  ]
+}

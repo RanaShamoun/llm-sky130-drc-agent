@@ -223,9 +223,12 @@ Do not run UI demonstrations while a cloud or local experiment is active.
 # Run tool coverage across supported rules
 .\.venv\Scripts\python.exe run.py smoke
 
-# Score an existing experiment without model inference
+# Score a copy without changing the archived results
+$copy = 'runs\experiments\rescored-gpt4o'
+if (Test-Path $copy) { throw "Choose a new copy path; $copy already exists." }
+Copy-Item -Recurse 'runs\experiments\final-comparison-gpt4o-20261121' $copy
 .\.venv\Scripts\python.exe run.py experiments score `
-  --output runs\experiments\final-comparison-gpt4o-20261121
+  --output $copy
 ```
 
 Full grids are expensive and should only be rerun intentionally. Historical

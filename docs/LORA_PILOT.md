@@ -91,8 +91,9 @@ python -m unittest discover -s tests -p test_lora_pilot.py -v
 The output directory must be new. It contains the adapter, predictions, reference,
 per-example losses, model revision, archive and script hashes, and run metadata.
 The recorded pinned run is under `runs/experiments/lora-explanation-pilot-pinned-20261212/`;
-the earlier diagnostic runs remain separate. `runs/` is Git-ignored: archive these
-directories separately if the raw records and adapter must accompany a submission.
+the earlier diagnostic runs remain separate. Their `results.json` files are tracked
+in Git, but the adapters are ignored. Archive the adapters separately if they must
+accompany a submission.
 
 Before making a performance claim, collect a substantially larger reviewed
 training set, separate layout families and questions, and evaluate the base and
@@ -153,6 +154,7 @@ python scripts/lora_structured_evaluation.py \
 The final run, including raw predictions, rejections, per-step losses, input
 hashes and adapter, is under
 `runs/experiments/lora-structured-pinned-20261212/`; the earlier run remains in
-`runs/experiments/lora-structured-20261212/`. Both are Git-ignored and must be
-archived separately. Keep them separate from the original pilot and the historical
-three-model agent results.
+`runs/experiments/lora-structured-20261212/`. Their `results.json` files are tracked
+in Git, but the adapters are ignored and must be archived separately if needed.
+Keep them separate from the original pilot and the historical three-model agent
+results.

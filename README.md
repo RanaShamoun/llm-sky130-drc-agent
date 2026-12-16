@@ -259,7 +259,7 @@ Historical code and data versions may be needed to reproduce historical scores.
 | Arithmetic label cross-check | `scripts/audit_rectilinear_oracle.py`; limited aligned rectangular width/spacing only, with results and exclusions in [Held-Out Evaluation](docs/HELDOUT_EVALUATION.md). |
 | Geometry overlap audit | `scripts/audit_layout_uniqueness.py`; identifies rectangle-list matches up to translation, rotation and reflection, not statistical independence. |
 | External checker screen | `scripts/audit_external_checker.py`; five external cells and one seeded control, without running the agent or an independent oracle. See [Held-Out Evaluation](docs/HELDOUT_EVALUATION.md). |
-| LoRA pilot and structured-claim conversion | [LoRA Pilot](docs/LORA_PILOT.md), including model revision, data, limitations, and commands. The generated adapter and raw predictions are Git-ignored and must be archived separately. |
+| LoRA pilot and structured-claim conversion | [LoRA Pilot](docs/LORA_PILOT.md), including model revision, data, limitations, and commands. The run `results.json` files, including raw predictions, are tracked; the generated adapters are Git-ignored. |
 | Verification and evidence checks | `src/drc_explain/verification.py`, `scripts/verify_benchmark.py`, and `scripts/verify_heldout.py`; `python run.py check` runs the tests and archived-evidence checks. |
 
 ## Progress report

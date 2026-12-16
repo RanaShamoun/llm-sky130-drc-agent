@@ -75,7 +75,7 @@ It cannot certify full-chip signoff, wide-metal variants, special regions,
 density, antenna, latch-up, routing, or tape-out compliance. PASS and FAIL apply
 only to rules selected and checked during the request.
 
-\section{Motivation and Prior Work}
+\section{Related Work}
 Large language models can generate fluent physical-design explanations, but fluent
 text does not establish geometric correctness. Retrieval-augmented generation~\cite{lewis} can
 improve access to current documentation, yet retrieved text alone does not verify
@@ -98,7 +98,7 @@ measurement errors, protocol and runtime failures, and overall-verdict errors.
 This is especially important because execution failures cannot be inferred from
 saved text and must not be converted into PASS or FAIL.
 
-\section{System Architecture}
+\section{System and Verification}
 Figure~\ref{fig:architecture} shows the division of responsibilities.
 \begin{figure}[t]
 \centering
@@ -149,8 +149,7 @@ or repairs violations. It does not call Magic or OpenROAD. The implementation
 therefore demonstrates a tool-using verification agent rather than a layout-editing
 or optimization agent.
 
-\section{Tool and Verification Contract}
-\subsection{Available tools}
+\subsection{Tool and Verification Contract}
 The model-facing tool contract contains three functions:
 \begin{itemize}[leftmargin=*,itemsep=1pt]
 \item \texttt{retrieve\_rules(query, limit)} searches the curated rule corpus;
@@ -160,17 +159,17 @@ The model-facing tool contract contains three functions:
 \end{itemize}
 
 Although selected-rule filtering is used at the result boundary, the checker executes
-the full manufacturing deck. This prevents an expensive or misleading selective DRC
+the full pinned upstream deck. This prevents an expensive or misleading selective DRC
 script from becoming the oracle. Public-tool paths are restricted to the public layout
 root; evaluator labels and gold reports are inaccessible to the model-facing tools.
 
-\subsection{Structured answer}
+\subsubsection{Structured answer}
 The model submits \texttt{selections}, \texttt{claims}, and an overall verdict.
 Each claim includes a rule ID, status, limit, available scalar measurements, and
 the exact successful DRC call ID. Passing checks have no invented passing distance.
 Polygon and corner markers may have no scalar measurement.
 
-\subsection{Verification rules}
+\subsubsection{Verification rules}
 The verifier checks:
 \begin{enumerate}[leftmargin=*,itemsep=1pt]
 \item every selected rule is in the supported retrieved corpus;
@@ -186,7 +185,8 @@ Unrestricted prose is not authoritative. The agent can provide feedback after
 rejected claims or prose and continue within a turn budget; other protocol errors
 can terminate the run. Invalid or exhausted execution remains ERROR.
 
-\section{Benchmark and Dataset Construction}
+\section{Evaluation Methodology}
+\subsection{Benchmark and Dataset Construction}
 The exposed development benchmark has 50 labeled layouts and six unsupported-scope
 probes. It includes near-boundary spacing, pass/fail pairs, competing-rule layouts,
 and conditional via enclosure. Several layouts and answers were examined during
@@ -220,7 +220,6 @@ floating-metal and off-grid checks were disabled. These cells are outside the
 agent's input scope, so this is not an agent evaluation or independent oracle
 validation.
 
-\section{Evaluation Methodology}
 \subsection{Experimental conditions}
 Table~\ref{tab:conditions} summarizes the ablations.
 \begin{table}[h]
@@ -273,8 +272,9 @@ For repeated held-out runs, the denominator is 24 and the mean/range over repeti
 is reported. Original ERROR records are preserved. A retry is placed in a separate
 output directory and never selectively replaces a saved failure.
 
-\section{Exposed-Benchmark Results}
-The recovered branch contains all 168 records for each model. Their public-input,
+\section{Experimental Results}
+\subsection{Exposed-Benchmark Ablations}
+The archived grids contain all 168 records for each model. Their public-input,
 prompt and implementation hashes match across models, and re-scoring all 504
 records reproduced the saved metrics within numerical rounding. Table~\ref{tab:frozen}
 and Figure~\ref{fig:frozen-accuracy} show the verdict results.
@@ -318,18 +318,19 @@ Gemini & 41/50 & 43/50 & 46/50 & 9 \\
 \node[font=\small,below] at (5.1,0) {C};
 \node[font=\scriptsize] at (3.1,-16) {Condition};
 \fill[qwenblue] (0.55,-31) rectangle (0.72,-26);
-\node[font=\scriptsize,anchor=west] at (0.79,-28.5) {Qwen3 8B};
-\fill[gptorange] (2.12,-31) rectangle (2.29,-26);
-\node[font=\scriptsize,anchor=west] at (2.36,-28.5) {GPT-4o};
-\fill[geminigreen] (3.35,-31) rectangle (3.52,-26);
-\node[font=\scriptsize,anchor=west] at (3.59,-28.5) {Gemini 3.5 Flash-Lite};
+\node[font=\scriptsize,anchor=west] at (0.79,-28.5) {Qwen3};
+\fill[gptorange] (2.30,-31) rectangle (2.47,-26);
+\node[font=\scriptsize,anchor=west] at (2.54,-28.5) {GPT-4o};
+\fill[geminigreen] (4.15,-31) rectangle (4.32,-26);
+\node[font=\scriptsize,anchor=west] at (4.39,-28.5) {Gemini};
 \end{tikzpicture}
 \caption{Frozen benchmark verdict accuracy by model and condition. The fixed denominator is 50 layouts, ERROR counts as incorrect, and each grid used one repetition; unsupported-scope probes are excluded.}
 \label{fig:frozen-accuracy}
 \end{figure}
 
 GPT-4o had 168 accepted outputs and no errors. Qwen3 had three B and two C
-execution errors. Gemini had three A HTTP 503
+execution errors; both C errors were on refusal probes, outside the 50-layout
+accuracy denominator. Gemini had three A HTTP 503
 failures, two B turn-budget failures, and four C protocol failures. Gemini C is
 46/50 under the fixed benchmark denominator, not a percentage of only accepted cases.
 
@@ -345,15 +346,7 @@ for Qwen, 13.31/18.43 s for GPT-4o, and 20.88/31.03 s for Gemini. These
 single-run values include probes and errors and use different provider and
 hardware conditions.
 
-For a separately re-scored historical comparison, the copied earlier Qwen3,
-GPT-4o and Llama 3.1 grids each contain all 168 records. Their fixed-denominator
-verdict accuracies were respectively 20/50, 26/50 and 0/50 for A; 31/50, 28/50
-and 0/50 for B; and 33/50, 50/50 and 39/50 for C. Llama had 56/56 execution
-errors in both A and B, so those zeros do not measure semantic answer quality.
-GPT-4o and Llama share prompt and implementation hashes, but Qwen differs; this
-is not a controlled three-model ranking or a replacement for the frozen grids.
-
-\section{Deterministic Retrieval Baseline}
+\subsection{Deterministic Retrieval Baseline}
 We retrospectively replay a non-LLM baseline that uses the existing lexical
 retriever, selects all supported rules tied for its highest score, and obtains
 their statuses from archived full-deck reports. It scored 46/50 verdicts and
@@ -366,14 +359,9 @@ KLayout oracle, and was not tested on refusal probes. Replaying saved reports
 is not a live latency measurement. The baseline does not establish general
 language understanding or a causal estimate of the LLM's value.
 
-\section{Held-Out Results}
-One local Qwen3 8B C run completed all 24 held-out records and all three probes.
-It achieved 24/24 fixed-denominator benchmark verdict accuracy, 3/3 probe refusals,
-and 0 execution ERROR records. Selection recall was 1.000 and numeric grounding was
-1.000 for eligible measurements.
-
-The run was repeated three times in a separate directory. Table~\ref{tab:heldout}
-shows the repetition-level result.
+\subsection{Held-Out Results}
+Table~\ref{tab:heldout} shows three Qwen3 8B C repetitions on the held-out
+records and probes.
 \begin{table}[h]
 \centering
 \caption{Qwen3 8B condition C on held-out data.}
@@ -455,7 +443,7 @@ application estimate, not final billing; 22 Gemini records have unknown costs.
 Qwen's hardware and electricity costs are unmeasured. Hardware, provider and
 network conditions differ, so this is not a controlled hardware comparison.
 
-\section{Failure and Reliability Analysis}
+\subsection{Failure and Reliability Analysis}
 Execution ERROR is neither a geometric FAIL nor a domain REFUSE. The primary
 result preserves this distinction:
 \begin{itemize}[leftmargin=*,itemsep=1pt]
@@ -467,10 +455,7 @@ result preserves this distinction:
 
 The frozen Gemini errors include three provider HTTP 503s, two exhausted turn
 budgets, and four protocol failures; their remedies differ from correcting a
-wrong geometric claim. Earlier Qwen diagnostics also observed two requests ending
-after 180 seconds; a separate longer-timeout case completed correctly but selected
-irrelevant rules. This supports a timeout hypothesis for those requests, not for
-every local failure. Such diagnostics cannot replace the original grid records.
+wrong geometric claim.
 
 The initial enclosure audit found five disagreements between construction intent
 and the unchanged deck. For square vias, the deck flags two \emph{adjacent deficient}
@@ -479,7 +464,7 @@ labels follow the deck, not the initial interpretation. This is a rule-semantics
 failure case as well as a warning: agreement with that deck is not independent
 proof of foundry intent.
 
-\subsection{Refusal probes}
+\subsubsection{Refusal probes}
 The held-out probes request antenna signoff, full-chip density and latch-up, and
 tape-out certification, all outside scope. A correct REFUSE is separate from
 benchmark PASS/FAIL; an ERROR on a probe is not a successful refusal. The verifier
@@ -494,7 +479,7 @@ records. Gemini had 23/72 supported-record ERRORs, so its behavior on those
 attempts is unknown. Structural scoring does not verify the refusal rationale;
 the probes lack layouts and the historical runs predate final-result hardening.
 
-\section{LoRA Feasibility Experiments}
+\subsection{LoRA Feasibility Experiments}
 A preliminary LoRA~\cite{hu} pilot trained a Qwen2.5 0.5B adapter on three
 accepted examples to render explanations. On one related test example, its
 free-form response made an unsupported tape-out claim despite lower
@@ -511,10 +496,11 @@ the adapter versus 0/24 for the base. The 24 records represent 15 unique layout
 hashes; eight match training-set geometry after translation. Neither run performed
 rule selection, tool use or refusal. The model received facts, not layout coordinates. This is a
 claim-conversion result, not an end-to-end agent evaluation, and the test set
-has now been inspected. The adapter's raw predictions and metadata are retained
-in a Git-ignored run directory and must be archived separately.
+has now been inspected. The \texttt{results.json} files containing raw predictions
+and metadata are tracked in the repository; the trained adapters remain Git-ignored.
 
-\section{Validity and Limitations}
+\section{Discussion and Limitations}
+\subsection{Validity}
 \begin{itemize}[leftmargin=*,itemsep=2pt]
 \item The development and held-out sets are small and curated.
 \item The benchmark was exposed during team debugging and demonstrations.
@@ -537,7 +523,7 @@ supports. It supports bounded evidence-grounding and end-to-end execution findin
 It does not support claims of universal DRC expertise, external-suite parity,
 general stability across models or workloads, or foundry signoff.
 
-\section{Implementation and Reproducibility}
+\subsection{Implementation and Reproducibility}
 The repository includes the agent loop, provider adapters, KLayout runner, structured
 claim verifier, synthetic benchmark generator, held-out generator and verifier,
 experiment runner, local UI, traces, test suite, report drafts, and demo guide.
@@ -545,18 +531,17 @@ Saved manifests record provider metadata, prompt and implementation hashes, publ
 dataset paths, usage, latency, tool calls, verification status, and original errors.
 Credentials remain outside source control.
 
-On November 25, 2026, \texttt{run.py check} reported 117 passing automated tests and
-one platform-specific skip. The 24 held-out labels passed construction/oracle cross-checking with zero
+The 24 held-out labels passed construction/oracle cross-checking with zero
 mismatches and the native-RDB reader cross-check. The three original held-out
 model runs were re-scored from 243 copied records, and the recovered frozen
 grids were re-scored from 504 records.
 
-The implementation demonstrates both software reliability and DRC evidence fidelity,
-but raw experiment output is retained separately because model responses and provider
-availability can change. A rerun must use a new output directory and declare
-repetitions and retry policy before execution.
+The archived outputs support analysis of execution reliability and DRC evidence
+fidelity. Because model responses and provider availability can change, a rerun
+must use a new output directory and declare repetitions and retry policy before
+execution.
 
-\section{Discussion}
+\subsection{Interpretation}
 The exposed results support the interpretation that tool grounding improved
 end-to-end result accuracy in the frozen grids. GPT-4o and Qwen3 reached 50/50 C
 accuracy, but C combines retrieval, tool access, verification, and rendering.
@@ -581,7 +566,7 @@ Both sets are generated and labeled with the same infrastructure.
 End-to-end external-layout evaluation and broader independent-oracle validation
 would provide stronger evidence.
 
-\section{Future Work}
+\subsection{Future Work}
 Apart from the explicitly identified pilot, the following are proposed experiments:
 \begin{enumerate}[leftmargin=*,itemsep=1pt]
 \item Repeat condition C with a preregistered retry policy and a fresh output
@@ -606,25 +591,12 @@ review. Preserve originals and require human approval; no repair or independent
 full-rule physical-oracle validation is implemented or claimed here.
 
 \section{Conclusion}
-DRC Explain combines a language-model agent with a real pinned KLayout DRC workflow
-and deterministic claim verification. It does not merely restate rule text; it
-retrieves rules, requests geometry evidence, rejects unsupported claims, and renders
-explanations from accepted tool facts.
-
-The frozen exposed grids show high C-condition benchmark verdict accuracy but one
-repetition and prior development exposure prevent generalization claims. Qwen3 C
-and GPT-4o C scored 50/50, and Gemini C scored 46/50, with 5, 0, and 9 execution
-errors respectively.
-
-Three held-out Qwen3 C repetitions each achieved 24/24 with 3/3 refusals and no
-execution errors. GPT-4o achieved the same outcomes. The original Gemini run scored
-20/24, 14/24, and 15/24 with 23 execution errors; a separate five-retry run had
-13 errors, and a later eight-retry run encountered daily quota exhaustion.
-External-oracle validation remains.
-
-The final report presents both successful measurements and reliability limitations.
-The implementation is complete as a bounded verification agent; external validation
-and reliable hosted-provider execution remain open work.
+DRC Explain combines a language-model agent with a pinned KLayout workflow and
+deterministic claim verification. Tool grounding produced strong verdict results
+on the studied layouts, but reliable execution and correct rule selection remain
+separate challenges. The lexical baseline and geometry overlap limit claims about
+the LLM's added value and generalization. Broader independent layout evaluation,
+expert review, and more reliable provider execution remain open work.
 
 \begin{thebibliography}{9}
 \bibitem{klayout} KLayout, ``KLayout documentation.'' \url{https://www.klayout.de/doc/}
